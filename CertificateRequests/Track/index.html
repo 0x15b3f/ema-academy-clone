@@ -167,7 +167,7 @@
             </h1>
 </header>
 <div class="ema-cert-request-form-wrap">
-<form action="#" autocomplete="off" class="ema-cert-request-form-card" method="post">
+<form action="#" autocomplete="off" class="ema-cert-request-form-card" id="trackRequestForm" method="post" novalidate="">
 <div class="ema-cert-request-form-head">
 <span class="ema-badge ema-badge-gold">
                         طلب شهادة
@@ -186,7 +186,7 @@
 
                     </label>
 <input autocomplete="off" class="ema-input" data-val="true" data-val-length="The field IdNo must be a string with a maximum length of 50." data-val-length-max="50" data-val-required="The IdNo field is required." dir="ltr" id="IdNo" inputmode="numeric" maxlength="50" name="IdNo" required="" type="text" value=""/>
-<span class="text-danger field-validation-valid" data-valmsg-for="IdNo" data-valmsg-replace="true">
+<span class="text-danger field-validation-valid" data-valmsg-for="IdNo" data-valmsg-replace="true" id="IdNoValidation">
 </span>
 </div>
 <div class="ema-form-group">
@@ -196,15 +196,18 @@
 
                     </label>
 <div class="ema-captcha-box">
-<img alt="رمز التحقق" data-captcha-url="/CertificateRequests/Track?handler=CaptchaImage" decoding="async" height="40" id="captchaImage" src="index.html" width="120"/>
+<img alt="رمز التحقق" decoding="async" height="54" id="captchaImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="160"/>
 <button aria-label="تحديث رمز التحقق" class="ema-icon-action-btn js-refresh-captcha" data-captcha-image-id="captchaImage" id="refreshCaptcha" type="button">
 <span aria-hidden="true">
                                 🔄
                             </span>
 </button>
 </div>
+<small class="ema-form-help">
+                            اكتب الرمز الظاهر في الصورة في الخانة اللي تحت.
+                        </small>
 <input autocomplete="off" class="ema-input mt-3" data-val="true" data-val-length="The field CaptchaInput must be a string with a minimum length of 5 and a maximum length of 5." data-val-length-max="5" data-val-length-min="5" data-val-required="The CaptchaInput field is required." id="CaptchaInput" inputmode="text" maxlength="5" name="CaptchaInput" placeholder="أدخل رمز التحقق" required="" type="text" value=""/>
-<span class="text-danger field-validation-valid" data-valmsg-for="CaptchaInput" data-valmsg-replace="true">
+<span class="text-danger field-validation-valid" data-valmsg-for="CaptchaInput" data-valmsg-replace="true" id="CaptchaInputValidation">
 </span>
 </div>
 <div class="ema-cert-request-actions">
@@ -345,7 +348,6 @@
 <script src="../../js/layout.js"></script>
 <script src="../../js/ema-page-loader.js"></script>
 <script src="../../js/ema-dynamic-media-popups.js"></script>
-<script src="../../lib/jquery-validation/dist/jquery.validate.min.js"></script>
-<script src="../../lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="../../js/ema-track.js"></script>
 </body>
 </html>
