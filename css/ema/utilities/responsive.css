@@ -1,0 +1,72 @@
+﻿/* =========================================
+   GLOBAL RESPONSIVE OVERRIDES
+========================================= */
+
+@media (max-width: 1200px) {
+    .ema-container {
+        width: calc(100% - 48px);
+    }
+}
+
+@media (max-width: 992px) {
+    .ema-section {
+        padding-block: 80px;
+    }
+
+    .ema-container {
+        width: calc(100% - 36px);
+    }
+
+    .ema-section-header-center {
+        margin-bottom: 44px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ema-section {
+        padding-block: 64px;
+    }
+
+    .ema-container {
+        width: calc(100% - 28px);
+    }
+
+    .ema-section-header-center h2 {
+        font-size: 1.75rem;
+    }
+
+    .ema-btn-lg {
+        min-height: 50px;
+        padding-inline: 24px;
+        font-size: .95rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .ema-container {
+        width: calc(100% - 22px);
+    }
+
+    .ema-section {
+        padding-block: 56px;
+    }
+
+    .ema-card,
+    .ema-event-card,
+    .ema-service-card-new,
+    .ema-certificate-card,
+    .ema-leader-card,
+    .ema-entity-card-new,
+    .ema-partner-card-new {
+        border-radius: 22px;
+    }
+
+    .ema-card-body {
+        padding: 22px;
+    }
+
+    .ema-btn,
+    .ema-btn-lg {
+        width: 100%;
+    }
+}

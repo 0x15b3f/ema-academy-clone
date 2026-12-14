@@ -1,0 +1,225 @@
+﻿/* =========================================
+   EMA DARK THEME
+========================================= */
+
+body.dark-theme {
+    --ema-color-bg: var(--ema-dark-bg);
+    --ema-color-bg-soft: var(--ema-dark-bg-soft);
+    --ema-color-card: var(--ema-dark-card);
+    --ema-color-text: var(--ema-dark-text);
+    --ema-color-text-soft: var(--ema-dark-text-soft);
+    --ema-color-border: rgba(201,163,78,.24);
+}
+
+/* Base */
+
+body.dark-theme {
+    background: var(--ema-dark-bg);
+    color: var(--ema-dark-text);
+}
+
+    /* Sections */
+
+    body.dark-theme .ema-section-light {
+        background: var(--ema-dark-bg);
+    }
+
+    body.dark-theme .ema-section-soft {
+        background: var(--ema-dark-bg-soft);
+    }
+
+    body.dark-theme .ema-section-header h2,
+    body.dark-theme .ema-page-title,
+    body.dark-theme .ema-heading-xl,
+    body.dark-theme .ema-heading-lg,
+    body.dark-theme .ema-heading-md,
+    body.dark-theme .ema-heading-sm {
+        color: var(--ema-dark-text);
+    }
+
+    body.dark-theme .ema-section-kicker,
+    body.dark-theme .ema-badge-gold {
+        color: var(--ema-color-gold-300);
+        background: rgba(201,163,78,.10);
+        border-color: rgba(201,163,78,.26);
+    }
+
+    /* Cards */
+
+    body.dark-theme .ema-card,
+    body.dark-theme .ema-empty-state {
+        background: var(--ema-dark-card);
+        color: var(--ema-dark-text);
+        border-color: rgba(201,163,78,.22);
+        box-shadow: 0 20px 55px rgba(0,0,0,.35);
+    }
+
+    body.dark-theme .ema-card-title {
+        color: var(--ema-dark-text);
+    }
+
+    body.dark-theme .ema-card-text,
+    body.dark-theme .ema-muted,
+    body.dark-theme .ema-page-subtitle {
+        color: var(--ema-dark-text-soft);
+    }
+
+    /* Modals */
+
+    body.dark-theme .modal-content,
+    body.dark-theme .ema-modal,
+    body.dark-theme .ema-modal-loading {
+        background: var(--ema-dark-card);
+        color: var(--ema-dark-text);
+    }
+
+    body.dark-theme .ema-modal-header {
+        background: radial-gradient(circle at 20% 0%, rgba(201,163,78,.12), transparent 32%), linear-gradient(135deg, rgba(15,42,68,.55), rgba(17,24,39,.96));
+        border-bottom-color: rgba(201,163,78,.14);
+    }
+
+    body.dark-theme .ema-modal-title {
+        color: var(--ema-dark-text);
+    }
+
+    body.dark-theme .ema-modal-body {
+        color: var(--ema-dark-text-soft);
+    }
+
+    body.dark-theme .ema-modal-close {
+        background: rgba(255,255,255,.08);
+        border-color: rgba(255,255,255,.10);
+        color: var(--ema-dark-text);
+    }
+
+    /* Forms */
+
+    body.dark-theme .ema-input,
+    body.dark-theme .ema-textarea,
+    body.dark-theme .ema-select,
+    body.dark-theme .form-control,
+    body.dark-theme .form-select {
+        background: rgba(17,24,39,.96);
+        color: var(--ema-dark-text);
+        border-color: rgba(255,255,255,.10);
+    }
+
+        body.dark-theme .ema-input::placeholder,
+        body.dark-theme .ema-textarea::placeholder {
+            color: #94a3b8;
+        }
+
+    body.dark-theme .ema-label {
+        color: var(--ema-dark-text);
+    }
+
+    /* Buttons */
+
+    body.dark-theme .ema-btn-outline {
+        color: var(--ema-dark-text);
+        border-color: rgba(255,255,255,.14);
+    }
+
+        body.dark-theme .ema-btn-outline:hover {
+            background: rgba(255,255,255,.06);
+        }
+
+    body.dark-theme .ema-icon-btn {
+        background: rgba(255,255,255,.06);
+        color: var(--ema-dark-text);
+        border-color: rgba(255,255,255,.10);
+    }
+
+    /* Header / Footer */
+
+    body.dark-theme .ema-fixed-header,
+    body.dark-theme .ema-header-scrolled {
+        background: rgba(11,15,25,.94) !important;
+        border-bottom-color: rgba(201,163,78,.22);
+    }
+
+    body.dark-theme .ema-footer {
+        background: radial-gradient(circle at 15% 0%, rgba(201,163,78,.12), transparent 28%), linear-gradient(180deg, var(--ema-dark-bg), var(--ema-dark-bg-soft));
+        border-top-color: rgba(201,163,78,.28);
+    }
+
+    body.dark-theme .ema-footer-title,
+    body.dark-theme .ema-footer-block-title {
+        color: var(--ema-dark-text);
+    }
+
+    body.dark-theme .ema-footer-text,
+    body.dark-theme .ema-footer-link,
+    body.dark-theme .ema-footer-contact-line,
+    body.dark-theme .ema-footer-bottom {
+        color: var(--ema-dark-text-soft);
+    }
+
+    /* Scrollbar */
+
+    body.dark-theme ::-webkit-scrollbar-track {
+        background: rgba(255,255,255,.05);
+    }
+
+    /* Bootstrap helpers */
+
+    body.dark-theme .text-dark {
+        color: var(--ema-dark-text) !important;
+    }
+
+    body.dark-theme .bg-white {
+        background: var(--ema-dark-card) !important;
+    }
+
+    body.dark-theme .border {
+        border-color: rgba(201,163,78,.22) !important;
+    }
+    /* =========================================
+   FORCE HOME DARK BACKGROUNDS
+========================================= */
+
+    body.dark-theme,
+    body.dark-theme main,
+    body.dark-theme .ema-home-page {
+        background: var(--ema-dark-bg) !important;
+        color: var(--ema-dark-text) !important;
+    }
+
+        body.dark-theme .ema-section-light {
+            background: var(--ema-dark-bg) !important;
+        }
+
+        body.dark-theme .ema-section-soft,
+        body.dark-theme .ema-contact-section {
+            background: var(--ema-dark-bg-soft) !important;
+        }
+
+        body.dark-theme .ema-container,
+        body.dark-theme .ema-section-content {
+            color: var(--ema-dark-text);
+        }
+        body.dark-theme .ema-page-section,
+        body.dark-theme .ema-page-container,
+        body.dark-theme .ema-home-container,
+        body.dark-theme .home-section,
+        body.dark-theme .soft-section {
+            background: transparent !important;
+            color: var(--ema-dark-text) !important;
+        }
+        body.dark-theme .ema-home-page {
+            background: var(--ema-dark-bg) !important;
+        }
+
+        body.dark-theme .ema-dark-aware-section.ema-section-light {
+            background: var(--ema-dark-bg) !important;
+        }
+
+        body.dark-theme .ema-dark-aware-section.ema-section-soft,
+        body.dark-theme .ema-dark-aware-section.ema-contact-section {
+            background: var(--ema-dark-bg-soft) !important;
+        }
+
+        body.dark-theme .ema-dark-aware-section .ema-container,
+        body.dark-theme .ema-dark-aware-section .ema-section-content {
+            background: transparent !important;
+        }

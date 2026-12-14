@@ -1,0 +1,179 @@
+﻿/* =========================================
+   MODAL
+========================================= */
+
+.ema-modal {
+    border: none;
+    overflow: hidden;
+    border-radius: var(--ema-radius-xl);
+    background: var(--ema-color-card);
+    box-shadow: 0 30px 80px rgba(0,0,0,.24);
+}
+
+.modal-backdrop.show {
+    opacity: .72;
+    backdrop-filter: blur(6px);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ema-modal-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ema-space-5);
+    padding: var(--ema-space-7);
+    background: radial-gradient( circle at 20% 0%, rgba(201,163,78,.16), transparent 32% ), linear-gradient( 135deg, rgba(201,163,78,.10), rgba(15,42,68,.05) );
+    border-bottom: 1px solid rgba(201,163,78,.14);
+}
+
+.ema-modal-title {
+    color: var(--ema-color-navy-300);
+    font-size: var(--ema-font-size-2xl);
+    font-weight: var(--ema-fw-black);
+    line-height: 1.3;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.ema-modal-close {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.75);
+    border: 1px solid rgba(15,42,68,.08);
+    color: var(--ema-color-navy-300);
+    font-size: 1.2rem;
+    transition: transform var(--ema-transition-fast), background var(--ema-transition-fast);
+}
+
+    .ema-modal-close:hover {
+        transform: rotate(90deg);
+        background: rgba(201,163,78,.14);
+    }
+
+/* =========================================
+   BODY
+========================================= */
+
+.ema-modal-body {
+    padding: var(--ema-space-7);
+    color: var(--ema-color-text);
+    line-height: 1.9;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.ema-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ema-space-4);
+    padding: var(--ema-space-6) var(--ema-space-7);
+    border-top: 1px solid rgba(201,163,78,.12);
+}
+
+/* =========================================
+   IMAGE MODAL
+========================================= */
+
+.ema-modal-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ema-radius-lg);
+    background: var(--ema-color-navy-500);
+}
+
+    .ema-modal-media img,
+    .ema-modal-media video {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-theme .ema-modal {
+    background: var(--ema-dark-card);
+    box-shadow: 0 34px 90px rgba(0,0,0,.55);
+}
+
+body.dark-theme .ema-modal-header {
+    background: radial-gradient( circle at 20% 0%, rgba(201,163,78,.12), transparent 32% ), linear-gradient( 135deg, rgba(15,42,68,.55), rgba(17,24,39,.96) );
+    border-bottom: 1px solid rgba(201,163,78,.12);
+}
+
+body.dark-theme .ema-modal-title {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-modal-body {
+    color: var(--ema-dark-text-soft);
+}
+
+body.dark-theme .ema-modal-footer {
+    border-top: 1px solid rgba(201,163,78,.10);
+}
+
+body.dark-theme .ema-modal-close {
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.08);
+    color: var(--ema-dark-text);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .ema-modal-header,
+    .ema-modal-body,
+    .ema-modal-footer {
+        padding: var(--ema-space-6);
+    }
+
+    .ema-modal-title {
+        font-size: var(--ema-font-size-xl);
+    }
+
+    .ema-modal-footer {
+        flex-direction: column;
+    }
+
+        .ema-modal-footer .ema-btn {
+            width: 100%;
+        }
+}
+.ema-modal-loading {
+    min-height: 420px;
+    display: grid;
+    place-items: center;
+    background: var(--ema-color-card);
+}
+
+body.dark-theme .ema-modal-loading {
+    background: var(--ema-dark-card);
+}
+.modal {
+    z-index: 3000 !important;
+}
+
+.modal-backdrop {
+    z-index: 2990 !important;
+}
+
+.modal-dialog {
+    pointer-events: auto;
+}

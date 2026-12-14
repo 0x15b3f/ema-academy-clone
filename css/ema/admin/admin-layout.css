@@ -1,0 +1,44 @@
+﻿/* ADMIN FIXED SIDEBAR - FINAL */
+
+.ema-admin-shell {
+    min-height: 100vh;
+    display: block;
+}
+
+.ema-admin-sidebar {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    width: 310px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1040;
+}
+
+.ema-admin-main {
+    margin-right: 310px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.ema-admin-content {
+    flex: 1;
+    padding: 28px;
+}
+
+/* موبايل */
+@media (max-width: 992px) {
+    .ema-admin-sidebar {
+        transform: translateX(105%);
+        transition: transform .28s ease;
+    }
+
+        .ema-admin-sidebar.is-open {
+            transform: translateX(0);
+        }
+
+    .ema-admin-main {
+        margin-right: 0;
+    }
+}

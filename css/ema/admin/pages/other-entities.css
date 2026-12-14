@@ -1,0 +1,190 @@
+﻿/* =========================================
+   ADMIN - OTHER ENTITIES
+========================================= */
+
+.ema-admin-entities-list,
+.ema-admin-entity-edit-list {
+    display: grid;
+    gap: 38px;
+}
+
+.ema-admin-entities-company-card,
+.ema-admin-entity-edit-card {
+    overflow: hidden;
+    border-radius: 34px;
+    background: var(--ema-color-card);
+    border: 1px solid rgba(201,163,78,.20);
+    box-shadow: 0 18px 45px rgba(15,42,68,.08), 0 3px 0 rgba(201,163,78,.20);
+}
+
+.ema-admin-entities-grid {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ema-admin-entity-card {
+    overflow: hidden;
+    border-radius: 24px;
+    background: rgba(201,163,78,.045);
+    border: 1px solid rgba(201,163,78,.12);
+    transition: .25s ease;
+}
+
+    .ema-admin-entity-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(201,163,78,.35);
+        box-shadow: 0 22px 50px rgba(0,0,0,.12);
+    }
+
+.ema-admin-entity-media {
+    height: 210px;
+    background: var(--ema-color-navy-500);
+}
+
+    .ema-admin-entity-media img,
+    .ema-admin-entity-media .ema-admin-media-placeholder {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ema-admin-entity-media img {
+        object-fit: cover;
+    }
+
+.ema-admin-entity-body {
+    position: relative;
+    padding: 22px;
+}
+
+.ema-admin-entity-logo {
+    width: 58px;
+    height: 58px;
+    margin-top: -50px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgba(201,163,78,.22);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 14px 28px rgba(0,0,0,.12);
+}
+
+    .ema-admin-entity-logo img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+.ema-admin-entity-body h4,
+.ema-admin-entity-edit-card .ema-admin-form-card-head h3 {
+    color: var(--ema-color-navy-300);
+    font-weight: 900;
+    line-height: 1.45;
+}
+
+.ema-admin-entity-body p {
+    color: var(--ema-color-text-soft);
+    line-height: 1.75;
+}
+
+.ema-admin-entity-edit-card {
+    position: relative;
+}
+
+    .ema-admin-entity-edit-card::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0;
+        width: 7px;
+        height: 100%;
+        background: linear-gradient( 180deg, var(--ema-color-gold-400), var(--ema-color-gold-600), transparent );
+    }
+
+    .ema-admin-entity-edit-card .ema-admin-form-card-head {
+        padding: 28px 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        background: radial-gradient(circle at 10% 0%, rgba(201,163,78,.16), transparent 34%), rgba(201,163,78,.055);
+        border-bottom: 1px solid rgba(201,163,78,.18);
+    }
+
+    .ema-admin-entity-edit-card > .ema-admin-form-grid,
+    .ema-admin-entity-edit-card > .ema-admin-form-group,
+    .ema-admin-entity-edit-card > .ema-admin-media-manager {
+        margin-inline: 34px;
+    }
+
+    .ema-admin-entity-edit-card > .ema-admin-form-grid {
+        margin-top: 28px;
+    }
+
+    .ema-admin-entity-edit-card > .ema-admin-form-group {
+        margin-top: 22px;
+    }
+
+    .ema-admin-entity-edit-card > .ema-admin-media-manager {
+        margin-top: 28px;
+        margin-bottom: 34px;
+    }
+
+/* DARK */
+
+body.dark-theme .ema-admin-entities-company-card,
+body.dark-theme .ema-admin-entity-edit-card {
+    background: var(--ema-dark-card);
+    border-color: rgba(201,163,78,.22);
+    box-shadow: 0 18px 45px rgba(0,0,0,.34);
+}
+
+body.dark-theme .ema-admin-entity-card {
+    background: rgba(255,255,255,.045);
+    border-color: rgba(255,255,255,.08);
+}
+
+body.dark-theme .ema-admin-entity-body h4,
+body.dark-theme .ema-admin-entity-edit-card .ema-admin-form-card-head h3 {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-admin-entity-body p {
+    color: var(--ema-dark-text-soft);
+}
+
+body.dark-theme .ema-admin-entity-logo {
+    background: rgba(17,24,39,.95);
+    border-color: rgba(255,255,255,.10);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .ema-admin-entities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .ema-admin-entities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ema-admin-entity-media {
+        height: 180px;
+    }
+
+    .ema-admin-entity-edit-card .ema-admin-form-card-head {
+        padding: 22px;
+    }
+
+    .ema-admin-entity-edit-card > .ema-admin-form-grid,
+    .ema-admin-entity-edit-card > .ema-admin-form-group,
+    .ema-admin-entity-edit-card > .ema-admin-media-manager {
+        margin-inline: 18px;
+    }
+}

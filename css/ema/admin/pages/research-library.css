@@ -1,0 +1,18 @@
+﻿.ema-admin-file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: rgba(201,163,78,.10);
+    border: 1px solid rgba(201,163,78,.22);
+    color: #0f2a44;
+    font-weight: 900;
+    margin-bottom: 14px;
+}
+
+body.dark-theme .ema-admin-file-chip {
+    color: #f8fafc;
+    background: rgba(255,255,255,.05);
+    border-color: rgba(255,255,255,.10);
+}

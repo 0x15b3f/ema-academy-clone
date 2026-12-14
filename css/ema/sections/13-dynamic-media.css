@@ -1,0 +1,756 @@
+﻿/* ============================================================
+   EMA - DYNAMIC MEDIA
+   ============================================================ */
+
+.ema-dynamic-media {
+    width: 100%;
+}
+
+
+/* ============================================================
+   SECTION
+   ============================================================ */
+
+.ema-dm-section {
+    position: relative;
+    width: 100%;
+    padding: clamp(2.5rem, 5vw, 5rem) 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.ema-dm-section-header {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ema-dm-section-title {
+    margin: 0;
+    color: #17251f;
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.ema-dm-section-subtitle {
+    max-width: 760px;
+    margin: .65rem auto 0;
+    color: #344b40;
+    font-size: clamp(.95rem, 1.5vw, 1.08rem);
+    line-height: 1.8;
+    opacity: .82;
+}
+
+
+/* ============================================================
+   SECTION ALIGNMENT
+   ============================================================ */
+
+.ema-dm-align-center .ema-dm-section-header {
+    text-align: center;
+}
+
+.ema-dm-align-right .ema-dm-section-header {
+    text-align: right;
+}
+
+.ema-dm-align-left .ema-dm-section-header {
+    text-align: left;
+}
+
+.ema-dm-align-right .ema-dm-section-subtitle {
+    margin-inline-start: 0;
+}
+
+.ema-dm-align-left .ema-dm-section-subtitle {
+    margin-inline-end: 0;
+}
+
+
+/* ============================================================
+   THEMES
+   ============================================================ */
+
+.ema-dm-theme-default {
+    background: var(--ema-bg, #f6f4ef);
+    color: var(--ema-text, #17251f);
+}
+
+.ema-dm-theme-gold {
+    background: linear-gradient( 135deg, rgba(172, 137, 70, .13), rgba(255, 255, 255, .02) );
+    color: var(--ema-text, #17251f);
+}
+
+.ema-dm-theme-dark {
+    background: #101b17;
+    color: #f6f2e8;
+}
+
+.ema-dm-theme-transparent {
+    background: transparent;
+}
+
+
+/* Explicit dark Dynamic Media theme */
+.ema-dm-theme-dark .ema-dm-section-title {
+    color: #f7f3e9;
+}
+
+.ema-dm-theme-dark .ema-dm-section-subtitle {
+    color: #ded8c9;
+}
+
+
+/* ============================================================
+   GLOBAL DARK MODE
+   Supports the project's possible theme roots
+   ============================================================ */
+
+html[data-theme="dark"] .ema-dm-section-title,
+html[data-bs-theme="dark"] .ema-dm-section-title,
+html.dark .ema-dm-section-title,
+html.dark-mode .ema-dm-section-title,
+html.theme-dark .ema-dm-section-title,
+body[data-theme="dark"] .ema-dm-section-title,
+body[data-bs-theme="dark"] .ema-dm-section-title,
+body.dark .ema-dm-section-title,
+body.dark-mode .ema-dm-section-title,
+body.theme-dark .ema-dm-section-title,
+.dark-theme .ema-dm-section-title {
+    color: #f7f3e9 !important;
+}
+
+html[data-theme="dark"] .ema-dm-section-subtitle,
+html[data-bs-theme="dark"] .ema-dm-section-subtitle,
+html.dark .ema-dm-section-subtitle,
+html.dark-mode .ema-dm-section-subtitle,
+html.theme-dark .ema-dm-section-subtitle,
+body[data-theme="dark"] .ema-dm-section-subtitle,
+body[data-bs-theme="dark"] .ema-dm-section-subtitle,
+body.dark .ema-dm-section-subtitle,
+body.dark-mode .ema-dm-section-subtitle,
+body.theme-dark .ema-dm-section-subtitle,
+.dark-theme .ema-dm-section-subtitle {
+    color: #ded8c9 !important;
+    opacity: .9;
+}
+
+
+/* ============================================================
+   STAGE
+   ============================================================ */
+
+.ema-dm-stage {
+    position: relative;
+    width: min(1320px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.ema-dm-items {
+    position: relative;
+}
+
+
+/* ============================================================
+   SLIDER - FULL WIDTH
+   ============================================================ */
+
+.ema-dm-layout-slider .ema-dm-stage {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+}
+
+.ema-dm-layout-slider .ema-dm-items {
+    width: 100%;
+    min-height: clamp(360px, 54vw, 680px);
+}
+
+.ema-dm-layout-slider .ema-dm-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(360px, 54vw, 680px);
+    border-radius: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease, visibility .5s ease;
+}
+
+    .ema-dm-layout-slider .ema-dm-item.is-active {
+        position: relative;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+
+/* ============================================================
+   NON-SLIDER LAYOUTS
+   ============================================================ */
+
+.ema-dm-layout-grid .ema-dm-stage,
+.ema-dm-layout-cards .ema-dm-stage,
+.ema-dm-layout-featured .ema-dm-stage {
+    width: min(1320px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+
+/* ============================================================
+   COMMON ITEM
+   ============================================================ */
+
+.ema-dm-item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #111a16;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .12);
+}
+
+.ema-dm-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+    .ema-dm-media picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+.ema-dm-image,
+.ema-dm-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ema-dm-image {
+    transition: transform .55s ease;
+}
+
+.ema-dm-item:hover .ema-dm-image {
+    transform: scale(1.025);
+}
+
+
+/* ============================================================
+   OVERLAY
+   ============================================================ */
+
+.ema-dm-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ema-dm-overlay-none .ema-dm-overlay {
+    background: transparent;
+}
+
+.ema-dm-overlay-light .ema-dm-overlay {
+    background: linear-gradient( 180deg, rgba(0, 0, 0, .04), rgba(0, 0, 0, .36) );
+}
+
+.ema-dm-overlay-medium .ema-dm-overlay {
+    background: linear-gradient( 180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .62) );
+}
+
+.ema-dm-overlay-strong .ema-dm-overlay {
+    background: linear-gradient( 180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .78) );
+}
+
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+
+.ema-dm-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(1.35rem, 4vw, 3.5rem);
+    pointer-events: none;
+}
+
+.ema-dm-content-inner {
+    width: min(760px, 100%);
+    color: #fff;
+    pointer-events: auto;
+}
+
+.ema-dm-item-align-center .ema-dm-content {
+    justify-content: center;
+    text-align: center;
+}
+
+.ema-dm-item-align-right .ema-dm-content {
+    justify-content: flex-start;
+    text-align: right;
+}
+
+.ema-dm-item-align-left .ema-dm-content {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+[dir="ltr"] .ema-dm-item-align-right .ema-dm-content {
+    justify-content: flex-end;
+}
+
+[dir="rtl"] .ema-dm-item-align-left .ema-dm-content {
+    justify-content: flex-end;
+}
+
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+
+.ema-dm-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    margin-bottom: .8rem;
+    padding: .35rem .85rem;
+    border: 1px solid rgba(255, 255, 255, .32);
+    border-radius: 999px;
+    background: rgba(12, 24, 19, .62);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   ITEM TYPOGRAPHY
+   ============================================================ */
+
+.ema-dm-title {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.55rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.ema-dm-subtitle {
+    margin: .75rem 0 0;
+    color: #fff;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.ema-dm-description {
+    max-width: 700px;
+    margin: .8rem 0 0;
+    color: #fff;
+    font-size: clamp(.92rem, 1.5vw, 1.05rem);
+    line-height: 1.8;
+    opacity: .92;
+}
+
+.ema-dm-item-align-center .ema-dm-description {
+    margin-inline: auto;
+}
+
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+
+.ema-dm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1.25rem;
+}
+
+.ema-dm-item-align-center .ema-dm-actions {
+    justify-content: center;
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.ema-dm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.8rem;
+    padding: .65rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: .7rem;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+    .ema-dm-btn:hover {
+        transform: translateY(-2px);
+    }
+
+.ema-dm-btn-primary {
+    background: #b99652;
+    color: #111a16;
+}
+
+    .ema-dm-btn-primary:hover {
+        background: #caa65f;
+        color: #111a16;
+    }
+
+.ema-dm-btn-secondary {
+    border-color: rgba(255, 255, 255, .6);
+    background: rgba(15, 28, 22, .35);
+    color: #fff;
+}
+
+    .ema-dm-btn-secondary:hover {
+        border-color: #fff;
+        background: rgba(15, 28, 22, .65);
+        color: #fff;
+    }
+
+
+/* ============================================================
+   SLIDER NAVIGATION
+   ============================================================ */
+
+.ema-dm-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 50%;
+    background: rgba(10, 20, 16, .62);
+    color: #fff;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+    .ema-dm-nav:hover {
+        background: rgba(10, 20, 16, .88);
+        transform: translateY(-50%) scale(1.05);
+    }
+
+    .ema-dm-nav:disabled {
+        cursor: default;
+        opacity: .4;
+    }
+
+    .ema-dm-nav span {
+        font-size: 2rem;
+        line-height: 1;
+    }
+
+.ema-dm-nav-prev {
+    left: 1rem;
+}
+
+.ema-dm-nav-next {
+    right: 1rem;
+}
+
+[dir="rtl"] .ema-dm-nav-prev {
+    right: 1rem;
+    left: auto;
+}
+
+[dir="rtl"] .ema-dm-nav-next {
+    right: auto;
+    left: 1rem;
+}
+
+
+/* ============================================================
+   SLIDER PAGINATION
+   ============================================================ */
+
+.ema-dm-pagination {
+    position: absolute;
+    right: 0;
+    bottom: 1.25rem;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    pointer-events: none;
+}
+
+.ema-dm-dot {
+    width: .7rem;
+    height: .7rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .28);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: width .25s ease, background-color .25s ease;
+}
+
+    .ema-dm-dot.is-active {
+        width: 1.9rem;
+        background: #c5a15a;
+    }
+
+
+/* ============================================================
+   GRID
+   ============================================================ */
+
+.ema-dm-layout-grid .ema-dm-items {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax(min(280px, 100%), 1fr) );
+    gap: 1.25rem;
+}
+
+.ema-dm-layout-grid .ema-dm-item {
+    min-height: 360px;
+}
+
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+
+.ema-dm-layout-cards .ema-dm-items {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax(min(310px, 100%), 1fr) );
+    gap: 1.5rem;
+}
+
+.ema-dm-layout-cards .ema-dm-item {
+    min-height: 420px;
+}
+
+
+/* ============================================================
+   FEATURED
+   ============================================================ */
+
+.ema-dm-layout-featured .ema-dm-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.ema-dm-layout-featured .ema-dm-item {
+    min-height: 330px;
+}
+
+    .ema-dm-layout-featured .ema-dm-item:first-child {
+        grid-row: span 2;
+        min-height: 685px;
+    }
+
+
+/* ============================================================
+   CONTENT WITHOUT MEDIA
+   ============================================================ */
+
+.ema-dm-no-media {
+    min-height: 280px;
+    background: linear-gradient( 135deg, #152a21, #0c1713 );
+}
+
+    .ema-dm-no-media .ema-dm-content {
+        position: relative;
+        min-height: inherit;
+        align-items: center;
+    }
+
+
+/* ============================================================
+   VIDEO
+   ============================================================ */
+
+.ema-dm-video {
+    background: #000;
+}
+
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+.ema-dm-btn:focus-visible,
+.ema-dm-nav:focus-visible,
+.ema-dm-dot:focus-visible {
+    outline: 3px solid #d4b36c;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+
+    .ema-dm-layout-featured .ema-dm-items {
+        grid-template-columns: 1fr;
+    }
+
+    .ema-dm-layout-featured .ema-dm-item:first-child {
+        grid-row: auto;
+        min-height: 480px;
+    }
+
+    .ema-dm-layout-featured .ema-dm-item {
+        min-height: 380px;
+    }
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+
+    .ema-dm-section {
+        padding-block: 2.5rem;
+    }
+
+    .ema-dm-section-header {
+        width: min(100% - 1rem, 1180px);
+    }
+
+    /*
+       Grid / Cards / Featured remain contained.
+       Slider stays full width.
+    */
+    .ema-dm-layout-grid .ema-dm-stage,
+    .ema-dm-layout-cards .ema-dm-stage,
+    .ema-dm-layout-featured .ema-dm-stage {
+        width: min(100% - 1rem, 1320px);
+    }
+
+    .ema-dm-layout-slider .ema-dm-stage {
+        width: 100%;
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    .ema-dm-layout-slider .ema-dm-items,
+    .ema-dm-layout-slider .ema-dm-item {
+        min-height: 500px;
+    }
+
+    .ema-dm-layout-slider .ema-dm-item {
+        border-radius: 0;
+    }
+
+    .ema-dm-content {
+        padding: 1.25rem 1.1rem 3.5rem;
+    }
+
+    .ema-dm-title {
+        font-size: clamp(1.45rem, 7vw, 2.1rem);
+    }
+
+    .ema-dm-description {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+    }
+
+    .ema-dm-nav {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+
+    .ema-dm-nav-prev {
+        left: .5rem;
+    }
+
+    .ema-dm-nav-next {
+        right: .5rem;
+    }
+
+    [dir="rtl"] .ema-dm-nav-prev {
+        right: .5rem;
+        left: auto;
+    }
+
+    [dir="rtl"] .ema-dm-nav-next {
+        right: auto;
+        left: .5rem;
+    }
+
+    .ema-dm-actions {
+        gap: .55rem;
+    }
+
+    .ema-dm-btn {
+        min-height: 2.65rem;
+        padding-inline: 1rem;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 479.98px) {
+
+    .ema-dm-layout-slider .ema-dm-items,
+    .ema-dm-layout-slider .ema-dm-item {
+        min-height: 460px;
+    }
+
+    .ema-dm-section-title {
+        font-size: 1.55rem;
+    }
+
+    .ema-dm-section-subtitle {
+        font-size: .92rem;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-dm-item,
+    .ema-dm-image,
+    .ema-dm-btn,
+    .ema-dm-nav,
+    .ema-dm-dot {
+        transition: none;
+    }
+
+        .ema-dm-item:hover .ema-dm-image {
+            transform: none;
+        }
+}

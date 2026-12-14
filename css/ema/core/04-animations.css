@@ -1,0 +1,611 @@
+﻿/* =========================================================
+   EMA ANIMATION SYSTEM
+   Progressive Enhancement / Performance / SEO Safe
+========================================================= */
+
+
+/* =========================================================
+   KEYFRAMES
+========================================================= */
+
+@keyframes emaFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes emaFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes emaScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes emaGoldSweep {
+    0% {
+        transform: translateX(-130%) skewX(-16deg);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translateX(130%) skewX(-16deg);
+        opacity: 0;
+    }
+}
+
+@keyframes emaSoftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes emaPulseGlow {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .9;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes emaTitleShine {
+    from {
+        background-position: 120% 0;
+    }
+
+    to {
+        background-position: -20% 0;
+    }
+}
+
+
+/* =========================================================
+   GENERIC ANIMATION HELPERS
+========================================================= */
+
+.ema-animate-fade-up {
+    animation: emaFadeUp .7s ease both;
+}
+
+.ema-animate-fade-in {
+    animation: emaFadeIn .6s ease both;
+}
+
+.ema-animate-scale-in {
+    animation: emaScaleIn .5s ease both;
+}
+
+.ema-delay-1 {
+    animation-delay: .08s;
+}
+
+.ema-delay-2 {
+    animation-delay: .16s;
+}
+
+.ema-delay-3 {
+    animation-delay: .24s;
+}
+
+.ema-delay-4 {
+    animation-delay: .32s;
+}
+
+
+/* =========================================================
+   IMPORTANT:
+   CONTENT IS VISIBLE BY DEFAULT
+
+   This is intentional.
+
+   If JavaScript fails, IntersectionObserver fails,
+   CSP blocks something, or the browser does not support
+   the animation system, all page content remains visible.
+
+   JavaScript adds:
+       html.ema-motion-ready
+
+   Only then are unrevealed sections temporarily hidden.
+========================================================= */
+
+.ema-scroll-section {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+
+/* =========================================================
+   MOTION ENABLED
+========================================================= */
+
+html.ema-motion-ready .ema-scroll-section {
+    transition: opacity .72s cubic-bezier(.22, 1, .36, 1), transform .72s cubic-bezier(.22, 1, .36, 1);
+    will-change: opacity, transform;
+}
+
+
+    /* =========================================================
+   SECTION INITIAL STATES
+   ONLY WHEN JS HAS SUCCESSFULLY INITIALIZED
+========================================================= */
+
+    html.ema-motion-ready
+    .ema-scroll-section:not(.is-visible) {
+        opacity: 0;
+    }
+
+
+    /* FROM BOTTOM */
+
+    html.ema-motion-ready
+    .ema-scroll-section.ema-anim-from-bottom:not(.is-visible) {
+        transform: translate3d(0, 52px, 0);
+    }
+
+
+    /* FROM LEFT */
+
+    html.ema-motion-ready
+    .ema-scroll-section.ema-anim-from-left:not(.is-visible) {
+        transform: translate3d(-58px, 0, 0);
+    }
+
+
+    /* FROM RIGHT */
+
+    html.ema-motion-ready
+    .ema-scroll-section.ema-anim-from-right:not(.is-visible) {
+        transform: translate3d(58px, 0, 0);
+    }
+
+
+/* RTL DIRECTION */
+
+html[dir="rtl"].ema-motion-ready
+.ema-scroll-section.ema-anim-from-left:not(.is-visible) {
+    transform: translate3d(58px, 0, 0);
+}
+
+html[dir="rtl"].ema-motion-ready
+.ema-scroll-section.ema-anim-from-right:not(.is-visible) {
+    transform: translate3d(-58px, 0, 0);
+}
+
+
+/* ZOOM */
+
+html.ema-motion-ready
+.ema-scroll-section.ema-anim-zoom:not(.is-visible) {
+    transform: scale(.97);
+}
+
+
+/* =========================================================
+   VISIBLE SECTION
+========================================================= */
+
+html.ema-motion-ready
+.ema-scroll-section.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.ema-scroll-section .ema-section-header {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* Only animate when motion system is active */
+
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-section-header {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+}
+
+html.ema-motion-ready
+.ema-scroll-section
+.ema-section-header {
+    transition: opacity .55s ease .05s, transform .55s cubic-bezier(.22, 1, .36, 1) .05s;
+}
+
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-section-header {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================================
+   GOLD UNDERLINE
+========================================================= */
+
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-section-header h2::after {
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+}
+
+html.ema-motion-ready
+.ema-scroll-section
+.ema-section-header h2::after {
+    transition: transform .65s ease .18s;
+}
+
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-section-header h2::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+
+/* =========================================================
+   SECTION CONTENT
+========================================================= */
+
+.ema-scroll-section .ema-section-content {
+    opacity: 1;
+    transform: none;
+}
+
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-section-content {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+}
+
+html.ema-motion-ready
+.ema-scroll-section
+.ema-section-content {
+    transition: opacity .58s ease .12s, transform .58s cubic-bezier(.22, 1, .36, 1) .12s;
+}
+
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-section-content {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================================
+   CARD ENTRANCE
+========================================================= */
+
+.ema-scroll-section .ema-event-card,
+.ema-scroll-section .ema-certificate-card,
+.ema-scroll-section .ema-service-card-new,
+.ema-scroll-section .ema-leader-card,
+.ema-scroll-section .ema-entity-card-new,
+.ema-scroll-section .ema-entity-card-service,
+.ema-scroll-section .ema-partner-card-new,
+.ema-scroll-section .ema-contact-info-card,
+.ema-scroll-section .ema-contact-form-card {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* Hide cards only when JS animation system is active */
+
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-event-card,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-certificate-card,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-service-card-new,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-leader-card,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-entity-card-new,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-entity-card-service,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-partner-card-new,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-contact-info-card,
+html.ema-motion-ready
+.ema-scroll-section:not(.is-visible)
+.ema-contact-form-card {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(.985);
+}
+
+
+/* Card transitions */
+
+html.ema-motion-ready
+.ema-scroll-section
+.ema-event-card,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-certificate-card,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-service-card-new,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-leader-card,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-entity-card-new,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-entity-card-service,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-partner-card-new,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-contact-info-card,
+html.ema-motion-ready
+.ema-scroll-section
+.ema-contact-form-card {
+    transition: opacity .48s ease, transform .48s cubic-bezier(.22, 1, .36, 1);
+}
+
+
+/* Visible cards */
+
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-event-card,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-certificate-card,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-service-card-new,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-leader-card,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-entity-card-new,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-entity-card-service,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-partner-card-new,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-contact-info-card,
+html.ema-motion-ready
+.ema-scroll-section.is-visible
+.ema-contact-form-card {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================================
+   DESKTOP STAGGER
+========================================================= */
+
+@media (min-width: 651px) {
+
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible article:nth-child(1),
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible
+    .ema-contact-info-card {
+        transition-delay: .06s;
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible article:nth-child(2),
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible
+    .ema-contact-form-card {
+        transition-delay: .12s;
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible article:nth-child(3) {
+        transition-delay: .18s;
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible article:nth-child(4) {
+        transition-delay: .24s;
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible article:nth-child(5) {
+        transition-delay: .30s;
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible article:nth-child(6) {
+        transition-delay: .36s;
+    }
+}
+
+
+/* =========================================================
+   TITLE SHINE
+   Desktop only to reduce mobile paint cost
+========================================================= */
+
+@media (min-width: 651px) {
+
+    html.ema-motion-ready
+    .ema-scroll-section.is-visible
+    .ema-section-header h2 {
+        background: linear-gradient( 90deg, currentColor 0%, currentColor 38%, var(--ema-color-gold-500) 50%, currentColor 62%, currentColor 100% );
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: emaTitleShine 1.05s ease .18s both;
+    }
+}
+
+
+/* =========================================================
+   MOBILE OPTIMIZATION
+========================================================= */
+
+@media (max-width: 650px) {
+
+    /*
+       Keep animation, but make it significantly lighter.
+
+       No blur.
+       No long stagger.
+       Smaller translations.
+       Shorter durations.
+    */
+
+    html.ema-motion-ready
+    .ema-scroll-section {
+        filter: none !important;
+        transition: opacity .42s ease, transform .42s cubic-bezier(.22, 1, .36, 1);
+    }
+
+        html.ema-motion-ready
+        .ema-scroll-section.ema-anim-from-bottom:not(.is-visible) {
+            transform: translate3d(0, 24px, 0);
+        }
+
+        html.ema-motion-ready
+        .ema-scroll-section.ema-anim-from-left:not(.is-visible) {
+            transform: translate3d(-24px, 0, 0);
+        }
+
+        html.ema-motion-ready
+        .ema-scroll-section.ema-anim-from-right:not(.is-visible) {
+            transform: translate3d(24px, 0, 0);
+        }
+
+    html[dir="rtl"].ema-motion-ready
+    .ema-scroll-section.ema-anim-from-left:not(.is-visible) {
+        transform: translate3d(24px, 0, 0);
+    }
+
+    html[dir="rtl"].ema-motion-ready
+    .ema-scroll-section.ema-anim-from-right:not(.is-visible) {
+        transform: translate3d(-24px, 0, 0);
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section.ema-anim-zoom:not(.is-visible) {
+        transform: scale(.985);
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-section-header,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-section-content {
+        transition-duration: .40s;
+        transition-delay: 0s;
+    }
+
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-event-card,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-certificate-card,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-service-card-new,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-leader-card,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-entity-card-new,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-entity-card-service,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-partner-card-new,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-contact-info-card,
+    html.ema-motion-ready
+    .ema-scroll-section
+    .ema-contact-form-card {
+        transition-duration: .38s;
+        transition-delay: 0s !important;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY / REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html.ema-motion-ready
+    .ema-scroll-section,
+    html.ema-motion-ready
+    .ema-scroll-section *,
+    html.ema-motion-ready
+    .ema-scroll-section::before,
+    html.ema-motion-ready
+    .ema-scroll-section::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+    }
+}

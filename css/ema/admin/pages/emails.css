@@ -1,0 +1,127 @@
+﻿/* =========================================
+   ADMIN - EMAILS
+========================================= */
+
+.ema-admin-email-list {
+    padding: 24px;
+    display: grid;
+    gap: 22px;
+}
+
+.ema-admin-email-card {
+    overflow: hidden;
+    border-radius: 26px;
+    background: #fff;
+    border: 1px solid rgba(201,163,78,.16);
+    box-shadow: 0 14px 34px rgba(15,42,68,.07);
+}
+
+.ema-admin-email-head {
+    padding: 22px 24px;
+    background: linear-gradient(135deg, rgba(201,163,78,.10), rgba(255,255,255,.85));
+    border-bottom: 1px solid rgba(201,163,78,.14);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+    .ema-admin-email-head h4 {
+        margin: 10px 0 0;
+        color: #0f2a44;
+        font-weight: 950;
+        line-height: 1.45;
+    }
+
+.ema-admin-email-date {
+    font-size: .9rem;
+    font-weight: 900;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.ema-admin-email-meta {
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    border-bottom: 1px solid rgba(201,163,78,.12);
+}
+
+    .ema-admin-email-meta div {
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(201,163,78,.055);
+        border: 1px solid rgba(201,163,78,.12);
+    }
+
+    .ema-admin-email-meta strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #0f2a44;
+        font-weight: 950;
+    }
+
+    .ema-admin-email-meta span,
+    .ema-admin-email-meta a {
+        color: #64748b;
+        font-weight: 800;
+        text-decoration: none;
+        word-break: break-word;
+    }
+
+.ema-admin-email-body {
+    padding: 24px;
+    color: #334155;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+.ema-admin-email-card .ema-admin-row-actions {
+    padding: 0 24px 24px;
+}
+
+/* DARK */
+
+body.dark-theme .ema-admin-email-card {
+    background: #111827;
+    border-color: rgba(255,255,255,.09);
+}
+
+body.dark-theme .ema-admin-email-head {
+    background: linear-gradient(135deg, rgba(201,163,78,.09), rgba(255,255,255,.03));
+    border-bottom-color: rgba(255,255,255,.08);
+}
+
+    body.dark-theme .ema-admin-email-head h4,
+    body.dark-theme .ema-admin-email-meta strong {
+        color: #f8fafc;
+    }
+
+body.dark-theme .ema-admin-email-date,
+body.dark-theme .ema-admin-email-meta span,
+body.dark-theme .ema-admin-email-meta a,
+body.dark-theme .ema-admin-email-body {
+    color: #cbd5e1;
+}
+
+body.dark-theme .ema-admin-email-meta div {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(255,255,255,.08);
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .ema-admin-email-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .ema-admin-email-head,
+    .ema-admin-email-meta,
+    .ema-admin-email-body,
+    .ema-admin-email-card .ema-admin-row-actions {
+        padding-inline: 18px;
+    }
+}

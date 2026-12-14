@@ -1,0 +1,172 @@
+﻿/* =========================================
+   BUTTON SYSTEM
+========================================= */
+
+.ema-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ema-space-2);
+    padding-inline: var(--ema-space-6);
+    border-radius: var(--ema-radius-full);
+    font-size: var(--ema-font-size-sm);
+    font-weight: var(--ema-fw-black);
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition: transform var(--ema-transition-fast), box-shadow var(--ema-transition-fast), background var(--ema-transition-fast), color var(--ema-transition-fast), border-color var(--ema-transition-fast);
+}
+
+    .ema-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient( 120deg, transparent, rgba(255,255,255,.28), transparent );
+        transform: translateX(-120%);
+        transition: transform .65s ease;
+    }
+
+    .ema-btn:hover {
+        transform: translateY(-2px);
+    }
+
+        .ema-btn:hover::before {
+            transform: translateX(120%);
+        }
+
+    .ema-btn:active {
+        transform: translateY(0);
+    }
+
+/* =========================================
+   GOLD BUTTON
+========================================= */
+
+.ema-btn-gold {
+    background: linear-gradient( 135deg, var(--ema-color-gold-300), var(--ema-color-gold-500), var(--ema-color-gold-600) );
+    color: var(--ema-color-navy-500);
+    box-shadow: var(--ema-shadow-gold);
+}
+
+    .ema-btn-gold:hover {
+        color: var(--ema-color-navy-500);
+        box-shadow: 0 22px 52px rgba(201,163,78,.36);
+    }
+
+/* =========================================
+   NAVY BUTTON
+========================================= */
+
+.ema-btn-navy {
+    background: linear-gradient( 135deg, var(--ema-color-navy-300), var(--ema-color-navy-500) );
+    color: var(--ema-color-white);
+    box-shadow: 0 16px 34px rgba(6,21,34,.22);
+}
+
+    .ema-btn-navy:hover {
+        color: var(--ema-color-white);
+        box-shadow: 0 22px 52px rgba(6,21,34,.32);
+    }
+
+/* =========================================
+   OUTLINE BUTTON
+========================================= */
+
+.ema-btn-outline {
+    background: transparent;
+    color: var(--ema-color-navy-300);
+    border: 1px solid rgba(15,42,68,.18);
+}
+
+    .ema-btn-outline:hover {
+        background: rgba(15,42,68,.06);
+        color: var(--ema-color-navy-300);
+        border-color: rgba(201,163,78,.35);
+    }
+
+/* =========================================
+   GHOST BUTTON
+========================================= */
+
+.ema-btn-ghost {
+    background: rgba(255,255,255,.08);
+    color: var(--ema-color-white);
+    border: 1px solid rgba(255,255,255,.16);
+}
+
+    .ema-btn-ghost:hover {
+        background: rgba(255,255,255,.14);
+        color: var(--ema-color-white);
+        border-color: rgba(201,163,78,.34);
+    }
+
+/* =========================================
+   SIZES
+========================================= */
+
+.ema-btn-sm {
+    min-height: 40px;
+    padding-inline: var(--ema-space-5);
+    font-size: var(--ema-font-size-xs);
+}
+
+.ema-btn-lg {
+    min-height: 56px;
+    padding-inline: var(--ema-space-8);
+    font-size: var(--ema-font-size-md);
+}
+
+/* =========================================
+   ICON BUTTON
+========================================= */
+
+.ema-icon-btn {
+    width: 46px;
+    height: 46px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(15,42,68,.06);
+    color: var(--ema-color-navy-300);
+    border: 1px solid rgba(15,42,68,.10);
+    transition: transform var(--ema-transition-fast), background var(--ema-transition-fast), border-color var(--ema-transition-fast);
+}
+
+    .ema-icon-btn:hover {
+        transform: translateY(-2px);
+        background: rgba(201,163,78,.10);
+        border-color: rgba(201,163,78,.28);
+    }
+
+/* =========================================
+   FULL WIDTH
+========================================= */
+
+.ema-btn-block {
+    width: 100%;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-theme .ema-btn-outline {
+    color: var(--ema-dark-text);
+    border-color: rgba(255,255,255,.14);
+}
+
+    body.dark-theme .ema-btn-outline:hover {
+        background: rgba(255,255,255,.06);
+        color: var(--ema-dark-text);
+    }
+
+body.dark-theme .ema-icon-btn {
+    background: rgba(255,255,255,.06);
+    color: var(--ema-dark-text);
+    border-color: rgba(255,255,255,.10);
+}

@@ -1,0 +1,383 @@
+﻿/* =========================================
+   ADMIN - COMPANY INFO
+========================================= */
+
+.ema-admin-company-list {
+    display: grid;
+    gap: 26px;
+}
+
+.ema-admin-company-card {
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--ema-color-card);
+    border: 1px solid rgba(201,163,78,.16);
+    box-shadow: var(--ema-shadow-md);
+}
+
+.ema-admin-company-card-head {
+    padding: 24px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(201,163,78,.14);
+}
+
+    .ema-admin-company-card-head h3 {
+        margin: 8px 0 0;
+        color: var(--ema-color-navy-300);
+        font-weight: 900;
+    }
+
+.ema-admin-id {
+    color: var(--ema-color-text-soft);
+    font-weight: 800;
+    font-size: .9rem;
+}
+
+.ema-admin-row-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ema-admin-trans-grid {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ema-admin-trans-card {
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(201,163,78,.045);
+    border: 1px solid rgba(201,163,78,.12);
+}
+
+.ema-admin-trans-media {
+    height: 220px;
+    background: var(--ema-color-navy-500);
+}
+
+    .ema-admin-trans-media img,
+    .ema-admin-media-placeholder {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ema-admin-trans-media img {
+        object-fit: cover;
+    }
+
+.ema-admin-media-placeholder {
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 900;
+}
+
+.ema-admin-trans-body {
+    padding: 20px;
+}
+
+    .ema-admin-trans-body h4 {
+        margin: 14px 0 8px;
+        color: var(--ema-color-navy-300);
+        font-weight: 900;
+    }
+
+.ema-admin-slogan {
+    color: var(--ema-color-gold-600);
+    font-weight: 900;
+}
+
+.ema-admin-desc {
+    color: var(--ema-color-text-soft);
+    line-height: 1.8;
+}
+
+.ema-admin-delete-preview {
+    margin: 28px 0;
+    padding: 24px;
+    border-radius: 22px;
+    background: rgba(220,38,38,.045);
+    border: 1px solid rgba(220,38,38,.12);
+}
+
+    .ema-admin-delete-preview h4 {
+        color: var(--ema-color-navy-300);
+        font-weight: 900;
+    }
+
+/* DARK */
+
+body.dark-theme .ema-admin-company-card {
+    background: var(--ema-dark-card);
+    border-color: rgba(201,163,78,.20);
+}
+
+body.dark-theme .ema-admin-company-card-head h3,
+body.dark-theme .ema-admin-trans-body h4,
+body.dark-theme .ema-admin-delete-preview h4 {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-admin-trans-card {
+    background: rgba(255,255,255,.045);
+    border-color: rgba(255,255,255,.08);
+}
+
+body.dark-theme .ema-admin-desc,
+body.dark-theme .ema-admin-id {
+    color: var(--ema-dark-text-soft);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .ema-admin-trans-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .ema-admin-company-card-head {
+        align-items: stretch;
+    }
+
+    .ema-admin-row-actions {
+        flex-direction: column;
+    }
+
+    .ema-admin-trans-media {
+        height: 180px;
+    }
+}
+.ema-admin-company-preview {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 0;
+}
+
+.ema-admin-company-preview-media {
+    min-height: 280px;
+    background: var(--ema-color-navy-500);
+}
+
+    .ema-admin-company-preview-media img,
+    .ema-admin-company-preview-media .ema-admin-media-placeholder {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ema-admin-company-preview-media img {
+        object-fit: cover;
+    }
+
+.ema-admin-company-preview-body {
+    padding: 30px;
+}
+
+    .ema-admin-company-preview-body h4 {
+        margin-top: 16px;
+        color: var(--ema-color-navy-300);
+        font-weight: 900;
+        font-size: 1.45rem;
+    }
+
+.ema-admin-form-grid,
+.ema-admin-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ema-admin-upload-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ema-admin-delete-warning {
+    color: #dc2626;
+    font-weight: 800;
+}
+
+body.dark-theme .ema-admin-company-preview-body h4 {
+    color: var(--ema-dark-text);
+}
+
+@media (max-width: 992px) {
+    .ema-admin-company-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .ema-admin-form-grid,
+    .ema-admin-upload-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   COMPANY INFO MEDIA MANAGER
+========================================= */
+
+.ema-admin-media-manager {
+    margin-top: 28px;
+    padding: 24px;
+    border-radius: 24px;
+    background: rgba(201,163,78,.045);
+    border: 1px solid rgba(201,163,78,.14);
+}
+
+    .ema-admin-media-manager h3 {
+        margin-bottom: 22px;
+        color: var(--ema-color-navy-300);
+        font-weight: 900;
+    }
+
+.ema-admin-media-section {
+    margin-bottom: 30px;
+}
+
+    .ema-admin-media-section > label {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--ema-color-navy-300);
+        font-weight: 900;
+    }
+
+.ema-admin-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.ema-admin-media-item {
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+    border-radius: 18px;
+    background: var(--ema-color-navy-500);
+    border: 1px solid rgba(201,163,78,.18);
+    box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+
+    .ema-admin-media-item img,
+    .ema-admin-media-item video {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .ema-admin-media-item.video video {
+        object-fit: contain;
+        background: #000;
+    }
+
+.ema-admin-media-remove {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(220,38,38,.92);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.ema-admin-upload-box {
+    min-height: 120px;
+    display: grid !important;
+    place-items: center;
+    border-radius: 20px;
+    border: 2px dashed rgba(201,163,78,.38);
+    background: rgba(201,163,78,.055);
+    color: var(--ema-color-gold-600);
+    font-weight: 900;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+    .ema-admin-upload-box:hover {
+        background: rgba(201,163,78,.10);
+        border-color: rgba(201,163,78,.70);
+    }
+
+    .ema-admin-upload-box input {
+        display: none;
+    }
+
+body.dark-theme .ema-admin-media-manager {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(201,163,78,.18);
+}
+
+    body.dark-theme .ema-admin-media-manager h3,
+    body.dark-theme .ema-admin-media-section > label {
+        color: var(--ema-dark-text);
+    }
+
+@media (max-width: 650px) {
+    .ema-admin-media-manager {
+        padding: 18px;
+    }
+
+    .ema-admin-media-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ema-admin-media-item img,
+    .ema-admin-media-item video {
+        height: 120px;
+    }
+}
+.ema-admin-lang-tabs {
+    display: grid;
+    gap: 18px;
+}
+
+.ema-admin-lang-tabs-head {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ema-admin-tab-btn {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid rgba(201,163,78,.22);
+    border-radius: 999px;
+    background: rgba(201,163,78,.07);
+    color: var(--ema-color-navy-300);
+    font-weight: 900;
+}
+
+    .ema-admin-tab-btn.active {
+        background: linear-gradient(135deg, var(--ema-color-gold-400), var(--ema-color-gold-600));
+        color: var(--ema-color-navy-500);
+    }
+
+.ema-admin-tab-panel {
+    display: none;
+}
+
+    .ema-admin-tab-panel.active {
+        display: block;
+    }
+
+body.dark-theme .ema-admin-tab-btn {
+    color: var(--ema-dark-text);
+    background: rgba(255,255,255,.05);
+}
+
+    body.dark-theme .ema-admin-tab-btn.active {
+        color: var(--ema-color-navy-500);
+    }

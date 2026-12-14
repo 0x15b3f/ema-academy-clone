@@ -1,0 +1,435 @@
+﻿/* ===============================
+   ADMIN PREMIUM OVERRIDES
+================================ */
+
+.ema-admin-page {
+    padding: 24px;
+    background: radial-gradient(circle at top right, rgba(201,163,78,.10), transparent 28%), #f6f7fb;
+    min-height: calc(100vh - 90px);
+}
+
+.ema-admin-page-head {
+    padding: 26px 30px;
+    margin-bottom: 28px;
+    border-radius: 28px;
+    background: #fff;
+    border: 1px solid rgba(201,163,78,.16);
+    box-shadow: 0 16px 40px rgba(15,42,68,.07);
+}
+
+    .ema-admin-page-head h2 {
+        margin: 10px 0 0;
+        font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+        font-weight: 950;
+        color: #0f2a44;
+    }
+
+.ema-admin-kicker,
+.ema-admin-lang-badge {
+    background: rgba(201,163,78,.12);
+    color: #8a6a16;
+    border: 1px solid rgba(201,163,78,.24);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: .82rem;
+    font-weight: 900;
+}
+
+/* Cards */
+
+.ema-admin-form-card,
+.ema-admin-cert-edit-card,
+.ema-admin-entity-edit-card,
+.ema-admin-cert-company-card,
+.ema-admin-entities-company-card {
+    border-radius: 30px !important;
+    background: #fff !important;
+    border: 1px solid rgba(201,163,78,.18) !important;
+    box-shadow: 0 18px 45px rgba(15,42,68,.075) !important;
+    overflow: hidden;
+}
+
+.ema-admin-form-card-head,
+.ema-admin-company-card-head {
+    padding: 24px 28px !important;
+    background: linear-gradient(135deg, rgba(201,163,78,.10), rgba(255,255,255,.85));
+    border-bottom: 1px solid rgba(201,163,78,.16);
+}
+
+    .ema-admin-form-card-head h3,
+    .ema-admin-company-card-head h3 {
+        margin: 10px 0 0;
+        color: #0f2a44;
+        font-weight: 950;
+        line-height: 1.45;
+    }
+
+/* Lists spacing */
+
+.ema-admin-cert-edit-list,
+.ema-admin-entity-edit-list,
+.ema-admin-cert-list,
+.ema-admin-entities-list,
+.ema-admin-company-list {
+    display: grid;
+    gap: 32px;
+}
+
+/* Forms */
+
+.ema-admin-form {
+    display: grid;
+    gap: 26px;
+}
+
+.ema-admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ema-admin-form-group {
+    margin: 22px 28px;
+}
+
+    .ema-admin-form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #0f2a44;
+        font-weight: 900;
+    }
+
+.ema-admin-input,
+.ema-admin-textarea,
+.ema-admin-file,
+.ema-admin-select {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid rgba(15,42,68,.14);
+    background: #fff;
+    padding: 13px 15px;
+    color: #111827;
+    transition: .2s ease;
+}
+
+.ema-admin-input {
+    min-height: 52px;
+}
+
+.ema-admin-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+    .ema-admin-input:focus,
+    .ema-admin-textarea:focus,
+    .ema-admin-select:focus {
+        outline: none;
+        border-color: rgba(201,163,78,.75);
+        box-shadow: 0 0 0 4px rgba(201,163,78,.13);
+    }
+
+/* Media Manager */
+
+.ema-admin-media-manager {
+    margin: 26px 28px 30px !important;
+    padding: 24px !important;
+    border-radius: 26px !important;
+    background: #faf7ef !important;
+    border: 1px solid rgba(201,163,78,.22) !important;
+}
+
+    .ema-admin-media-manager h3 {
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(201,163,78,.18);
+        color: #0f2a44;
+        font-weight: 950;
+    }
+
+.ema-admin-media-section {
+    margin-bottom: 28px;
+}
+
+    .ema-admin-media-section > label {
+        display: block;
+        margin-bottom: 12px;
+        color: #0f2a44;
+        font-weight: 900;
+    }
+
+.ema-admin-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.ema-admin-media-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    min-height: 150px;
+    background: #0f2a44;
+    border: 1px solid rgba(201,163,78,.22);
+    box-shadow: 0 12px 26px rgba(15,42,68,.14);
+}
+
+    .ema-admin-media-item img,
+    .ema-admin-media-item video {
+        width: 100%;
+        height: 165px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .ema-admin-media-item.video video {
+        object-fit: contain;
+        background: #000;
+    }
+
+.ema-admin-media-remove {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(220,38,38,.95);
+    color: #fff;
+    padding: 7px 12px;
+    font-size: .8rem;
+    font-weight: 900;
+}
+
+.ema-admin-upload-box {
+    min-height: 115px;
+    display: grid !important;
+    place-items: center;
+    border-radius: 22px;
+    border: 2px dashed rgba(201,163,78,.45);
+    background: rgba(201,163,78,.08);
+    color: #8a6a16;
+    font-weight: 950;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .ema-admin-upload-box:hover {
+        background: rgba(201,163,78,.14);
+        border-color: rgba(201,163,78,.8);
+    }
+
+    .ema-admin-upload-box input {
+        display: none;
+    }
+
+/* Index grids */
+
+.ema-admin-cert-grid,
+.ema-admin-entities-grid {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ema-admin-cert-card,
+.ema-admin-entity-card {
+    border-radius: 24px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(201,163,78,.16);
+    box-shadow: 0 12px 32px rgba(15,42,68,.07);
+    transition: .22s ease;
+}
+
+    .ema-admin-cert-card:hover,
+    .ema-admin-entity-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 46px rgba(15,42,68,.12);
+    }
+
+.ema-admin-cert-media,
+.ema-admin-entity-media {
+    height: 210px;
+    background: #0f2a44;
+}
+
+    .ema-admin-cert-media img,
+    .ema-admin-entity-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.ema-admin-cert-body,
+.ema-admin-entity-body {
+    padding: 22px;
+}
+
+    .ema-admin-cert-body h4,
+    .ema-admin-entity-body h4 {
+        margin-top: 14px;
+        color: #0f2a44;
+        font-weight: 950;
+        line-height: 1.5;
+    }
+
+    .ema-admin-cert-body p,
+    .ema-admin-entity-body p {
+        color: #64748b;
+        line-height: 1.8;
+    }
+
+/* Buttons */
+
+.ema-admin-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 950;
+    transition: .2s ease;
+}
+
+    .ema-admin-btn:hover {
+        transform: translateY(-2px);
+    }
+
+.ema-admin-btn-primary {
+    background: linear-gradient(135deg, #c9a34e, #e2c574);
+    color: #0f2a44;
+}
+
+.ema-admin-btn-warning {
+    background: #f59e0b;
+    color: #111827;
+}
+
+.ema-admin-btn-danger {
+    background: #dc2626;
+    color: #fff;
+}
+
+.ema-admin-btn-outline {
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.12);
+    color: #0f2a44;
+}
+
+.ema-admin-row-actions,
+.ema-admin-form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Sticky actions */
+
+.ema-admin-form > .ema-admin-form-actions {
+    position: sticky;
+    bottom: 16px;
+    z-index: 30;
+    padding: 16px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(201,163,78,.18);
+    box-shadow: 0 16px 38px rgba(15,42,68,.12);
+}
+
+/* Dark */
+
+body.dark-theme .ema-admin-page {
+    background: radial-gradient(circle at top right, rgba(201,163,78,.10), transparent 28%), #0f172a;
+}
+
+body.dark-theme .ema-admin-page-head,
+body.dark-theme .ema-admin-form-card,
+body.dark-theme .ema-admin-cert-edit-card,
+body.dark-theme .ema-admin-entity-edit-card,
+body.dark-theme .ema-admin-cert-company-card,
+body.dark-theme .ema-admin-entities-company-card,
+body.dark-theme .ema-admin-cert-card,
+body.dark-theme .ema-admin-entity-card {
+    background: #111827 !important;
+    border-color: rgba(255,255,255,.09) !important;
+}
+
+body.dark-theme .ema-admin-form-card-head,
+body.dark-theme .ema-admin-company-card-head {
+    background: linear-gradient(135deg, rgba(201,163,78,.09), rgba(255,255,255,.03));
+    border-bottom-color: rgba(255,255,255,.08);
+}
+
+    body.dark-theme .ema-admin-page-head h2,
+    body.dark-theme .ema-admin-form-card-head h3,
+    body.dark-theme .ema-admin-company-card-head h3,
+    body.dark-theme .ema-admin-form-group label,
+    body.dark-theme .ema-admin-media-manager h3,
+    body.dark-theme .ema-admin-media-section > label,
+    body.dark-theme .ema-admin-cert-body h4,
+    body.dark-theme .ema-admin-entity-body h4 {
+        color: #f8fafc;
+    }
+
+body.dark-theme .ema-admin-input,
+body.dark-theme .ema-admin-textarea,
+body.dark-theme .ema-admin-select {
+    background: #0f172a;
+    border-color: rgba(255,255,255,.10);
+    color: #f8fafc;
+}
+
+body.dark-theme .ema-admin-media-manager {
+    background: rgba(255,255,255,.035) !important;
+    border-color: rgba(255,255,255,.09) !important;
+}
+
+body.dark-theme .ema-admin-form > .ema-admin-form-actions {
+    background: rgba(17,24,39,.90);
+    border-color: rgba(255,255,255,.10);
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .ema-admin-cert-grid,
+    .ema-admin-entities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .ema-admin-page {
+        padding: 14px;
+    }
+
+    .ema-admin-page-head {
+        padding: 20px;
+    }
+
+    .ema-admin-form-grid,
+    .ema-admin-cert-grid,
+    .ema-admin-entities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ema-admin-form-group,
+    .ema-admin-media-manager {
+        margin-inline: 18px !important;
+    }
+
+    .ema-admin-form > .ema-admin-form-actions {
+        position: static;
+    }
+
+    .ema-admin-btn {
+        width: 100%;
+    }
+}

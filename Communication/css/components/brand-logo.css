@@ -1,0 +1,56 @@
+/* EMA BRAND LOGO */
+
+/* =========================================================
+   EMA LOGO — PREMIUM CIRCULAR FRAME
+   ========================================================= */
+
+.student-brand-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    /* Gold outer frame */
+    padding: 3px;
+    background: linear-gradient( 145deg, #E1C98F 0%, #B99A5E 38%, #806632 72%, #D5BC83 100% );
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .28), 0 0 0 1px rgba(213, 188, 131, .18);
+    overflow: hidden;
+}
+
+
+    /* Inner charcoal ring */
+
+    .student-brand-logo::before {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: #181A1F;
+        border: 2px solid rgba(255, 255, 255, .06);
+        z-index: 0;
+    }
+
+
+/* Actual academy logo */
+
+.student-brand-logo-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    /*
+       مهم:
+       بنكبر الصورة شوية علشان
+       الأبيض الخارجي يخرج برا الـframe
+    */
+    transform: scale(1.14);
+    transform-origin: center;
+    clip-path: circle(50% at 50% 50%);
+    filter: contrast(1.03) saturate(.96);
+}
+

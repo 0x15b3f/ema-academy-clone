@@ -1,0 +1,602 @@
+﻿/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: var(--ema-color-bg);
+    color: var(--ema-color-text);
+    font-family: var(--ema-font-primary);
+    font-size: var(--ema-font-size-md);
+    line-height: 1.7;
+    font-weight: var(--ema-fw-regular);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background var(--ema-transition-normal), color var(--ema-transition-normal);
+}
+
+    /* =========================================
+   RTL
+========================================= */
+
+    html[dir="rtl"],
+    body[dir="rtl"] {
+        direction: rtl;
+        text-align: right;
+    }
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+    background: var(--ema-color-gold-500);
+    color: var(--ema-color-white);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0,0,0,.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ema-color-gold-500);
+    border-radius: var(--ema-radius-full);
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--ema-color-gold-600);
+    }
+
+/* =========================================
+   IMAGES / MEDIA
+========================================= */
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--ema-transition-fast), opacity var(--ema-transition-fast), transform var(--ema-transition-fast);
+}
+
+    a:hover {
+        text-decoration: none;
+    }
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    border: none;
+    outline: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+    button:disabled {
+        opacity: .65;
+        pointer-events: none;
+    }
+
+/* =========================================
+   INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+    font: inherit;
+    outline: none;
+}
+
+/* =========================================
+   LISTS
+========================================= */
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    font-family: var(--ema-font-heading);
+    line-height: 1.2;
+    font-weight: var(--ema-fw-black);
+    color: var(--ema-color-navy-300);
+}
+
+p {
+    margin: 0;
+}
+
+/* =========================================
+   CONTAINER SYSTEM
+========================================= */
+
+.ema-container {
+    width: min( var(--ema-container-width), calc(100% - (var(--ema-container-padding) * 2)) );
+    margin-inline: auto;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+    display: block;
+    width: 100%;
+}
+
+/* =========================================
+   SECTION SYSTEM
+========================================= */
+
+.ema-section {
+    position: relative;
+    padding-block: var(--ema-space-12);
+}
+
+.ema-section-light {
+    background: var(--ema-color-bg);
+}
+
+.ema-section-soft {
+    background: var(--ema-color-bg-soft);
+}
+
+.ema-section-dark {
+    background: linear-gradient( 180deg, var(--ema-color-navy-400), var(--ema-color-navy-500) );
+    color: var(--ema-color-white);
+}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+
+.ema-section-header {
+    margin-bottom: var(--ema-space-10);
+    text-align: center;
+}
+
+.ema-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding-inline: var(--ema-space-5);
+    margin-bottom: var(--ema-space-4);
+    border-radius: var(--ema-radius-full);
+    background: rgba(201,163,78,.10);
+    border: 1px solid rgba(201,163,78,.22);
+    color: var(--ema-color-gold-600);
+    font-size: var(--ema-font-size-sm);
+    font-weight: var(--ema-fw-black);
+    letter-spacing: .4px;
+}
+
+.ema-section-header h2 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: var(--ema-space-5);
+    font-size: clamp( 2rem, 4vw, 4rem );
+    color: var(--ema-color-navy-300);
+}
+
+    .ema-section-header h2::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 140px;
+        height: 4px;
+        border-radius: var(--ema-radius-full);
+        background: linear-gradient( 90deg, transparent, var(--ema-color-gold-500), transparent );
+    }
+
+/* =========================================
+   CARDS BASE
+========================================= */
+
+.ema-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ema-radius-lg);
+    background: var(--ema-color-card);
+    border: 1px solid var(--ema-color-border);
+    box-shadow: var(--ema-shadow-md);
+    transition: transform var(--ema-transition-normal), box-shadow var(--ema-transition-normal), border-color var(--ema-transition-normal);
+}
+
+    .ema-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--ema-shadow-lg);
+    }
+
+/* =========================================
+   UTILITIES
+========================================= */
+
+.ema-text-center {
+    text-align: center;
+}
+
+.ema-text-start {
+    text-align: start;
+}
+
+.ema-text-end {
+    text-align: end;
+}
+
+.ema-overflow-hidden {
+    overflow: hidden;
+}
+
+.ema-relative {
+    position: relative;
+}
+
+/* =========================================
+   BOOTSTRAP OVERRIDES
+========================================= */
+
+.container,
+.container-fluid,
+.row {
+    margin-inline: 0;
+}
+
+.modal-content {
+    border: none;
+    border-radius: var(--ema-radius-lg);
+    overflow: hidden;
+}
+
+.carousel-item img {
+    width: 100%;
+}
+
+/* =========================================
+   FOCUS STATES
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(201,163,78,.45);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    .ema-section {
+        padding-block: 90px;
+    }
+
+    .ema-container {
+        width: calc(100% - 48px);
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    .ema-section {
+        padding-block: 72px;
+    }
+
+    .ema-container {
+        width: calc(100% - 24px);
+    }
+
+    .ema-section-header {
+        margin-bottom: 48px;
+    }
+
+        .ema-section-header h2 {
+            font-size: 2rem;
+        }
+
+            .ema-section-header h2::after {
+                width: 90px;
+            }
+}
+
+
+/*test*/
+/* ============================================================
+   EMA PAGE LOADER — IVORY & SOFT GOLD
+============================================================ */
+
+.ema-page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    background: radial-gradient( circle at center, #ffffff 0%, #fffdf7 32%, #fbf5e6 66%, #f3e7c8 100% );
+    opacity: 1;
+    visibility: visible;
+    overflow: hidden;
+    transition: opacity .35s ease, visibility .35s ease;
+}
+
+
+    /* Loader hidden */
+
+    .ema-page-loader.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+
+/* ============================================================
+   LOADER CONTENT
+============================================================ */
+
+.ema-page-loader-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    animation: emaLoaderEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+
+/* ============================================================
+   LOGO WRAPPER
+============================================================ */
+
+.ema-page-loader-logo-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: grid;
+    place-items: center;
+}
+
+
+/* ============================================================
+   LOGO
+============================================================ */
+
+.ema-page-loader-logo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 132px;
+    height: 132px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 22px rgba(82, 57, 12, .16)) drop-shadow(0 0 16px rgba(196, 150, 48, .10));
+    animation: emaLoaderLogo 1.5s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   ROTATING RING
+============================================================ */
+
+.ema-page-loader-ring {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid rgba(181, 132, 30, .22);
+    border-top-color: #c89b3c;
+    border-right-color: #e0bd69;
+    border-radius: 50%;
+    box-shadow: 0 0 0 7px rgba(207, 168, 76, .035), 0 0 30px rgba(187, 139, 36, .10), inset 0 0 20px rgba(207, 168, 76, .055);
+    animation: emaLoaderRing 1.65s linear infinite;
+}
+
+
+    /* Ring light point */
+
+    .ema-page-loader-ring::after {
+        content: "";
+        position: absolute;
+        top: 12px;
+        right: 32px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #c99d42;
+        box-shadow: 0 0 7px rgba(193, 143, 35, .55), 0 0 16px rgba(207, 164, 67, .30);
+    }
+
+
+/* ============================================================
+   ANIMATED LINE
+============================================================ */
+
+.ema-page-loader-line {
+    display: block;
+    width: 130px;
+    height: 1px;
+    background: linear-gradient( 90deg, transparent, rgba(181, 132, 30, .30), #c99d42, rgba(181, 132, 30, .30), transparent );
+    box-shadow: 0 0 10px rgba(190, 142, 38, .14);
+    animation: emaLoaderLine 1.35s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+
+@keyframes emaLoaderEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+@keyframes emaLoaderRing {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes emaLoaderLogo {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+
+@keyframes emaLoaderLine {
+
+    0%, 100% {
+        opacity: .30;
+        transform: scaleX(.55);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 650px) {
+
+    .ema-page-loader-inner {
+        gap: 21px;
+    }
+
+    .ema-page-loader-logo-wrap {
+        width: 154px;
+        height: 154px;
+    }
+
+    .ema-page-loader-logo {
+        width: 110px;
+        height: 110px;
+    }
+
+    .ema-page-loader-ring::after {
+        top: 10px;
+        right: 27px;
+        width: 6px;
+        height: 6px;
+    }
+
+    .ema-page-loader-line {
+        width: 110px;
+    }
+}
+
+
+/* ============================================================
+   ACCESSIBILITY
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-page-loader-inner,
+    .ema-page-loader-logo,
+    .ema-page-loader-ring,
+    .ema-page-loader-line {
+        animation: none;
+    }
+}

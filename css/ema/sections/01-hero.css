@@ -1,0 +1,2299 @@
+﻿/* ============================================================
+   EMA HERO V7.1 — FINAL PRODUCTION
+   ============================================================
+
+   - Full-screen cinematic hero
+   - Strong cinematic fade between slides
+   - Subtle vertical image movement
+   - Subtle image zoom
+   - RTL Arabic: far right
+   - LTR English: far left
+   - Mobile content positioned lower
+   - Responsive: mobile -> 4K
+   - Transform + opacity based animation
+   - No JavaScript animation
+   - No external assets
+   - No backdrop-filter
+   - Reduced-motion support
+============================================================ */
+
+
+/* ============================================================
+   ROOT
+============================================================ */
+
+.ema-hero-v6 {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 640px;
+    overflow: hidden;
+    background: #0b1e27;
+}
+
+
+/* ============================================================
+   MEDIA
+============================================================ */
+
+.ema-hero-v6-media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.ema-hero-v6-slider,
+.ema-hero-v6-slider .carousel-inner,
+.ema-hero-v6-slider .carousel-item {
+    width: 100%;
+    height: 100%;
+}
+
+    .ema-hero-v6-slider .carousel-inner {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+
+    /* ============================================================
+   CINEMATIC SLIDE TRANSITION
+============================================================ */
+
+    /*
+   Default / incoming state.
+
+   The incoming image starts:
+   - transparent
+   - slightly lower than its final position
+
+   Only opacity + transform are animated.
+*/
+
+    .ema-hero-v6-slider.carousel-fade .carousel-item {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+        transition: opacity 1.55s cubic-bezier(.4, 0, .2, 1), transform 1.65s cubic-bezier(.22, .61, .36, 1);
+        will-change: opacity, transform;
+    }
+
+
+        /*
+   Current / incoming slide.
+*/
+
+        .ema-hero-v6-slider.carousel-fade .carousel-item.active,
+        .ema-hero-v6-slider.carousel-fade
+        .carousel-item-next.carousel-item-start,
+        .ema-hero-v6-slider.carousel-fade
+        .carousel-item-prev.carousel-item-end {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+
+    /*
+   Leaving slide.
+
+   Stronger Fade Out:
+   old image fades clearly while moving
+   very slightly upward.
+*/
+
+    .ema-hero-v6-slider.carousel-fade
+    .active.carousel-item-start,
+    .ema-hero-v6-slider.carousel-fade
+    .active.carousel-item-end {
+        opacity: 0;
+        transform: translate3d(0, -20px, 0);
+        transition: opacity 1.4s cubic-bezier(.4, 0, 1, 1), transform 1.55s cubic-bezier(.4, 0, .2, 1);
+    }
+
+
+/* ============================================================
+   IMAGE
+============================================================ */
+
+.ema-hero-v6-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.035);
+    backface-visibility: hidden;
+    transition: transform 6.5s cubic-bezier(.22, .61, .36, 1);
+    will-change: transform;
+}
+
+
+/*
+   Very subtle cinematic zoom.
+*/
+
+.ema-hero-v6-slider
+.carousel-item.active
+.ema-hero-v6-image {
+    transform: scale(1);
+}
+
+
+/* ============================================================
+   FALLBACK
+============================================================ */
+
+.ema-hero-v6-fallback {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient( circle at center, rgba(201, 163, 78, .12), transparent 38% ), linear-gradient( 135deg, #173f35, #071a24 );
+}
+
+
+/* ============================================================
+   DIRECTIONAL READABILITY OVERLAY
+============================================================ */
+
+.ema-hero-v6-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* Arabic — dark side on the right */
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-overlay {
+    background: linear-gradient( 270deg, rgba(3, 14, 20, .76) 0%, rgba(3, 14, 20, .64) 16%, rgba(3, 14, 20, .42) 31%, rgba(3, 14, 20, .17) 48%, rgba(3, 14, 20, .04) 66%, rgba(3, 14, 20, 0) 82% );
+}
+
+
+/* English — dark side on the left */
+
+.ema-hero-v6[dir="ltr"]
+.ema-hero-v6-overlay {
+    background: linear-gradient( 90deg, rgba(3, 14, 20, .76) 0%, rgba(3, 14, 20, .64) 16%, rgba(3, 14, 20, .42) 31%, rgba(3, 14, 20, .17) 48%, rgba(3, 14, 20, .04) 66%, rgba(3, 14, 20, 0) 82% );
+}
+
+
+/* ============================================================
+   BOTTOM DEPTH
+============================================================ */
+
+.ema-hero-v6-bottom-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient( 180deg, rgba(0, 0, 0, .10) 0%, rgba(0, 0, 0, 0) 27%, rgba(0, 0, 0, 0) 67%, rgba(0, 0, 0, .20) 100% );
+}
+
+
+/* ============================================================
+   CONTENT
+============================================================ */
+
+.ema-hero-v6-content {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.ema-hero-v6-container {
+    width: 100%;
+    margin: 0;
+    padding-top: var(--ema-header-height, 96px);
+    padding-right: clamp(48px, 6vw, 110px);
+    padding-left: clamp(48px, 6vw, 110px);
+}
+
+.ema-hero-v6-copy {
+    width: min(520px, 39vw);
+    pointer-events: auto;
+    transform: translate3d(0, -28px, 0);
+}
+
+
+/* ============================================================
+   RTL — ARABIC — FAR RIGHT
+============================================================ */
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-container {
+    padding-right: clamp(18px, 2vw, 36px);
+    padding-left: clamp(48px, 6vw, 110px);
+}
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-copy {
+    margin-right: 0;
+    margin-left: auto;
+    text-align: right;
+}
+
+
+/* ============================================================
+   LTR — ENGLISH — FAR LEFT
+============================================================ */
+
+.ema-hero-v6[dir="ltr"]
+.ema-hero-v6-copy {
+    margin-right: auto;
+    margin-left: 0;
+    text-align: left;
+}
+
+
+/* ============================================================
+   TYPOGRAPHY
+============================================================ */
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-copy {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.ema-hero-v6[dir="ltr"]
+.ema-hero-v6-copy {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ============================================================
+   CONTENT ENTRANCE
+
+   Text starts above and moves downward.
+============================================================ */
+
+@keyframes emaHeroContentEnter {
+
+    from {
+        opacity: 0;
+        transform: translate3d(0, -34px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+
+/* ============================================================
+   TITLE
+============================================================ */
+
+.ema-hero-v6-title {
+    width: 100%;
+    max-width: 520px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp( 2.5rem, 3.55vw, 4.25rem );
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.025em;
+    overflow-wrap: break-word;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, .24);
+    opacity: 0;
+    animation: emaHeroContentEnter .85s cubic-bezier(.22, .61, .36, 1) .18s forwards;
+}
+
+
+/* Arabic title */
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-title {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+    word-spacing: .02em;
+}
+
+
+/*
+   Arabic desktop:
+   final word on separate line.
+*/
+
+.ema-hero-v6-title-first,
+.ema-hero-v6-title-last {
+    display: block;
+}
+
+
+/* ============================================================
+   CENTERED DIVIDER
+============================================================ */
+
+.ema-hero-v6-divider {
+    width: clamp( 180px, 64%, 300px );
+    height: 1px;
+    margin-top: 18px;
+    margin-right: auto;
+    margin-left: auto;
+    background: linear-gradient( 90deg, rgba(218, 177, 83, .06) 0%, rgba(218, 177, 83, .55) 23%, #dab153 50%, rgba(218, 177, 83, .55) 77%, rgba(218, 177, 83, .06) 100% );
+    opacity: 0;
+    animation: emaHeroContentEnter .75s ease .34s forwards;
+}
+
+
+/* ============================================================
+   SLOGAN
+============================================================ */
+
+.ema-hero-v6-slogan {
+    max-width: 500px;
+    margin-top: 13px;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, .92);
+    font-size: clamp( .98rem, 1.12vw, 1.18rem );
+    font-weight: 600;
+    line-height: 1.6;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .20);
+    opacity: 0;
+    animation: emaHeroContentEnter .75s ease .46s forwards;
+}
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-slogan {
+    margin-right: 0;
+    margin-left: auto;
+    font-weight: 500;
+    line-height: 1.75;
+}
+
+.ema-hero-v6[dir="ltr"]
+.ema-hero-v6-slogan {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+
+/* ============================================================
+   CTA
+============================================================ */
+
+.ema-hero-v6-actions {
+    display: flex;
+    margin-top: 17px;
+    opacity: 0;
+    animation: emaHeroContentEnter .75s ease .58s forwards;
+}
+
+.ema-hero-v6-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #e3bd5d;
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: color .2s ease;
+}
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-link {
+    flex-direction: row-reverse;
+}
+
+.ema-hero-v6-link:hover,
+.ema-hero-v6-link:focus-visible {
+    color: #f2d37d;
+}
+
+.ema-hero-v6-link:focus-visible {
+    outline: 2px solid #e0b85a;
+    outline-offset: 5px;
+}
+
+
+/* ============================================================
+   CTA ICON
+============================================================ */
+
+.ema-hero-v6-link-icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(226, 185, 88, .80);
+    border-radius: 50%;
+    color: #e4bd5e;
+    background: rgba(5, 19, 26, .16);
+    font-size: 1rem;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.ema-hero-v6-link:hover
+.ema-hero-v6-link-icon,
+.ema-hero-v6-link:focus-visible
+.ema-hero-v6-link-icon {
+    color: #10252c;
+    background: #ddb354;
+    border-color: #ddb354;
+}
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-link:hover
+.ema-hero-v6-link-icon {
+    transform: translateX(-3px);
+}
+
+.ema-hero-v6[dir="ltr"]
+.ema-hero-v6-link:hover
+.ema-hero-v6-link-icon {
+    transform: translateX(3px);
+}
+
+
+/* ============================================================
+   INDICATORS
+============================================================ */
+
+.ema-hero-v6-indicators.carousel-indicators {
+    position: absolute;
+    z-index: 8;
+    bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin: 0;
+}
+
+
+/*
+   Indicators opposite the text.
+*/
+
+.ema-hero-v6[dir="rtl"]
+.ema-hero-v6-indicators.carousel-indicators {
+    left: clamp(28px, 4vw, 68px);
+    right: auto;
+}
+
+.ema-hero-v6[dir="ltr"]
+.ema-hero-v6-indicators.carousel-indicators {
+    right: clamp(28px, 4vw, 68px);
+    left: auto;
+}
+
+.ema-hero-v6-indicators.carousel-indicators
+[data-bs-target] {
+    box-sizing: border-box;
+    width: 46px;
+    height: 4px;
+    flex: 0 0 46px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .46);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .14);
+    opacity: 1;
+    transition: width .25s ease, background-color .25s ease;
+}
+
+    .ema-hero-v6-indicators.carousel-indicators
+    [data-bs-target].active {
+        width: 72px;
+        flex-basis: 72px;
+        background: #ddb04a;
+    }
+
+
+/* ============================================================
+   LARGE DESKTOP / 2K / 4K
+============================================================ */
+
+@media (min-width: 1500px) {
+
+    .ema-hero-v6-container {
+        padding-right: clamp(80px, 7vw, 130px);
+        padding-left: clamp(80px, 7vw, 130px);
+    }
+
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-container {
+        padding-right: clamp(22px, 2vw, 40px);
+        padding-left: clamp(80px, 7vw, 130px);
+    }
+
+    .ema-hero-v6-copy {
+        width: min(560px, 36vw);
+    }
+
+    .ema-hero-v6-title {
+        max-width: 560px;
+        font-size: clamp( 3rem, 3.3vw, 4.6rem );
+    }
+}
+
+
+/* ============================================================
+   LAPTOP
+============================================================ */
+
+@media (max-width: 1200px) {
+
+    .ema-hero-v6-container {
+        padding-right: 44px;
+        padding-left: 44px;
+    }
+
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-container {
+        padding-right: 24px;
+        padding-left: 44px;
+    }
+
+    .ema-hero-v6-copy {
+        width: min(500px, 48vw);
+    }
+
+    .ema-hero-v6-title {
+        font-size: clamp( 2.3rem, 3.9vw, 3.9rem );
+    }
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 900px) and (min-width: 651px) {
+
+    .ema-hero-v6 {
+        min-height: 660px;
+    }
+
+    .ema-hero-v6-container {
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-container {
+        padding-right: 22px;
+        padding-left: 32px;
+    }
+
+    .ema-hero-v6-copy {
+        width: min(480px, 63vw);
+        transform: translateY(-12px);
+    }
+
+    .ema-hero-v6-title {
+        font-size: clamp( 2.1rem, 5vw, 3.4rem );
+    }
+
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-overlay {
+        background: linear-gradient( 270deg, rgba(3, 14, 20, .80) 0%, rgba(3, 14, 20, .66) 28%, rgba(3, 14, 20, .37) 52%, rgba(3, 14, 20, .06) 80%, rgba(3, 14, 20, 0) 100% );
+    }
+
+    .ema-hero-v6[dir="ltr"]
+    .ema-hero-v6-overlay {
+        background: linear-gradient( 90deg, rgba(3, 14, 20, .80) 0%, rgba(3, 14, 20, .66) 28%, rgba(3, 14, 20, .37) 52%, rgba(3, 14, 20, .06) 80%, rgba(3, 14, 20, 0) 100% );
+    }
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 650px) {
+
+    .ema-hero-v6 {
+        height: 100vh;
+        height: 100svh;
+        min-height: 600px;
+        max-height: 900px;
+    }
+
+
+    /*
+       Keep content lower so the image remains visible.
+    */
+
+    .ema-hero-v6-content {
+        align-items: flex-end;
+    }
+
+    .ema-hero-v6-container,
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-container {
+        width: 100%;
+        margin: 0;
+        padding: 0 20px 48px;
+    }
+
+    .ema-hero-v6-copy,
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-copy,
+    .ema-hero-v6[dir="ltr"]
+    .ema-hero-v6-copy {
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+    }
+
+
+    /* Natural title wrapping on mobile */
+
+    .ema-hero-v6-title-first,
+    .ema-hero-v6-title-last {
+        display: inline;
+    }
+
+        .ema-hero-v6-title-first::after {
+            content: " ";
+        }
+
+
+    /* TITLE */
+
+    .ema-hero-v6-title,
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-title {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp( 1.65rem, 7.7vw, 2.45rem );
+        line-height: 1.3;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, .30);
+    }
+
+
+    /* DIVIDER */
+
+    .ema-hero-v6-divider {
+        width: clamp( 130px, 52%, 210px );
+        margin-top: 10px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+
+    /* SLOGAN */
+
+    .ema-hero-v6-slogan {
+        max-width: 100%;
+        margin-top: 7px;
+        font-size: .82rem;
+        line-height: 1.55;
+    }
+
+
+    /* CTA */
+
+    .ema-hero-v6-actions {
+        margin-top: 9px;
+    }
+
+    .ema-hero-v6-link {
+        gap: 9px;
+        font-size: .79rem;
+    }
+
+    .ema-hero-v6-link-icon {
+        width: 37px;
+        height: 37px;
+        flex-basis: 37px;
+        font-size: .88rem;
+    }
+
+
+    /* Mobile readability overlay */
+
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-overlay {
+        background: linear-gradient( 270deg, rgba(3, 14, 20, .28) 0%, rgba(3, 14, 20, .12) 55%, rgba(3, 14, 20, 0) 100% );
+    }
+
+    .ema-hero-v6[dir="ltr"]
+    .ema-hero-v6-overlay {
+        background: linear-gradient( 90deg, rgba(3, 14, 20, .28) 0%, rgba(3, 14, 20, .12) 55%, rgba(3, 14, 20, 0) 100% );
+    }
+
+    .ema-hero-v6-bottom-shade {
+        background: linear-gradient( 180deg, rgba(2, 10, 15, 0) 0%, rgba(2, 10, 15, 0) 40%, rgba(2, 10, 15, .14) 55%, rgba(2, 10, 15, .60) 77%, rgba(2, 10, 15, .90) 100% );
+    }
+
+
+    /* Mobile indicators */
+
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-indicators.carousel-indicators,
+    .ema-hero-v6[dir="ltr"]
+    .ema-hero-v6-indicators.carousel-indicators {
+        left: 16px;
+        right: 16px;
+        bottom: 14px;
+        justify-content: center;
+    }
+
+    .ema-hero-v6-indicators.carousel-indicators
+    [data-bs-target] {
+        width: 28px;
+        height: 3px;
+        flex-basis: 28px;
+    }
+
+        .ema-hero-v6-indicators.carousel-indicators
+        [data-bs-target].active {
+            width: 46px;
+            flex-basis: 46px;
+        }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 420px) {
+
+    .ema-hero-v6 {
+        min-height: 570px;
+    }
+
+        .ema-hero-v6-container,
+        .ema-hero-v6[dir="rtl"]
+        .ema-hero-v6-container {
+            padding-right: 16px;
+            padding-left: 16px;
+            padding-bottom: 44px;
+        }
+
+        .ema-hero-v6-title,
+        .ema-hero-v6[dir="rtl"]
+        .ema-hero-v6-title {
+            font-size: clamp( 1.55rem, 7.5vw, 2.05rem );
+        }
+
+    .ema-hero-v6-divider {
+        margin-top: 8px;
+    }
+
+    .ema-hero-v6-slogan {
+        margin-top: 6px;
+        font-size: .78rem;
+    }
+
+    .ema-hero-v6-actions {
+        margin-top: 8px;
+    }
+}
+
+
+/* ============================================================
+   SHORT LAPTOP / DESKTOP
+============================================================ */
+
+@media (min-width: 651px) and (max-height: 760px) {
+
+    .ema-hero-v6 {
+        min-height: 600px;
+    }
+
+    .ema-hero-v6-copy {
+        transform: translateY(-12px);
+    }
+
+    .ema-hero-v6-title {
+        font-size: clamp( 2.2rem, 3.4vw, 3.65rem );
+    }
+
+    .ema-hero-v6-divider {
+        margin-top: 14px;
+    }
+
+    .ema-hero-v6-slogan {
+        margin-top: 9px;
+    }
+
+    .ema-hero-v6-actions {
+        margin-top: 12px;
+    }
+
+    .ema-hero-v6-indicators.carousel-indicators {
+        bottom: 20px;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   Accessibility + low-motion devices
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-hero-v6-slider.carousel-fade
+    .carousel-item,
+    .ema-hero-v6-slider.carousel-fade
+    .carousel-item.active,
+    .ema-hero-v6-slider.carousel-fade
+    .carousel-item-next.carousel-item-start,
+    .ema-hero-v6-slider.carousel-fade
+    .carousel-item-prev.carousel-item-end,
+    .ema-hero-v6-slider.carousel-fade
+    .active.carousel-item-start,
+    .ema-hero-v6-slider.carousel-fade
+    .active.carousel-item-end {
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+
+    .ema-hero-v6-slider.carousel-fade
+    .carousel-item {
+        opacity: 0;
+    }
+
+        .ema-hero-v6-slider.carousel-fade
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+    .ema-hero-v6-image,
+    .ema-hero-v6-slider
+    .carousel-item.active
+    .ema-hero-v6-image {
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+
+    .ema-hero-v6-title,
+    .ema-hero-v6-divider,
+    .ema-hero-v6-slogan,
+    .ema-hero-v6-actions {
+        opacity: 1;
+        animation: none;
+        transform: none;
+    }
+
+    .ema-hero-v6-link,
+    .ema-hero-v6-link-icon,
+    .ema-hero-v6-indicators.carousel-indicators
+    [data-bs-target] {
+        transition: none;
+    }
+
+        .ema-hero-v6-link:hover
+        .ema-hero-v6-link-icon {
+            transform: none;
+        }
+}
+
+
+/*test*/
+
+
+
+
+
+
+/* ============================================================
+   PRINT
+============================================================ */
+
+@media print {
+
+    .ema-hero-v6 {
+        height: auto;
+        min-height: 0;
+        background: #fff;
+    }
+
+    .ema-hero-v6-media,
+    .ema-hero-v6-overlay,
+    .ema-hero-v6-bottom-shade,
+    .ema-hero-v6-actions,
+    .ema-hero-v6-indicators {
+        display: none;
+    }
+
+    .ema-hero-v6-content {
+        position: relative;
+        display: block;
+        color: #000;
+    }
+
+    .ema-hero-v6-container,
+    .ema-hero-v6[dir="rtl"]
+    .ema-hero-v6-container {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .ema-hero-v6-copy {
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+    }
+
+    .ema-hero-v6-title,
+    .ema-hero-v6-slogan {
+        color: #000;
+        opacity: 1;
+        animation: none;
+        text-shadow: none;
+    }
+}
+
+
+/*test*/
+
+/* =========================================================
+   EMA PILLARS — FINAL
+   Desktop / Tablet : Original Cards
+   Mobile           : Interactive Text Pillars
+
+   IMPORTANT:
+   Keep this file AFTER the original pillars CSS.
+   ========================================================= */
+
+
+/* =========================================================
+   DISPLAY CONTROL
+   ========================================================= */
+
+.ema-pillars-mobile {
+    display: none !important;
+}
+
+.ema-pillars-desktop {
+    display: grid;
+}
+
+
+/* =========================================================
+   MOBILE ONLY
+   ========================================================= */
+
+@media screen and (max-width: 767.98px) {
+
+    /* =====================================================
+       DISPLAY
+       ===================================================== */
+
+    .ema-pillars-section .ema-pillars-desktop {
+        display: none !important;
+    }
+
+    .ema-pillars-section .ema-pillars-mobile {
+        display: block !important;
+        width: 100%;
+    }
+
+
+    /* =====================================================
+       SECTION
+       ===================================================== */
+
+    .ema-pillars-section {
+        position: relative;
+        padding: 2.25rem 0 !important;
+        overflow: hidden;
+    }
+
+
+    /* =====================================================
+       SECTION HEADING
+       ===================================================== */
+
+    .ema-pillars-heading {
+        display: block;
+        margin: 0 0 1.75rem;
+        text-align: center;
+    }
+
+    .ema-pillars-kicker {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .7rem;
+        margin: 0 0 .55rem;
+        color: #b68b2c;
+        font-size: .72rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: .04em;
+        text-align: center;
+    }
+
+        .ema-pillars-kicker::before,
+        .ema-pillars-kicker::after {
+            content: "";
+            display: block;
+            width: 32px;
+            height: 1px;
+            flex: 0 0 auto;
+            background: #b68b2c;
+        }
+
+    .ema-pillars-title {
+        max-width: 330px;
+        margin: 0 auto;
+        color: #173f35;
+        font-size: 1.18rem;
+        font-weight: 800;
+        line-height: 1.55;
+        text-align: center;
+    }
+
+
+    /* =====================================================
+       THREE PILLARS
+       ===================================================== */
+
+    .ema-pillars-nav {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        width: 100%;
+        margin: 0 0 1.5rem;
+        padding: .3rem 0 0;
+        gap: .6rem;
+    }
+
+
+    /* =====================================================
+       PILLAR BUTTON
+       ===================================================== */
+
+    .ema-pillar-button {
+        appearance: none;
+        -webkit-appearance: none;
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0 !important;
+        outline: 0;
+        color: #a67a20;
+        background: transparent !important;
+        box-shadow: none !important;
+        font: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+
+    /* =====================================================
+       PREMIUM ACADEMY TEXT ORB
+       ===================================================== */
+
+    .ema-pillar-orb {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: clamp(82px, 22.5vw, 94px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        flex: 0 0 auto;
+        margin: 0 auto;
+        border: 1.5px solid rgba(183, 139, 43, .82);
+        border-radius: 50%;
+        color: #a67a20;
+        /*
+         * No green background.
+         * Only an extremely subtle gold atmosphere.
+         */
+        background: radial-gradient( circle at 50% 42%, rgba(213, 174, 81, .055) 0%, rgba(213, 174, 81, .018) 48%, transparent 70% ) !important;
+        box-shadow: 0 8px 24px rgba(22, 48, 41, .055), inset 0 0 0 1px rgba(255, 255, 255, .25);
+        transition: transform .20s ease, color .20s ease, border-color .20s ease, background .20s ease, box-shadow .20s ease;
+    }
+
+
+        /* =====================================================
+       INNER MEDALLION RING
+       ===================================================== */
+
+        .ema-pillar-orb::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(183, 139, 43, .25);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+       SMALL CEREMONIAL ORNAMENT
+       ===================================================== */
+
+        .ema-pillar-orb::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 11px;
+            width: 20px;
+            height: 1px;
+            border-radius: 999px;
+            background: linear-gradient( 90deg, transparent 0%, currentColor 22%, currentColor 78%, transparent 100% );
+            opacity: .36;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+
+    /* =====================================================
+       TEXT INSIDE ORB
+       ===================================================== */
+
+    .ema-pillar-orb-text {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: calc(100% - 18px);
+        margin: 0;
+        /*
+         * Slight optical adjustment because
+         * the ornament sits under the word.
+         */
+        padding: 0 0 5px;
+        color: inherit;
+        font-weight: 900;
+        line-height: 1.1;
+        text-align: center;
+        white-space: nowrap;
+        user-select: none;
+    }
+
+
+    /* Arabic */
+
+    [dir="rtl"] .ema-pillar-orb-text {
+        direction: rtl;
+        font-size: 1rem;
+        font-weight: 900;
+        letter-spacing: 0;
+    }
+
+
+    /* English */
+
+    [dir="ltr"] .ema-pillar-orb-text {
+        direction: ltr;
+        font-size: .74rem;
+        font-weight: 850;
+        letter-spacing: .035em;
+        text-transform: uppercase;
+    }
+
+
+    /* =====================================================
+       ACTIVE — GOLD ACADEMY MEDALLION
+       ===================================================== */
+
+    .ema-pillar-button.is-active
+    .ema-pillar-orb {
+        color: #153d34;
+        border-color: #bd8b25;
+        background: radial-gradient( circle at 34% 24%, rgba(255, 250, 222, .90) 0%, rgba(255, 250, 222, .22) 20%, transparent 39% ), linear-gradient( 145deg, #f9ebbb 0%, #e7c76f 45%, #ca9b36 100% ) !important;
+        transform: translateY(-5px) scale(1.035);
+        box-shadow: 0 13px 28px rgba(151, 108, 21, .19), 0 0 0 4px rgba(190, 143, 39, .075), inset 0 1px 0 rgba(255, 255, 255, .70), inset 0 -4px 10px rgba(112, 76, 8, .07);
+    }
+
+
+        /* Active inner ring */
+
+        .ema-pillar-button.is-active
+        .ema-pillar-orb::before {
+            border-color: rgba(83, 57, 8, .23);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+        }
+
+
+        /* Active ornament */
+
+        .ema-pillar-button.is-active
+        .ema-pillar-orb::after {
+            opacity: .48;
+        }
+
+
+    /* Active text */
+
+    .ema-pillar-button.is-active
+    .ema-pillar-orb-text {
+        color: #153d34;
+        font-weight: 900;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, .30);
+    }
+
+
+    /* =====================================================
+       ACTIVE INDICATOR
+       ===================================================== */
+
+    .ema-pillar-active-line {
+        display: block;
+        width: 26px;
+        height: 2px;
+        margin: .72rem auto 0;
+        border-radius: 999px;
+        background: linear-gradient( 90deg, transparent 0%, #b98927 25%, #d4ad50 50%, #b98927 75%, transparent 100% );
+        opacity: 0;
+        transform: scaleX(.45);
+        transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .ema-pillar-button.is-active
+    .ema-pillar-active-line {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+
+
+    /* =====================================================
+       HOVER
+       Only devices with real hover
+       ===================================================== */
+
+    @media (hover: hover) and (pointer: fine) {
+
+        .ema-pillar-button:not(.is-active):hover
+        .ema-pillar-orb {
+            color: #936b18;
+            border-color: rgba(183, 139, 43, 1);
+            background: radial-gradient( circle at 50% 42%, rgba(202, 158, 57, .09) 0%, rgba(202, 158, 57, .025) 48%, transparent 70% ) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(22, 48, 41, .075);
+        }
+    }
+
+
+    /* =====================================================
+       KEYBOARD FOCUS
+       ===================================================== */
+
+    .ema-pillar-button:focus-visible
+    .ema-pillar-orb {
+        outline: 3px solid rgba(198, 153, 52, .28);
+        outline-offset: 4px;
+    }
+
+
+    /* =====================================================
+       CONTENT AREA
+       ===================================================== */
+
+    .ema-pillars-content {
+        position: relative;
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    /* =====================================================
+       CONTENT CARD
+       ===================================================== */
+
+    .ema-pillar-panel {
+        position: relative;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 1.25rem 1.2rem 1.35rem;
+        overflow: hidden;
+        border: 1px solid rgba(183, 139, 43, .27);
+        border-radius: 24px;
+        color: #173f35;
+        background: linear-gradient( 145deg, #ffffff 0%, #fcf8ef 100% ) !important;
+        box-shadow: 0 15px 34px rgba(22, 48, 41, .08);
+    }
+
+        .ema-pillar-panel[hidden] {
+            display: none !important;
+        }
+
+
+        /* =====================================================
+       CARD TOP GOLD ACCENT
+       ===================================================== */
+
+        .ema-pillar-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 42px;
+            height: 3px;
+            border-radius: 0 0 999px 999px;
+            background: linear-gradient( 90deg, #ad8124, #e1c36f );
+        }
+
+
+    /* Arabic -> RIGHT */
+
+    [dir="rtl"]
+    .ema-pillar-panel::before {
+        right: 1.6rem;
+        left: auto;
+    }
+
+
+    /* English -> LEFT */
+
+    [dir="ltr"]
+    .ema-pillar-panel::before {
+        left: 1.6rem;
+        right: auto;
+    }
+
+
+    /* =====================================================
+       CARD HEADER
+
+       Arabic:
+       Title  -> RIGHT
+       Number -> LEFT
+
+       English:
+       Title  -> LEFT
+       Number -> RIGHT
+       ===================================================== */
+
+    .ema-pillar-panel-top {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 1rem;
+    }
+
+
+    /* =====================================================
+       ARABIC HEADER
+       ===================================================== */
+
+    [dir="rtl"]
+    .ema-pillar-panel-top {
+        direction: rtl !important;
+    }
+
+        [dir="rtl"]
+        .ema-pillar-panel-top h3 {
+            order: 1;
+            margin: 0 !important;
+            padding: 0;
+            text-align: right !important;
+        }
+
+    [dir="rtl"]
+    .ema-pillar-number {
+        order: 2;
+        margin-right: auto;
+        margin-left: 0;
+        text-align: left !important;
+    }
+
+
+    /* =====================================================
+       ENGLISH HEADER
+       ===================================================== */
+
+    [dir="ltr"]
+    .ema-pillar-panel-top {
+        direction: ltr !important;
+    }
+
+        [dir="ltr"]
+        .ema-pillar-panel-top h3 {
+            order: 1;
+            margin: 0 !important;
+            padding: 0;
+            text-align: left !important;
+        }
+
+    [dir="ltr"]
+    .ema-pillar-number {
+        order: 2;
+        margin-left: auto;
+        margin-right: 0;
+        text-align: right !important;
+    }
+
+
+    /* =====================================================
+       CARD TITLE
+       ===================================================== */
+
+    .ema-pillar-panel-top h3 {
+        color: #173f35;
+        font-size: 1.25rem;
+        font-weight: 900;
+        line-height: 1.4;
+    }
+
+
+    /* =====================================================
+       NUMBER
+       ===================================================== */
+
+    .ema-pillar-number {
+        flex: 0 0 auto;
+        color: rgba(182, 139, 44, .64);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        font-style: italic;
+        line-height: 1;
+        direction: ltr;
+    }
+
+
+    /* =====================================================
+       DIVIDER BELOW TITLE
+       Arabic -> RIGHT
+       English -> LEFT
+       ===================================================== */
+
+    .ema-pillar-divider {
+        display: block;
+        width: 46px;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient( 90deg, #ad8124, #dfbf66 );
+    }
+
+    [dir="rtl"]
+    .ema-pillar-divider {
+        margin: .75rem 0 1rem auto !important;
+    }
+
+    [dir="ltr"]
+    .ema-pillar-divider {
+        margin: .75rem auto 1rem 0 !important;
+    }
+
+
+    /* =====================================================
+       CONTENT TEXT
+       ===================================================== */
+
+    .ema-pillar-panel p {
+        display: block;
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #52615d;
+        font-size: .96rem;
+        font-weight: 500;
+        line-height: 1.95;
+        white-space: pre-line;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+
+    /* Arabic */
+
+    [dir="rtl"]
+    .ema-pillar-panel p {
+        direction: rtl;
+        text-align: right !important;
+    }
+
+
+    /* English */
+
+    [dir="ltr"]
+    .ema-pillar-panel p {
+        direction: ltr;
+        text-align: left !important;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 380px) {
+
+    .ema-pillars-nav {
+        gap: .2rem;
+    }
+
+    .ema-pillar-orb {
+        width: 74px;
+    }
+
+    [dir="rtl"]
+    .ema-pillar-orb-text {
+        font-size: .89rem;
+    }
+
+    [dir="ltr"]
+    .ema-pillar-orb-text {
+        font-size: .62rem;
+        letter-spacing: .015em;
+    }
+
+    .ema-pillar-orb::after {
+        bottom: 9px;
+        width: 17px;
+    }
+
+    .ema-pillar-panel {
+        padding: 1.1rem 1rem 1.2rem;
+    }
+
+        .ema-pillar-panel p {
+            font-size: .92rem;
+            line-height: 1.9;
+        }
+}
+
+
+/* =========================================================
+   DARK MODE — MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 767.98px) {
+
+    /* =====================================================
+       SECTION
+       ===================================================== */
+
+    body.dark-theme
+    .ema-pillars-section {
+        background: linear-gradient( 180deg, #0d182a 0%, #0b1728 100% ) !important;
+    }
+
+
+    /* =====================================================
+       HEADING
+       ===================================================== */
+
+    body.dark-theme
+    .ema-pillars-kicker {
+        color: #d7ad4e !important;
+    }
+
+        body.dark-theme
+        .ema-pillars-kicker::before,
+        body.dark-theme
+        .ema-pillars-kicker::after {
+            background: #d7ad4e !important;
+        }
+
+    body.dark-theme
+    .ema-pillars-title {
+        color: #f2efe7 !important;
+    }
+
+
+    /* =====================================================
+       NORMAL PILLAR
+       ===================================================== */
+
+    body.dark-theme
+    .ema-pillar-button {
+        color: #dcb658 !important;
+    }
+
+
+    /* =====================================================
+       NORMAL PREMIUM ORB
+       ===================================================== */
+
+    body.dark-theme
+    .ema-pillar-orb {
+        color: #dcb658 !important;
+        border-color: rgba(220, 182, 88, .68) !important;
+        background: radial-gradient( circle at 50% 42%, rgba(220, 182, 88, .06) 0%, rgba(220, 182, 88, .018) 48%, transparent 70% ) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .15), inset 0 0 0 1px rgba(255, 255, 255, .018);
+    }
+
+        body.dark-theme
+        .ema-pillar-orb::before {
+            border-color: rgba(220, 182, 88, .22) !important;
+        }
+
+        body.dark-theme
+        .ema-pillar-orb::after {
+            background: linear-gradient( 90deg, transparent 0%, currentColor 22%, currentColor 78%, transparent 100% ) !important;
+            opacity: .38;
+        }
+
+    body.dark-theme
+    .ema-pillar-orb-text {
+        color: inherit;
+        text-shadow: none;
+    }
+
+
+    /* =====================================================
+       DARK ACTIVE GOLD MEDALLION
+       ===================================================== */
+
+    body.dark-theme
+    .ema-pillar-button.is-active
+    .ema-pillar-orb {
+        color: #102f29 !important;
+        border-color: #e1bb5d !important;
+        background: radial-gradient( circle at 34% 24%, rgba(255, 249, 217, .72) 0%, rgba(255, 249, 217, .17) 21%, transparent 40% ), linear-gradient( 145deg, #f5e3aa 0%, #dfb958 47%, #c4922c 100% ) !important;
+        transform: translateY(-5px) scale(1.035);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .28), 0 0 0 4px rgba(213, 171, 73, .09), inset 0 1px 0 rgba(255, 255, 255, .46);
+    }
+
+        body.dark-theme
+        .ema-pillar-button.is-active
+        .ema-pillar-orb::before {
+            border-color: rgba(63, 42, 5, .25) !important;
+        }
+
+        body.dark-theme
+        .ema-pillar-button.is-active
+        .ema-pillar-orb::after {
+            opacity: .50;
+        }
+
+    body.dark-theme
+    .ema-pillar-button.is-active
+    .ema-pillar-orb-text {
+        color: #102f29 !important;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, .24);
+    }
+
+    body.dark-theme
+    .ema-pillar-active-line {
+        background: linear-gradient( 90deg, transparent 0%, #c99a35 25%, #e2bd61 50%, #c99a35 75%, transparent 100% ) !important;
+    }
+
+
+    /* =====================================================
+       DARK CONTENT CARD
+       ===================================================== */
+
+    body.dark-theme
+    .ema-pillar-panel {
+        color: #f2efe7 !important;
+        border-color: rgba(211, 170, 74, .30) !important;
+        background: linear-gradient( 145deg, #13263a 0%, #0f2133 100% ) !important;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, .28);
+    }
+
+        body.dark-theme
+        .ema-pillar-panel::before {
+            background: linear-gradient( 90deg, #c49431, #e1c46d );
+        }
+
+    body.dark-theme
+    .ema-pillar-panel-top h3 {
+        color: #f2efe7 !important;
+    }
+
+    body.dark-theme
+    .ema-pillar-number {
+        color: rgba(223, 188, 103, .82) !important;
+    }
+
+    body.dark-theme
+    .ema-pillar-divider {
+        background: linear-gradient( 90deg, #c49431, #e1c46d ) !important;
+    }
+
+    body.dark-theme
+    .ema-pillar-panel p {
+        color: rgba(242, 239, 231, .88) !important;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-pillar-orb,
+    .ema-pillar-active-line {
+        transition: none !important;
+    }
+}
+
+
+
+
+
+/*test1*/
+/* ============================================================
+   EMA OVERVIEW — IVORY & GOLD
+============================================================ */
+
+.ema-overview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(60px, 6vw, 96px) 0;
+    color: #172b36;
+    background: radial-gradient( circle at 87% 42%, rgba(209, 170, 76, .12), transparent 24% ), linear-gradient( 135deg, #ffffff 0%, #fffdf8 54%, #f7efd9 100% );
+    border-bottom: 1px solid rgba(185, 139, 38, .16);
+}
+
+
+    /* زخرفة خلفية خفيفة */
+
+    .ema-overview::before {
+        content: "";
+        position: absolute;
+        top: -170px;
+        right: -150px;
+        z-index: -1;
+        width: 520px;
+        height: 520px;
+        border: 1px solid rgba(191, 145, 44, .08);
+        border-radius: 50%;
+        box-shadow: 0 0 0 45px rgba(191, 145, 44, .025), 0 0 0 95px rgba(191, 145, 44, .018);
+        pointer-events: none;
+    }
+
+
+    .ema-overview::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: linear-gradient( 90deg, transparent, rgba(198, 151, 47, .50), transparent );
+    }
+
+
+/* ============================================================
+   LAYOUT
+============================================================ */
+
+.ema-overview-container {
+    position: relative;
+    z-index: 1;
+    width: min(1480px, calc(100% - 80px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(230px, 310px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(55px, 7vw, 115px);
+}
+
+
+/* ============================================================
+   LOGO AREA
+============================================================ */
+
+.ema-overview-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+.ema-overview-logo-frame {
+    position: relative;
+    width: clamp(205px, 17vw, 255px);
+    height: clamp(205px, 17vw, 255px);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient( 145deg, #ffffff, #fffaf0 );
+    border: 1px solid rgba(188, 139, 36, .24);
+    box-shadow: 0 24px 55px rgba(48, 36, 10, .13), 0 0 0 8px rgba(205, 165, 71, .06);
+}
+
+
+.ema-overview-logo-ring {
+    position: absolute;
+    inset: 13px;
+    border: 1px solid rgba(190, 141, 36, .30);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+    .ema-overview-logo-ring::before {
+        content: "";
+        position: absolute;
+        top: 16px;
+        right: 32px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #c99a36;
+        box-shadow: 0 0 8px rgba(201, 154, 54, .42);
+    }
+
+
+.ema-overview-logo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 76%;
+    height: 76%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 17px rgba(55, 40, 7, .15));
+}
+
+
+.ema-overview-brand-caption {
+    margin-top: 24px;
+    color: #8b6a27;
+    font-size: .86rem;
+    font-weight: 700;
+    word-spacing: .15em;
+}
+
+
+/* ============================================================
+   CONTENT
+============================================================ */
+
+.ema-overview-content {
+    min-width: 0;
+}
+
+
+.ema-overview[dir="rtl"] .ema-overview-content {
+    text-align: right;
+}
+
+
+.ema-overview[dir="ltr"] .ema-overview-content {
+    text-align: left;
+}
+
+
+.ema-overview-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #a97b1f;
+    font-size: .87rem;
+    font-weight: 800;
+}
+
+
+    .ema-overview-kicker::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: #c99a36;
+    }
+
+
+.ema-overview-title {
+    margin: 0;
+    color: #132b3b;
+    font-size: clamp(2rem, 3.2vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+
+.ema-overview-gold-line {
+    display: block;
+    width: clamp(120px, 18vw, 240px);
+    height: 2px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+    background: linear-gradient( 270deg, #bf8d29, rgba(191, 141, 41, .24), transparent );
+}
+
+
+.ema-overview[dir="ltr"] .ema-overview-gold-line {
+    background: linear-gradient( 90deg, #bf8d29, rgba(191, 141, 41, .24), transparent );
+}
+
+
+/* ============================================================
+   COLLAPSED TEXT
+============================================================ */
+
+.ema-overview-text-wrap {
+    position: relative;
+    max-height: 168px;
+    overflow: hidden;
+    transition: max-height .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+
+    /* تدرج يغطي آخر سطر عند الإغلاق */
+
+    .ema-overview-text-wrap::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 70px;
+        pointer-events: none;
+        background: linear-gradient( to bottom, rgba(255, 253, 248, 0), rgba(255, 253, 248, .94) 72%, #fffdf8 100% );
+        transition: opacity .25s ease;
+    }
+
+
+    .ema-overview-text-wrap.is-expanded {
+        max-height: 2500px;
+    }
+
+
+        .ema-overview-text-wrap.is-expanded::after {
+            opacity: 0;
+        }
+
+
+.ema-overview-description {
+    max-width: 1050px;
+    margin: 0;
+    color: #526573;
+    font-size: clamp(1rem, 1.15vw, 1.18rem);
+    font-weight: 400;
+    line-height: 2;
+    text-align: justify;
+}
+
+
+/* ============================================================
+   MORE BUTTON
+============================================================ */
+
+.ema-overview-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #9d721d;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+
+.ema-overview-more-text {
+    position: relative;
+}
+
+
+    .ema-overview-more-text::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -6px;
+        left: 0;
+        height: 1px;
+        background: #bd8b28;
+        transform: scaleX(.45);
+        transform-origin: center;
+        transition: transform .25s ease;
+    }
+
+
+.ema-overview-more:hover .ema-overview-more-text::after,
+.ema-overview-more:focus-visible .ema-overview-more-text::after {
+    transform: scaleX(1);
+}
+
+
+.ema-overview-more-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(174, 126, 28, .40);
+    border-radius: 50%;
+    transition: transform .35s ease, color .25s ease, background-color .25s ease;
+}
+
+
+.ema-overview-more:hover .ema-overview-more-icon {
+    color: #ffffff;
+    background: #b88625;
+}
+
+
+.ema-overview-more[aria-expanded="true"]
+.ema-overview-more-icon {
+    transform: rotate(180deg);
+}
+
+
+.ema-overview-more:focus-visible {
+    outline: 2px solid #b88625;
+    outline-offset: 7px;
+    border-radius: 3px;
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 950px) {
+
+    .ema-overview-container {
+        width: min(100% - 48px, 900px);
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 45px;
+    }
+
+    .ema-overview-logo-frame {
+        width: 190px;
+        height: 190px;
+    }
+
+    .ema-overview-text-wrap {
+        max-height: 156px;
+    }
+
+    .ema-overview-description {
+        line-height: 1.9;
+    }
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 700px) {
+
+    .ema-overview {
+        padding: 55px 0 62px;
+    }
+
+    .ema-overview-container {
+        width: calc(100% - 36px);
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+    }
+
+    .ema-overview-brand {
+        order: 1;
+    }
+
+    .ema-overview-content {
+        order: 2;
+        width: 100%;
+    }
+
+    .ema-overview-logo-frame {
+        width: 165px;
+        height: 165px;
+    }
+
+    .ema-overview-brand-caption {
+        margin-top: 19px;
+        font-size: .78rem;
+    }
+
+    .ema-overview-content,
+    .ema-overview[dir="rtl"] .ema-overview-content,
+    .ema-overview[dir="ltr"] .ema-overview-content {
+        text-align: center;
+    }
+
+    .ema-overview-kicker {
+        justify-content: center;
+    }
+
+    .ema-overview-title {
+        font-size: clamp(1.75rem, 8vw, 2.35rem);
+    }
+
+    .ema-overview-gold-line,
+    .ema-overview[dir="ltr"] .ema-overview-gold-line {
+        width: 130px;
+        margin: 17px auto 22px;
+        background: linear-gradient( 90deg, transparent, #bf8d29, transparent );
+    }
+
+    .ema-overview-text-wrap {
+        max-height: 154px;
+    }
+
+    .ema-overview-description {
+        font-size: .94rem;
+        line-height: 1.9;
+        text-align: start;
+    }
+
+    .ema-overview-more {
+        margin-top: 18px;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-overview-text-wrap,
+    .ema-overview-more-icon,
+    .ema-overview-more-text::after {
+        transition: none;
+    }
+}
+/* ============================================================
+   EMA OVERVIEW — DARK MODE
+============================================================ */
+
+/*
+   Added multiple common selectors so it works with the
+   current theme implementation without inline JavaScript.
+*/
+
+html[data-theme="dark"] .ema-overview,
+body[data-theme="dark"] .ema-overview,
+body.dark-mode .ema-overview,
+.dark-theme .ema-overview {
+    color: #f7f2e7;
+    background: radial-gradient( circle at 87% 42%, rgba(204, 163, 68, .11), transparent 27% ), linear-gradient( 135deg, #111923 0%, #101722 55%, #0b121c 100% );
+    border-bottom-color: rgba(213, 174, 82, .18);
+}
+
+
+    /* Decorative circles */
+
+    html[data-theme="dark"] .ema-overview::before,
+    body[data-theme="dark"] .ema-overview::before,
+    body.dark-mode .ema-overview::before,
+    .dark-theme .ema-overview::before {
+        border-color: rgba(214, 176, 85, .09);
+        box-shadow: 0 0 0 45px rgba(214, 176, 85, .025), 0 0 0 95px rgba(214, 176, 85, .018);
+    }
+
+
+/* Title */
+
+html[data-theme="dark"] .ema-overview-title,
+body[data-theme="dark"] .ema-overview-title,
+body.dark-mode .ema-overview-title,
+.dark-theme .ema-overview-title {
+    color: #f8f5ed;
+}
+
+
+/* Description */
+
+html[data-theme="dark"] .ema-overview-description,
+body[data-theme="dark"] .ema-overview-description,
+body.dark-mode .ema-overview-description,
+.dark-theme .ema-overview-description {
+    color: rgba(235, 238, 241, .82);
+}
+
+
+/* Kicker */
+
+html[data-theme="dark"] .ema-overview-kicker,
+body[data-theme="dark"] .ema-overview-kicker,
+body.dark-mode .ema-overview-kicker,
+.dark-theme .ema-overview-kicker {
+    color: #dfba62;
+}
+
+
+/* Brand caption */
+
+html[data-theme="dark"] .ema-overview-brand-caption,
+body[data-theme="dark"] .ema-overview-brand-caption,
+body.dark-mode .ema-overview-brand-caption,
+.dark-theme .ema-overview-brand-caption {
+    color: #dfba62;
+}
+
+
+/* Logo frame */
+
+html[data-theme="dark"] .ema-overview-logo-frame,
+body[data-theme="dark"] .ema-overview-logo-frame,
+body.dark-mode .ema-overview-logo-frame,
+.dark-theme .ema-overview-logo-frame {
+    background: radial-gradient( circle at center, #fffdf8 0%, #f9f1dc 67%, #e4d1a2 100% );
+    border-color: rgba(220, 182, 91, .42);
+    box-shadow: 0 24px 58px rgba(0, 0, 0, .34), 0 0 0 8px rgba(218, 177, 83, .055), 0 0 38px rgba(218, 177, 83, .08);
+}
+
+
+/* Collapsed text fade */
+
+html[data-theme="dark"] .ema-overview-text-wrap::after,
+body[data-theme="dark"] .ema-overview-text-wrap::after,
+body.dark-mode .ema-overview-text-wrap::after,
+.dark-theme .ema-overview-text-wrap::after {
+    background: linear-gradient( to bottom, rgba(16, 23, 34, 0), rgba(16, 23, 34, .94) 72%, #101722 100% );
+}
+
+
+/* More button */
+
+html[data-theme="dark"] .ema-overview-more,
+body[data-theme="dark"] .ema-overview-more,
+body.dark-mode .ema-overview-more,
+.dark-theme .ema-overview-more {
+    color: #dfba62;
+}
+
+
+html[data-theme="dark"] .ema-overview-more-icon,
+body[data-theme="dark"] .ema-overview-more-icon,
+body.dark-mode .ema-overview-more-icon,
+.dark-theme .ema-overview-more-icon {
+    border-color: rgba(223, 186, 98, .48);
+}
+
+
+html[data-theme="dark"] .ema-overview-more:hover .ema-overview-more-icon,
+body[data-theme="dark"] .ema-overview-more:hover .ema-overview-more-icon,
+body.dark-mode .ema-overview-more:hover .ema-overview-more-icon,
+.dark-theme .ema-overview-more:hover .ema-overview-more-icon {
+    color: #101722;
+    background: #dfba62;
+}
+
+
+/* Underline */
+
+html[data-theme="dark"] .ema-overview-more-text::after,
+body[data-theme="dark"] .ema-overview-more-text::after,
+body.dark-mode .ema-overview-more-text::after,
+.dark-theme .ema-overview-more-text::after {
+    background: #dfba62;
+}

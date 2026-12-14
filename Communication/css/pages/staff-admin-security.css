@@ -1,0 +1,471 @@
+﻿/* =========================================================
+   ADMIN SECURITY PAGE
+   ========================================================= */
+
+.admin-security-page {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   SUMMARY STATS
+   ========================================================= */
+
+.security-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+.security-stat {
+    min-width: 0;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+
+    .security-stat span {
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 800;
+    }
+
+
+    .security-stat strong {
+        color: var(--charcoal-900);
+        font-size: 23px;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+
+    .security-stat small {
+        color: var(--muted);
+        font-size: 7px;
+        line-height: 1.5;
+    }
+
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.security-section {
+    min-width: 0;
+    overflow: hidden;
+}
+
+
+    .security-section > .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+
+        .security-section > .section-heading > div {
+            min-width: 0;
+        }
+
+
+        .security-section > .section-heading h2 {
+            margin: 2px 0 0;
+            color: var(--charcoal-900);
+            font-size: 16px;
+            font-weight: 850;
+        }
+
+
+        .security-section > .section-heading p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+
+/* =========================================================
+   FILTER TOOLBAR
+   ========================================================= */
+
+.security-toolbar {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.4fr) minmax(170px, .65fr) auto;
+    align-items: end;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: #fafbfb;
+}
+
+
+.security-toolbar-attempts {
+    grid-template-columns: minmax(240px, 1.3fr) minmax(160px, .6fr) minmax(190px, .8fr) auto;
+}
+
+
+.security-search {
+    min-width: 0;
+}
+
+
+.security-toolbar select.input {
+    cursor: pointer;
+}
+
+
+.security-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+    .security-toolbar-actions .btn {
+        min-height: 42px;
+        white-space: nowrap;
+    }
+
+
+.security-toolbar .input:focus {
+    border-color: var(--gold-500);
+    box-shadow: 0 0 0 3px rgba(185, 154, 94, .10);
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.security-table {
+    min-width: 900px;
+}
+
+
+    .security-table th {
+        white-space: nowrap;
+        font-size: 9px;
+    }
+
+
+    .security-table td {
+        vertical-align: middle;
+        font-size: 9px;
+    }
+
+
+    .security-table tbody tr {
+        transition: background-color .14s ease;
+    }
+
+
+        .security-table tbody tr:hover {
+            background: #f8fafa;
+        }
+
+
+    .security-table strong {
+        color: var(--charcoal-900);
+        font-weight: 800;
+    }
+
+
+/* =========================================================
+   IP
+   ========================================================= */
+
+.security-ip {
+    display: inline-flex;
+    align-items: center;
+    direction: ltr;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #f4f6f6;
+    border: 1px solid var(--border);
+    color: var(--charcoal-800);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   TIME
+   ========================================================= */
+
+.security-table time {
+    display: inline-block;
+    direction: ltr;
+    color: var(--muted);
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   FAILURE REASON
+   ========================================================= */
+
+.security-failure-reason {
+    display: inline-block;
+    max-width: 340px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #fff7f7;
+    border: 1px solid #efdada;
+    color: #8e3b3b;
+    font-size: 8px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   ACTION
+   ========================================================= */
+
+.security-action-form {
+    margin: 0;
+}
+
+
+    .security-action-form .btn {
+        min-width: 92px;
+        justify-content: center;
+    }
+
+
+/* =========================================================
+   EMPTY
+   ========================================================= */
+
+.security-empty {
+    min-height: 240px;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+    .security-empty .empty-state-icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 12px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--gold-100);
+        border: 1px solid #e4d4ad;
+        color: var(--gold-700);
+        font-size: 18px;
+    }
+
+
+    .security-empty h3 {
+        margin: 0;
+        color: var(--charcoal-900);
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+
+    .security-empty p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 9px;
+    }
+
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+.security-table .badge {
+    white-space: nowrap;
+}
+
+
+.security-section > .section-heading > .badge {
+    flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   PAGER
+   ========================================================= */
+
+.security-section .pager {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    background: #fafbfb;
+}
+
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+.admin-security-page > .alert {
+    margin: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE - DESKTOP
+   ========================================================= */
+
+@media (max-width: 1280px) {
+
+    .security-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+
+    .security-toolbar-attempts {
+        grid-template-columns: minmax(220px, 1fr) minmax(150px, .65fr) minmax(170px, .8fr);
+    }
+
+
+        .security-toolbar-attempts
+        .security-toolbar-actions {
+            grid-column: 1 / -1;
+        }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .security-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .security-toolbar,
+    .security-toolbar-attempts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .security-search {
+        grid-column: 1 / -1;
+    }
+
+
+    .security-toolbar-actions {
+        grid-column: 1 / -1;
+    }
+
+
+    .security-section .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .security-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+
+    .security-stat {
+        padding: 12px;
+    }
+
+
+        .security-stat strong {
+            font-size: 19px;
+        }
+
+
+    .security-toolbar,
+    .security-toolbar-attempts {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+
+    .security-search,
+    .security-toolbar-actions {
+        grid-column: auto;
+    }
+
+
+    .security-toolbar-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .security-section {
+        border-radius: 12px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    .security-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    .security-stat {
+        padding: 10px;
+    }
+
+
+        .security-stat span {
+            font-size: 8px;
+        }
+
+
+        .security-stat strong {
+            font-size: 17px;
+        }
+
+
+        .security-stat small {
+            font-size: 6px;
+        }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .security-table tbody tr,
+    .security-toolbar .input {
+        transition: none;
+    }
+}

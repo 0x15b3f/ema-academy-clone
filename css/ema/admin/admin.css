@@ -1,0 +1,1325 @@
+﻿/* =========================================
+   EMA ADMIN PANEL
+========================================= */
+
+.ema-admin-body {
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: var(--ema-color-text);
+}
+
+.ema-admin-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}
+
+/* SIDEBAR */
+
+.ema-admin-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1040;
+    background: radial-gradient(circle at 20% 0%, rgba(201,163,78,.18), transparent 30%), linear-gradient(180deg, var(--ema-color-navy-400), var(--ema-color-navy-500));
+    color: #fff;
+    border-inline-end: 1px solid rgba(201,163,78,.22);
+}
+
+.ema-admin-sidebar-head {
+    padding: 26px 24px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.ema-admin-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    padding: 7px;
+}
+
+.ema-admin-sidebar-head h1 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 900;
+}
+
+.ema-admin-sidebar-head p {
+    margin: 4px 0 0;
+    font-size: .82rem;
+    color: rgba(255,255,255,.68);
+}
+
+.ema-admin-nav {
+    padding: 18px 14px 28px;
+    display: grid;
+    gap: 8px;
+}
+
+.ema-admin-nav-link {
+    min-height: 48px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 16px;
+    color: rgba(255,255,255,.78);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: .94rem;
+    transition: .22s ease;
+}
+
+    .ema-admin-nav-link span {
+        width: 28px;
+        display: inline-grid;
+        place-items: center;
+    }
+
+    .ema-admin-nav-link:hover,
+    .ema-admin-nav-link.active {
+        color: #fff;
+        background: rgba(201,163,78,.18);
+        box-shadow: inset 0 0 0 1px rgba(201,163,78,.24);
+    }
+
+/* MAIN */
+
+.ema-admin-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ema-admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    min-height: 78px;
+    padding: 14px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: rgba(255,255,255,.90);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(15,42,68,.08);
+}
+
+.ema-admin-menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.10);
+    color: var(--ema-color-navy-300);
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+.ema-admin-topbar-title {
+    display: grid;
+    gap: 2px;
+    margin-inline-end: auto;
+}
+
+    .ema-admin-topbar-title strong {
+        color: var(--ema-color-navy-300);
+        font-size: 1.05rem;
+        font-weight: 900;
+    }
+
+    .ema-admin-topbar-title span {
+        color: var(--ema-color-text-soft);
+        font-size: .88rem;
+        font-weight: 600;
+    }
+
+.ema-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ema-admin-action-btn,
+.ema-admin-select {
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.10);
+    color: var(--ema-color-navy-300);
+    font-weight: 900;
+}
+
+.ema-admin-action-btn {
+    width: 42px;
+    display: inline-grid;
+    place-items: center;
+    text-decoration: none;
+}
+
+.ema-admin-select {
+    padding: 0 12px;
+}
+
+/* CONTENT */
+
+.ema-admin-content {
+    flex: 1;
+    padding: 28px;
+}
+
+    .ema-admin-content > .container,
+    .ema-admin-content > .container-fluid {
+        max-width: 100%;
+        padding: 0;
+    }
+
+/* FOOTER */
+
+.ema-admin-footer {
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: var(--ema-color-text-soft);
+    font-size: .9rem;
+    border-top: 1px solid rgba(15,42,68,.08);
+}
+
+/* DARK */
+
+body.dark-theme.ema-admin-body {
+    background: var(--ema-dark-bg);
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-admin-topbar {
+    background: rgba(17,24,39,.90);
+    border-bottom-color: rgba(255,255,255,.08);
+}
+
+body.dark-theme .ema-admin-topbar-title strong,
+body.dark-theme .ema-admin-action-btn,
+body.dark-theme .ema-admin-select,
+body.dark-theme .ema-admin-menu-btn {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-admin-topbar-title span,
+body.dark-theme .ema-admin-footer {
+    color: var(--ema-dark-text-soft);
+}
+
+body.dark-theme .ema-admin-action-btn,
+body.dark-theme .ema-admin-select,
+body.dark-theme .ema-admin-menu-btn {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.10);
+}
+
+/* MOBILE */
+
+.ema-admin-overlay {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .ema-admin-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .ema-admin-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: min(310px, 86vw);
+        transform: translateX(-105%);
+        transition: transform .28s ease;
+    }
+
+    html[dir="rtl"] .ema-admin-sidebar {
+        transform: translateX(105%);
+    }
+
+    .ema-admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .ema-admin-menu-btn {
+        display: grid;
+        place-items: center;
+    }
+
+    .ema-admin-overlay.is-open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1035;
+        background: rgba(0,0,0,.48);
+        backdrop-filter: blur(3px);
+    }
+
+    .ema-admin-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .ema-admin-topbar {
+        padding: 12px 14px;
+    }
+
+    .ema-admin-topbar-title span {
+        display: none;
+    }
+
+    .ema-admin-content {
+        padding: 16px;
+    }
+
+    .ema-admin-footer {
+        padding: 16px;
+    }
+}
+/* =========================
+   LOGIN
+========================= */
+
+.ema-login-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, rgba(201,163,78,.25), transparent 35%), linear-gradient( 180deg, #0f2a44, #071521);
+    overflow: hidden;
+}
+
+.ema-login-overlay {
+    position: fixed;
+    inset: 0;
+    background: url(../../../imges/logo_rotate2.gif) center center / 400px no-repeat;
+    opacity: .04;
+}
+
+.ema-login-container {
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+}
+
+.ema-login-card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255,255,255,.96);
+    border-radius: 28px;
+    padding: 50px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.18);
+    text-align: center;
+}
+
+.ema-login-logo img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.ema-login-card h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #0f2a44;
+    margin-bottom: 8px;
+}
+
+.ema-login-card p {
+    color: #6c757d;
+    margin-bottom: 35px;
+}
+
+.ema-login-input {
+    min-height: 52px;
+    border-radius: 14px;
+    border: 1px solid #d7dce3;
+}
+
+    .ema-login-input:focus {
+        border-color: #c9a34e;
+        box-shadow: 0 0 0 .2rem rgba(201,163,78,.2);
+    }
+
+.ema-login-btn {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient( 135deg, #c9a34e, #e0c37d);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    transition: .25s;
+}
+
+    .ema-login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(201,163,78,.35);
+    }
+
+@media(max-width:768px) {
+
+    .ema-login-card {
+        padding: 30px;
+    }
+
+        .ema-login-card h1 {
+            font-size: 1.4rem;
+        }
+}
+/* =========================================
+   ADMIN LAYOUT FINAL OVERRIDE
+========================================= */
+
+.ema-admin-body {
+    min-height: 100vh;
+    margin: 0;
+    background: radial-gradient(circle at top left, rgba(201,163,78,.10), transparent 30%), #f5f7fb;
+    color: #0f172a;
+}
+
+.ema-admin-shell {
+    min-height: 100vh;
+    display: block;
+}
+
+/* SIDEBAR FIXED */
+
+.ema-admin-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 310px;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1040;
+    background: radial-gradient(circle at top right, rgba(201,163,78,.26), transparent 34%), linear-gradient(180deg, #102d49 0%, #071521 100%);
+    color: #fff;
+    border-left: 1px solid rgba(201,163,78,.25);
+    box-shadow: -18px 0 45px rgba(15,42,68,.14);
+}
+
+    .ema-admin-sidebar::-webkit-scrollbar {
+        width: 7px;
+    }
+
+    .ema-admin-sidebar::-webkit-scrollbar-thumb {
+        background: rgba(201,163,78,.45);
+        border-radius: 999px;
+    }
+
+.ema-admin-sidebar-head {
+    padding: 26px 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.ema-admin-logo {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 7px;
+    background: rgba(255,255,255,.08);
+    box-shadow: 0 0 0 1px rgba(201,163,78,.28), 0 12px 28px rgba(0,0,0,.22);
+}
+
+.ema-admin-sidebar-head h1 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 950;
+    line-height: 1.4;
+}
+
+.ema-admin-sidebar-head p {
+    margin: 4px 0 0;
+    color: rgba(255,255,255,.65);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+/* USER CARD */
+
+.ema-admin-user-card {
+    margin: 18px 16px 12px;
+    padding: 14px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+    border: 1px solid rgba(255,255,255,.10);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ema-admin-user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #c9a34e, #e7c976);
+    color: #0f2a44;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    font-weight: 950;
+    box-shadow: 0 12px 26px rgba(201,163,78,.28);
+}
+
+.ema-admin-user-card strong {
+    display: block;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 950;
+}
+
+.ema-admin-user-card small {
+    display: block;
+    margin-top: 3px;
+    color: rgba(255,255,255,.62);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+/* NAV */
+
+.ema-admin-nav {
+    padding: 12px 14px 18px;
+    display: grid;
+    gap: 7px;
+}
+
+.ema-admin-nav-link {
+    position: relative;
+    min-height: 50px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 17px;
+    color: rgba(255,255,255,.78);
+    text-decoration: none;
+    font-weight: 850;
+    font-size: .94rem;
+    transition: background .22s ease, color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+
+    .ema-admin-nav-link span {
+        width: 30px;
+        height: 30px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 11px;
+        background: rgba(255,255,255,.065);
+        font-size: 1rem;
+    }
+
+    .ema-admin-nav-link:hover {
+        color: #fff;
+        background: rgba(201,163,78,.13);
+        transform: translateX(-4px);
+    }
+
+    .ema-admin-nav-link.active {
+        color: #fff;
+        background: linear-gradient(90deg, rgba(201,163,78,.32), rgba(201,163,78,.10));
+        box-shadow: inset -4px 0 0 #c9a34e, 0 14px 28px rgba(201,163,78,.13);
+        transform: translateX(-4px);
+    }
+
+        .ema-admin-nav-link.active span {
+            background: rgba(201,163,78,.22);
+        }
+
+/* SIDEBAR BOTTOM */
+
+.ema-admin-sidebar-bottom {
+    padding: 14px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(255,255,255,.10);
+    display: grid;
+    gap: 10px;
+}
+
+.ema-admin-side-action {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.065);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 900;
+    transition: .22s ease;
+}
+
+    .ema-admin-side-action:hover {
+        background: rgba(201,163,78,.16);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .ema-admin-side-action.logout {
+        color: #fecaca;
+    }
+
+        .ema-admin-side-action.logout:hover {
+            background: rgba(220,38,38,.15);
+        }
+
+/* MAIN FIXED AGAINST SIDEBAR */
+
+.ema-admin-main {
+    min-height: 100vh;
+    margin-right: 310px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* TOPBAR */
+
+.ema-admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    min-height: 78px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(201,163,78,.14);
+    box-shadow: 0 10px 32px rgba(15,42,68,.055);
+}
+
+.ema-admin-menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.10);
+    color: #0f2a44;
+    font-size: 1.25rem;
+    font-weight: 950;
+}
+
+.ema-admin-topbar-title {
+    margin-left: auto;
+    display: grid;
+    gap: 2px;
+}
+
+    .ema-admin-topbar-title strong {
+        color: #0f2a44;
+        font-size: 1.08rem;
+        font-weight: 950;
+    }
+
+    .ema-admin-topbar-title span {
+        color: #64748b;
+        font-size: .88rem;
+        font-weight: 750;
+    }
+
+.ema-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ema-admin-action-btn,
+.ema-admin-lang-badge {
+    min-height: 42px;
+    border-radius: 15px;
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.10);
+    color: #0f2a44;
+    font-weight: 950;
+}
+
+.ema-admin-action-btn {
+    width: 42px;
+    display: inline-grid;
+    place-items: center;
+    text-decoration: none;
+}
+
+.ema-admin-lang-badge {
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* CONTENT */
+
+.ema-admin-content {
+    flex: 1;
+    padding: 28px;
+    min-width: 0;
+}
+
+    .ema-admin-content > .container,
+    .ema-admin-content > .container-fluid {
+        max-width: 100%;
+        padding: 0;
+    }
+
+/* FOOTER */
+
+.ema-admin-footer {
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: #64748b;
+    font-size: .9rem;
+    font-weight: 700;
+    border-top: 1px solid rgba(15,42,68,.08);
+}
+
+/* DARK */
+
+body.dark-theme.ema-admin-body {
+    background: radial-gradient(circle at top left, rgba(201,163,78,.08), transparent 30%), #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-theme .ema-admin-sidebar {
+    background: radial-gradient(circle at top right, rgba(201,163,78,.20), transparent 32%), linear-gradient(180deg, #111827, #030712);
+    border-left-color: rgba(255,255,255,.08);
+}
+
+body.dark-theme .ema-admin-topbar {
+    background: rgba(17,24,39,.92);
+    border-bottom-color: rgba(255,255,255,.08);
+}
+
+body.dark-theme .ema-admin-topbar-title strong,
+body.dark-theme .ema-admin-action-btn,
+body.dark-theme .ema-admin-lang-badge,
+body.dark-theme .ema-admin-menu-btn {
+    color: #f8fafc;
+}
+
+body.dark-theme .ema-admin-topbar-title span,
+body.dark-theme .ema-admin-footer {
+    color: #cbd5e1;
+}
+
+body.dark-theme .ema-admin-action-btn,
+body.dark-theme .ema-admin-lang-badge,
+body.dark-theme .ema-admin-menu-btn {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.10);
+}
+
+/* MOBILE */
+
+.ema-admin-overlay {
+    display: none;
+}
+
+@media (max-width: 992px) {
+
+    .ema-admin-sidebar {
+        right: 0;
+        width: min(310px, 86vw);
+        transform: translateX(105%);
+        transition: transform .28s ease;
+    }
+
+        .ema-admin-sidebar.is-open {
+            transform: translateX(0);
+        }
+
+    .ema-admin-main {
+        margin-right: 0;
+    }
+
+    .ema-admin-menu-btn {
+        display: grid;
+        place-items: center;
+    }
+
+    .ema-admin-overlay.is-open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1035;
+        background: rgba(0,0,0,.48);
+        backdrop-filter: blur(3px);
+    }
+
+    .ema-admin-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .ema-admin-topbar {
+        padding: 12px 14px;
+    }
+
+    .ema-admin-topbar-title span {
+        display: none;
+    }
+
+    .ema-admin-lang-badge {
+        display: none;
+    }
+
+    .ema-admin-content {
+        padding: 16px;
+    }
+
+    .ema-admin-footer {
+        padding: 16px;
+    }
+    .ema-admin-card-content {
+        padding: 24px;
+    }
+
+    .ema-admin-form-actions-end {
+        align-items: end;
+    }
+
+    .ema-admin-pagination .disabled {
+        pointer-events: none;
+        cursor: not-allowed;
+        opacity: 0.55;
+    }
+
+    .ema-status-form {
+        margin: 0;
+    }
+
+    .ema-status-select {
+        min-width: 145px;
+    }
+}
+:root {
+    --ema-admin-sidebar-width: 290px;
+    --ema-admin-topbar-height: 86px;
+    --ema-admin-footer-height: 64px;
+    --ema-admin-navy-950: #071827;
+    --ema-admin-navy-900: #0a2235;
+    --ema-admin-navy-850: #0d2a41;
+    --ema-admin-navy-800: #12344e;
+    --ema-admin-gold-500: #c9a44d;
+    --ema-admin-gold-400: #dfc374;
+    --ema-admin-gold-soft: rgba(201, 164, 77, 0.14);
+    --ema-admin-bg: #f3f6fb;
+    --ema-admin-surface: #ffffff;
+    --ema-admin-border: #e3e9f1;
+    --ema-admin-text: #13243a;
+    --ema-admin-muted: #738095;
+    --ema-admin-radius-lg: 22px;
+    --ema-admin-radius-md: 14px;
+    --ema-admin-radius-sm: 10px;
+    --ema-admin-shadow: 0 14px 40px rgba(15, 35, 55, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+    body.ema-admin-body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: radial-gradient( circle at 10% 10%, rgba(201, 164, 77, 0.08), transparent 28% ), var(--ema-admin-bg);
+        color: var(--ema-admin-text);
+        font-family: inherit;
+    }
+
+.ema-admin-shell {
+    min-height: 100vh;
+    display: flex;
+}
+
+.ema-admin-sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 1050;
+    width: var(--ema-admin-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient( 180deg, var(--ema-admin-navy-800) 0%, var(--ema-admin-navy-900) 42%, var(--ema-admin-navy-950) 100% );
+    color: #ffffff;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 12px 0 38px rgba(3, 15, 26, 0.14);
+}
+
+    .ema-admin-sidebar::before {
+        content: "";
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block: 0;
+        width: 3px;
+        background: linear-gradient( 180deg, transparent, var(--ema-admin-gold-500), transparent );
+        opacity: 0.7;
+    }
+
+.ema-admin-sidebar-head {
+    position: relative;
+    z-index: 1;
+    padding: 25px 20px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ema-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+    .ema-admin-brand:hover {
+        color: #ffffff;
+    }
+
+.ema-admin-logo-wrap {
+    width: 68px;
+    height: 68px;
+    flex: 0 0 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient( 145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04) );
+    border: 1px solid rgba(223, 195, 116, 0.35);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2), inset 0 0 18px rgba(255, 255, 255, 0.06);
+}
+
+.ema-admin-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.ema-admin-brand-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+    .ema-admin-brand-text strong {
+        color: #ffffff;
+        font-size: 14px;
+        line-height: 1.8;
+        font-weight: 800;
+    }
+
+    .ema-admin-brand-text small {
+        color: rgba(255, 255, 255, 0.56);
+        font-size: 11px;
+    }
+
+.ema-admin-nav {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 14px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(223, 195, 116, 0.45) transparent;
+}
+
+    .ema-admin-nav::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .ema-admin-nav::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgba(223, 195, 116, 0.45);
+    }
+
+.ema-admin-nav-heading {
+    display: block;
+    margin: 8px 12px 9px;
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ema-admin-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 48px;
+    margin-bottom: 5px;
+    padding: 8px 11px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: var(--ema-admin-radius-md);
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+    .ema-admin-nav-link:hover {
+        color: #ffffff;
+        transform: translateX(-3px);
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .ema-admin-nav-link.active {
+        color: #ffffff;
+        background: linear-gradient( 90deg, rgba(201, 164, 77, 0.22), rgba(201, 164, 77, 0.08) );
+        border-color: rgba(223, 195, 116, 0.28);
+        box-shadow: inset 3px 0 0 var(--ema-admin-gold-400);
+    }
+
+.ema-admin-nav-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 17px;
+}
+
+.ema-admin-nav-link.active .ema-admin-nav-icon {
+    background: var(--ema-admin-gold-soft);
+    box-shadow: inset 0 0 0 1px rgba(223, 195, 116, 0.18);
+}
+
+.ema-admin-nav-text {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ema-admin-sidebar-bottom {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.13);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ema-admin-logout-form {
+    margin: 0;
+}
+
+.ema-admin-side-action {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+    .ema-admin-side-action:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.13);
+    }
+
+    .ema-admin-side-action.logout {
+        font-family: inherit;
+    }
+
+        .ema-admin-side-action.logout:hover {
+            color: #ffd8d8;
+            background: rgba(220, 53, 69, 0.13);
+            border-color: rgba(220, 53, 69, 0.23);
+        }
+
+.ema-admin-side-action-icon {
+    width: 28px;
+    flex: 0 0 28px;
+    text-align: center;
+}
+
+.ema-admin-main {
+    width: calc(100% - var(--ema-admin-sidebar-width));
+    min-height: 100vh;
+    margin-inline-start: var(--ema-admin-sidebar-width);
+    display: flex;
+    flex-direction: column;
+}
+
+.ema-admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: var(--ema-admin-topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid var(--ema-admin-border);
+    box-shadow: 0 8px 28px rgba(15, 35, 55, 0.04);
+    backdrop-filter: blur(16px);
+}
+
+.ema-admin-topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.ema-admin-menu-btn {
+    width: 44px;
+    height: 44px;
+    display: none;
+    place-items: center;
+    border: 1px solid var(--ema-admin-border);
+    border-radius: 12px;
+    background: var(--ema-admin-surface);
+    color: var(--ema-admin-text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.ema-admin-topbar-title {
+    min-width: 0;
+}
+
+.ema-admin-topbar-kicker {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ema-admin-gold-500);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.ema-admin-topbar-title h1 {
+    margin: 0;
+    overflow: hidden;
+    color: var(--ema-admin-text);
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.4;
+    font-weight: 900;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ema-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ema-admin-lang-badge {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border: 1px solid rgba(201, 164, 77, 0.3);
+    border-radius: 999px;
+    background: rgba(201, 164, 77, 0.09);
+    color: #745615;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+    .ema-admin-lang-badge small {
+        color: #96762f;
+        font-size: 10px;
+    }
+
+.ema-admin-action-btn {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--ema-admin-border);
+    border-radius: 13px;
+    background: var(--ema-admin-surface);
+    color: var(--ema-admin-text);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(15, 35, 55, 0.05);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .ema-admin-action-btn:hover {
+        transform: translateY(-2px);
+        border-color: rgba(201, 164, 77, 0.5);
+        box-shadow: 0 10px 24px rgba(15, 35, 55, 0.09);
+    }
+
+.ema-admin-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+.ema-admin-content-inner {
+    width: 100%;
+    min-height: calc( 100vh - var(--ema-admin-topbar-height) - var(--ema-admin-footer-height) - 56px );
+}
+
+.ema-admin-footer {
+    min-height: var(--ema-admin-footer-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border-top: 1px solid var(--ema-admin-border);
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--ema-admin-muted);
+    font-size: 12px;
+}
+
+.ema-admin-footer-divider {
+    color: var(--ema-admin-gold-500);
+}
+
+.ema-admin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    display: none;
+    background: rgba(4, 16, 28, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+/* الوضع الداكن */
+
+body.dark-theme.ema-admin-body {
+    --ema-admin-bg: #09121e;
+    --ema-admin-surface: #101c2a;
+    --ema-admin-border: rgba(255, 255, 255, 0.08);
+    --ema-admin-text: #f2f6fb;
+    --ema-admin-muted: #9ba8b8;
+    background: radial-gradient( circle at 10% 10%, rgba(201, 164, 77, 0.08), transparent 30% ), var(--ema-admin-bg);
+}
+
+body.dark-theme .ema-admin-topbar,
+body.dark-theme .ema-admin-footer {
+    background: rgba(16, 28, 42, 0.86);
+}
+
+body.dark-theme .ema-admin-lang-badge {
+    color: #f2d995;
+}
+
+body.dark-theme .ema-admin-action-btn,
+body.dark-theme .ema-admin-menu-btn {
+    background: #132234;
+}
+
+/* الأجهزة الصغيرة */
+
+@media (max-width: 1100px) {
+    .ema-admin-sidebar {
+        transform: translateX(110%);
+        transition: transform 0.28s ease;
+    }
+
+        .ema-admin-sidebar.is-open {
+            transform: translateX(0);
+        }
+
+    .ema-admin-main {
+        width: 100%;
+        margin-inline-start: 0;
+    }
+
+    .ema-admin-menu-btn {
+        display: grid;
+    }
+
+    .ema-admin-overlay.is-visible {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --ema-admin-sidebar-width: 280px;
+        --ema-admin-topbar-height: 76px;
+    }
+
+    .ema-admin-topbar {
+        padding: 12px 16px;
+    }
+
+    .ema-admin-content {
+        padding: 18px 14px;
+    }
+
+    .ema-admin-lang-badge span:not(:first-child),
+    .ema-admin-lang-badge small {
+        display: none;
+    }
+
+    .ema-admin-lang-badge {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .ema-admin-footer {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+    }
+
+    .ema-admin-footer-divider {
+        display: none;
+    }
+}

@@ -1,0 +1,44 @@
+/* TABLES */
+
+/* table */
+.table-wrap {
+    overflow: auto
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px
+}
+
+    .table th, .table td {
+        padding: 12px 14px;
+        text-align: right;
+        border-bottom: 1px solid #ECE8E0;
+        font-size: 11px;
+        vertical-align: middle
+    }
+
+    .table th {
+        background: #F7F9F9;
+        color: #6E7075;
+        font-size: 9px;
+        font-weight: 800;
+        position: sticky;
+        top: 0
+    }
+
+    .table tbody tr:hover {
+        background: #FAFBFB
+    }
+
+    .table code {
+        background: #F1F4F4;
+        border-radius: 6px;
+        padding: 3px 6px;
+        font-size: 10px
+    }
+
+    .table td form {
+        margin: 0
+    }

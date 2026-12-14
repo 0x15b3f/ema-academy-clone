@@ -1,0 +1,34 @@
+/* Deterrence only: browsers and operating systems retain screenshot/devtools controls. */
+.student-app,
+.student-login {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Keep form controls usable while blocking casual text selection/copy. */
+.student-app input,
+.student-app textarea,
+.student-app select,
+.student-login input,
+.student-login textarea,
+.student-login select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.student-app img,
+.student-login img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+@media print {
+  .student-app,
+  .student-login,
+  .student-app ~ *,
+  .student-login ~ * {
+    display: none !important;
+  }
+}

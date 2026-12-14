@@ -1,0 +1,115 @@
+/* QUEUE */
+
+/* queue */
+.queue-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px,1fr) auto auto;
+    gap: 9px;
+    align-items: center
+}
+
+.queue-list {
+    display: grid;
+    gap: 11px
+}
+
+.queue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 17px;
+    box-shadow: none;
+    transition: .18s ease;
+    position: relative
+}
+
+    .queue-item:hover {
+        border-color: #D5C49C;
+        box-shadow: var(--shadow-sm)
+    }
+
+    .queue-item.is-mine:before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        top: 12px;
+        bottom: 12px;
+        width: 3px;
+        border-radius: 4px;
+        background: var(--gold-500)
+    }
+
+.queue-item__content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0
+}
+
+.queue-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--charcoal-900);
+    color: var(--gold-400);
+    border: 1px solid var(--gold-500);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    flex: 0 0 auto
+}
+
+.queue-item__meta {
+    min-width: 0
+}
+
+.queue-item-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+    .queue-item-title-row strong {
+        font-size: 12px
+    }
+
+.queue-item__meta > span, .queue-item__meta > small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 3px
+}
+
+.queue-item__actions {
+    flex: 0 0 auto
+}
+
+.empty-state {
+    padding: 48px 24px;
+    text-align: center
+}
+
+.empty-state-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    background: var(--gold-100);
+    color: var(--gold-700);
+    font-size: 24px
+}
+
+.empty-state h2 {
+    font-size: 17px;
+    margin: 0
+}
+
+.empty-state p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 7px 0 0
+}

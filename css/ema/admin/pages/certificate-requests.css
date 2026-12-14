@@ -1,0 +1,71 @@
+﻿.ema-admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding: 24px;
+}
+
+.ema-admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+    .ema-admin-table th {
+        padding: 14px;
+        color: #0f2a44;
+        font-weight: 950;
+        white-space: nowrap;
+    }
+
+    .ema-admin-table td {
+        padding: 14px;
+        background: #fff;
+        border-top: 1px solid rgba(201,163,78,.12);
+        border-bottom: 1px solid rgba(201,163,78,.12);
+        vertical-align: middle;
+    }
+
+        .ema-admin-table td:first-child {
+            border-radius: 0 16px 16px 0;
+            border-right: 1px solid rgba(201,163,78,.12);
+        }
+
+        .ema-admin-table td:last-child {
+            border-radius: 16px 0 0 16px;
+            border-left: 1px solid rgba(201,163,78,.12);
+        }
+
+.ema-status-form {
+    margin: 0;
+}
+
+.ema-status-select {
+    min-width: 140px;
+    padding: 8px 12px;
+    min-height: 42px;
+}
+
+.ema-admin-pagination {
+    padding: 22px 24px 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.ema-admin-page-indicator {
+    font-weight: 950;
+    color: #0f2a44;
+}
+
+body.dark-theme .ema-admin-table th,
+body.dark-theme .ema-admin-page-indicator {
+    color: #f8fafc;
+}
+
+body.dark-theme .ema-admin-table td {
+    background: #111827;
+    border-color: rgba(255,255,255,.08);
+    color: #f8fafc;
+}

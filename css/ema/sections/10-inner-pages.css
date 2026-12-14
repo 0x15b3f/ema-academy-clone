@@ -1,0 +1,18 @@
+﻿/* =========================================
+   INNER PAGES SHELL
+========================================= */
+
+.ema-page-shell {
+    min-height: calc(100vh - var(--ema-header-height));
+    padding-top: calc(var(--ema-header-height) + 70px);
+}
+
+body.dark-theme .ema-page-shell {
+    background: var(--ema-dark-bg) !important;
+}
+
+@media (max-width: 650px) {
+    .ema-page-shell {
+        padding-top: calc(var(--ema-header-height-mobile) + 44px);
+    }
+}

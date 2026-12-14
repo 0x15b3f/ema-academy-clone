@@ -1,0 +1,50 @@
+﻿/* =========================================
+   HOME SECTION TITLES
+========================================= */
+
+.ema-section-header-center {
+    max-width: 900px;
+    margin-inline: auto;
+    margin-bottom: 56px;
+    text-align: center !important;
+}
+
+    .ema-section-header-center h2 {
+        position: relative;
+        display: inline-block;
+        margin: 0;
+        color: var(--ema-color-navy-300);
+        font-size: clamp(2rem, 3.6vw, 3.6rem);
+        font-weight: 900;
+        line-height: 1.2;
+        text-align: center !important;
+    }
+
+        .ema-section-header-center h2::after {
+            content: "";
+            display: block;
+            width: 140px;
+            height: 4px;
+            margin: 20px auto 0;
+            border-radius: 999px;
+            background: linear-gradient( 90deg, transparent, var(--ema-color-gold-500), transparent );
+        }
+
+body.dark-theme .ema-section-header-center h2 {
+    color: var(--ema-dark-text);
+}
+
+@media (max-width: 650px) {
+    .ema-section-header-center {
+        margin-bottom: 38px;
+    }
+
+        .ema-section-header-center h2 {
+            font-size: 1.75rem;
+        }
+
+            .ema-section-header-center h2::after {
+                width: 95px;
+                margin-top: 14px;
+            }
+}

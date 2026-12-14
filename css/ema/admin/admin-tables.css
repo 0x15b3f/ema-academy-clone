@@ -1,0 +1,61 @@
+﻿/* =========================================
+   ADMIN TABLES
+========================================= */
+
+.ema-admin-table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,.06);
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+.ema-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .ema-admin-table thead {
+        background: linear-gradient( 135deg, var(--ema-color-navy-400), var(--ema-color-navy-300) );
+    }
+
+        .ema-admin-table thead th {
+            color: #fff;
+            padding: 18px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+    .ema-admin-table tbody td {
+        padding: 18px;
+        border-top: 1px solid rgba(0,0,0,.06);
+        vertical-align: middle;
+    }
+
+    .ema-admin-table tbody tr {
+        transition: .25s;
+    }
+
+        .ema-admin-table tbody tr:hover {
+            background: rgba(201,163,78,.05);
+        }
+
+.ema-admin-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+body.dark-theme .ema-admin-table-wrap {
+    background: #1d2433;
+    border-color: rgba(255,255,255,.08);
+}
+
+body.dark-theme .ema-admin-table tbody td {
+    color: rgba(255,255,255,.9);
+    border-color: rgba(255,255,255,.06);
+}
+
+body.dark-theme .ema-admin-table tbody tr:hover {
+    background: rgba(255,255,255,.04);
+}

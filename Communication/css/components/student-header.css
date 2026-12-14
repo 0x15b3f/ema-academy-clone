@@ -1,0 +1,280 @@
+/* STUDENT HEADER */
+
+/* =========================================================
+   STUDENT HEADER
+   Modern / Silver Champagne
+   ========================================================= */
+
+.student-header {
+    grid-column: 2;
+    grid-row: 1;
+    height: var(--header);
+    padding-inline: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 18px rgba(17,18,20,.035);
+    backdrop-filter: blur(12px);
+}
+
+
+/* Start area */
+
+.student-header-start {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.student-header-title {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+}
+
+.student-header-eyebrow {
+    color: var(--gold-600);
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .03em;
+}
+
+.student-header-title h1 {
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* End area */
+
+.student-header-end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+
+/* Online state */
+
+.student-header-session {
+    min-height: 32px;
+    padding: 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.student-header-session__dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 4px rgba(94,128,111,.10);
+}
+
+
+/* User identity */
+
+.student-header-user {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 5px 4px 9px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+}
+
+.student-header-avatar {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#FFFFFF,#F2F5F5);
+    border: 1px solid rgba(185,154,94,.44);
+    border-radius: 12px;
+    color: var(--gold-700);
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 5px 14px rgba(52,56,61,.045);
+}
+
+.student-header-user-copy {
+    min-width: 0;
+}
+
+    .student-header-user-copy strong {
+        display: block;
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.35;
+    }
+
+    .student-header-user-copy span {
+        display: block;
+        margin-top: 1px;
+        color: var(--muted);
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+
+/* Icon buttons */
+
+.student-icon-button {
+    width: 41px;
+    height: 41px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: #5C6267;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+    .student-icon-button svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+.student-header-menu {
+    display: none;
+}
+
+.student-header-logout-form {
+    margin: 0;
+}
+
+.student-icon-button--logout {
+    color: #686E73;
+}
+
+
+@media (hover:hover) and (pointer:fine) {
+
+    .student-header-user:hover {
+        background: #FAFBFB;
+        border-color: #EEF1F1;
+    }
+
+    .student-icon-button:hover {
+        background: #F7F9F9;
+        border-color: #CDD5D5;
+        color: var(--text);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(52,56,61,.055);
+    }
+
+    .student-icon-button--logout:hover {
+        background: var(--danger-bg);
+        border-color: #EACFCF;
+        color: var(--danger);
+    }
+}
+
+
+.student-icon-button:focus-visible {
+    outline: 3px solid rgba(185,154,94,.22);
+    outline-offset: 2px;
+}
+
+
+/* Student Header - Tablet / Mobile */
+
+@media (max-width:820px) {
+
+    .student-header {
+        height: var(--header);
+        padding-inline: 12px;
+        gap: 10px;
+    }
+
+    .student-header-start,
+    .student-header-end {
+        gap: 8px;
+    }
+
+    .student-header-menu {
+        display: grid;
+    }
+
+    .student-header-eyebrow,
+    .student-header-session,
+    .student-header-user-copy {
+        display: none;
+    }
+
+    .student-header-title h1 {
+        max-width: min(42vw,220px);
+        font-size: 16px;
+    }
+
+    .student-header-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+    }
+
+    .student-icon-button {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+    }
+}
+
+
+@media (max-width:420px) {
+
+    .student-header {
+        padding-inline: 9px;
+    }
+
+    .student-header-avatar {
+        display: none;
+    }
+
+    .student-header-title h1 {
+        max-width: 46vw;
+        font-size: 15px;
+    }
+}
+
+

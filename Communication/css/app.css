@@ -1,0 +1,56 @@
+/*
+ * Communication Web UI
+ * Single CSS entry point.
+ * Keep imports in this order because later modules intentionally extend
+ * earlier shared rules without changing the existing visual behavior.
+ */
+
+@import url(core/tokens-base.css);
+
+@import url(layout/shell.css);
+
+@import url(components/student-header.css);
+@import url(components/primitives.css);
+@import url(components/forms.css);
+@import url(components/tables.css);
+@import url(components/queue.css);
+@import url(components/chat.css);
+@import url(pages/staff-queue.css);
+@import url(pages/staff-admin-users.css);
+@import url(pages/staff-admin-security.css);
+@import url(pages/staff-admin-dashboard.css);
+
+@import url(pages/student-support.css);
+@import url(pages/student-home-legacy.css);
+@import url(pages/broadcasts.css);
+@import url(pages/auth.css);
+@import url(pages/admin-data.css);
+@import url(pages/CreateBroadcast.css);
+@import url(pages/broadcast-admin.css);
+@import url(pages/broadcast-config.css);
+@import url(pages/broadcast-create.css);
+@import url(pages/broadcasts-tracking.css);
+
+
+
+
+
+
+
+
+
+
+
+@import url(layout/responsive.css);
+/*
+ * Existing Razor/JS still references some compatibility classes.
+ * Do not delete this file until those references are migrated.
+ */
+@import url(components/compatibility.css);
+/* Current student dashboard implementation. */
+@import url(pages/student-dashboard.css);
+@import url(pages/surveys.css);
+
+@import url(components/pagination.css);
+@import url(components/brand-logo.css);
+@import url(components/dashboard-icons.css);

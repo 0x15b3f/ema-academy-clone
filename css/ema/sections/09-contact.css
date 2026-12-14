@@ -1,0 +1,692 @@
+﻿/* =========================================
+   CONTACT PAGE + HOME CONTACT BANNER
+   CLEAN FINAL VERSION
+========================================= */
+
+/* PAGE */
+
+.ema-contact-page {
+    position: relative;
+    min-height: calc(100vh - var(--ema-header-height, 90px));
+    padding-top: calc(var(--ema-header-height, 90px) + 70px);
+    padding-bottom: 80px;
+    overflow: hidden;
+    background: radial-gradient(circle at 14% 12%, rgba(201, 163, 78, .12), transparent 34%), radial-gradient(circle at 88% 88%, rgba(18, 33, 58, .08), transparent 38%), linear-gradient(180deg, #f8fafc 0%, #eef3f8 100%);
+}
+
+    .ema-contact-page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(15, 23, 42, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, .035) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 74%);
+        opacity: .55;
+        animation: emaContactGridMove 24s linear infinite;
+    }
+
+    .ema-contact-page .ema-container {
+        position: relative;
+        z-index: 2;
+    }
+
+/* LAYOUT */
+
+.ema-contact-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: .9fr 1.35fr;
+    gap: 34px;
+    align-items: stretch;
+}
+
+.ema-contact-info-card,
+.ema-contact-form-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    background: radial-gradient(circle at 18% 0%, rgba(201, 163, 78, .13), transparent 36%), var(--ema-color-card, #ffffff);
+    border: 1px solid rgba(201, 163, 78, .18);
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .10);
+}
+
+/* INFO CARD */
+
+.ema-contact-info-card {
+    padding: clamp(24px, 3vw, 38px);
+}
+
+    .ema-contact-info-card::after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        inset-inline-end: -85px;
+        bottom: -95px;
+        border-radius: 50%;
+        background: rgba(201, 163, 78, .11);
+        pointer-events: none;
+    }
+
+    .ema-contact-info-card h3 {
+        position: relative;
+        z-index: 1;
+        margin: 18px 0 0;
+        color: var(--ema-color-navy-300, #12213a);
+        font-size: clamp(1.45rem, 2.4vw, 2.3rem);
+        font-weight: 900;
+        line-height: 1.35;
+    }
+
+    .ema-contact-info-card > p {
+        position: relative;
+        z-index: 1;
+        margin: 16px 0 0;
+        color: var(--ema-color-text-soft, #64748b);
+        font-size: 1rem;
+        line-height: 1.9;
+        font-weight: 500;
+    }
+
+.ema-contact-info-list {
+    position: relative;
+    z-index: 1;
+    margin-top: 32px;
+    display: grid;
+    gap: 18px;
+}
+
+.ema-contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(201, 163, 78, .06);
+    border: 1px solid rgba(201, 163, 78, .14);
+    transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+
+    .ema-contact-info-item:hover {
+        transform: translateY(-3px);
+        background: rgba(201, 163, 78, .09);
+        border-color: rgba(201, 163, 78, .26);
+    }
+
+    .ema-contact-info-item > span {
+        flex: 0 0 46px;
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(201, 163, 78, .14);
+        color: var(--ema-color-gold-600, #b8892d);
+        font-weight: 900;
+    }
+
+    .ema-contact-info-item strong {
+        display: block;
+        color: var(--ema-color-navy-300, #12213a);
+        font-weight: 900;
+    }
+
+    .ema-contact-info-item p {
+        margin: 4px 0 0;
+        color: var(--ema-color-text-soft, #64748b);
+        font-weight: 600;
+        line-height: 1.55;
+    }
+
+/* FORM */
+
+.ema-contact-form-card {
+    padding: clamp(24px, 3vw, 38px);
+}
+
+.ema-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ema-contact-form-card .ema-form-group {
+    margin-bottom: 20px;
+}
+
+.ema-contact-form-card .ema-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ema-color-navy-300, #12213a);
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.ema-contact-form-card .ema-input,
+.ema-contact-form-card .ema-textarea {
+    width: 100%;
+    border: 1px solid rgba(15, 23, 42, .12);
+    background: #f8fafc;
+    color: #101827;
+    border-radius: 18px;
+    padding: 15px 17px;
+    outline: none;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+    .ema-contact-form-card .ema-input:focus,
+    .ema-contact-form-card .ema-textarea:focus {
+        background: #ffffff;
+        border-color: rgba(201, 163, 78, .72);
+        box-shadow: 0 0 0 4px rgba(201, 163, 78, .14);
+    }
+
+.ema-contact-form-card .ema-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.ema-contact-submit {
+    margin-top: 6px;
+}
+
+/* ALERTS */
+
+.ema-alert {
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    font-weight: 800;
+}
+
+.ema-alert-success {
+    background: rgba(25, 135, 84, .10);
+    border: 1px solid rgba(25, 135, 84, .18);
+    color: #198754;
+}
+
+.ema-validation-summary {
+    margin-bottom: 18px;
+}
+
+.field-validation-error,
+.ema-validation-summary {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* HOME CONTACT BANNER */
+
+.ema-contact-banner-v2 {
+    position: relative;
+    width: 100vw;
+    margin-inline-start: calc(50% - 50vw);
+    margin-inline-end: calc(50% - 50vw);
+    min-height: clamp(360px, 36vw, 520px);
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f4ea;
+}
+
+.ema-contact-bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #f8f4ea;
+    transform: scale(1.01);
+    animation: emaContactBgBreath 12s ease-in-out infinite alternate;
+}
+
+.ema-contact-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .48), transparent 44%), linear-gradient(180deg, rgba(255, 255, 255, .70), rgba(255, 255, 255, .78));
+}
+
+.ema-contact-center {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 980px);
+    padding: 30px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ema-contact-main-title {
+    margin: 0 0 28px;
+    font-family: "Tajawal", "Cairo", sans-serif;
+    font-size: clamp(64px, 8vw, 140px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -0.035em;
+    color: rgba(15, 23, 42, .78);
+    -webkit-text-stroke: 1px rgba(15, 23, 42, .26);
+    text-shadow: 0 2px 0 rgba(255, 255, 255, .65), 0 16px 35px rgba(15, 23, 42, .12);
+}
+
+[dir="rtl"] .ema-contact-main-title {
+    letter-spacing: 0;
+}
+
+.ema-contact-main-btn {
+    position: relative;
+    overflow: hidden;
+    min-width: 230px;
+    height: 62px;
+    padding: 0 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #f7df97 0%, #c8a04a 48%, #9f7624 100%);
+    color: #08111f;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 1000;
+    border: 1px solid rgba(255, 255, 255, .80);
+    box-shadow: 0 24px 60px rgba(184, 137, 45, .38), inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 -4px 0 rgba(8, 17, 31, .14);
+    transition: transform .28s ease, box-shadow .28s ease, filter .28s ease;
+}
+
+    .ema-contact-main-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient( 120deg, transparent 0%, rgba(255, 255, 255, .12) 28%, rgba(255, 255, 255, .78) 47%, rgba(255, 255, 255, .12) 65%, transparent 100% );
+        transform: translateX(-140%);
+        animation: emaContactBtnSweep 3.8s ease-in-out infinite;
+    }
+
+[dir="rtl"] .ema-contact-main-btn::before {
+    transform: translateX(140%);
+    animation-name: emaContactBtnSweepRtl;
+}
+
+.ema-contact-main-btn span,
+.ema-contact-main-btn i {
+    position: relative;
+    z-index: 2;
+}
+
+.ema-contact-main-btn i {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(8, 17, 31, .16);
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 1000;
+    transition: transform .28s ease;
+}
+
+.ema-contact-main-btn:hover {
+    color: #08111f;
+    transform: translateY(-5px) scale(1.025);
+    filter: saturate(1.05);
+    box-shadow: 0 34px 85px rgba(184, 137, 45, .50), inset 0 1px 0 rgba(255, 255, 255, .82), inset 0 -4px 0 rgba(8, 17, 31, .18);
+}
+
+[dir="ltr"] .ema-contact-main-btn:hover i {
+    transform: translateX(5px);
+}
+
+[dir="rtl"] .ema-contact-main-btn:hover i {
+    transform: translateX(-5px);
+}
+
+/* DARK THEME */
+
+body.dark-theme .ema-contact-page {
+    background: radial-gradient(circle at 14% 12%, rgba(201, 163, 78, .12), transparent 34%), radial-gradient(circle at 88% 88%, rgba(255, 255, 255, .05), transparent 38%), linear-gradient(180deg, #08111f 0%, #0f172a 100%);
+}
+
+    body.dark-theme .ema-contact-page::before {
+        background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+        opacity: .38;
+    }
+
+body.dark-theme .ema-contact-info-card,
+body.dark-theme .ema-contact-form-card {
+    background: radial-gradient(circle at 18% 0%, rgba(201, 163, 78, .10), transparent 36%), #111827;
+    border-color: rgba(201, 163, 78, .18);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+
+    body.dark-theme .ema-contact-info-card h3,
+    body.dark-theme .ema-contact-info-item strong,
+    body.dark-theme .ema-contact-form-card .ema-label {
+        color: #f8fafc;
+    }
+
+    body.dark-theme .ema-contact-info-card > p,
+    body.dark-theme .ema-contact-info-item p {
+        color: #cbd5e1;
+    }
+
+body.dark-theme .ema-contact-info-item {
+    background: rgba(201, 163, 78, .08);
+    border-color: rgba(201, 163, 78, .18);
+}
+
+body.dark-theme .ema-contact-form-card .ema-input,
+body.dark-theme .ema-contact-form-card .ema-textarea {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, .12);
+}
+
+    body.dark-theme .ema-contact-form-card .ema-input:focus,
+    body.dark-theme .ema-contact-form-card .ema-textarea:focus {
+        background: #111827;
+        border-color: rgba(201, 163, 78, .72);
+    }
+
+body.dark-theme .ema-contact-banner-v2 {
+    background: #08111f;
+}
+
+body.dark-theme .ema-contact-bg-image {
+    background: #08111f;
+    opacity: .95;
+}
+
+body.dark-theme .ema-contact-overlay {
+    background: radial-gradient(circle at 50% 45%, rgba(8, 17, 31, .18), transparent 44%), linear-gradient(180deg, rgba(8, 17, 31, .68), rgba(8, 17, 31, .76));
+}
+
+body.dark-theme .ema-contact-main-title {
+    color: rgba(255, 255, 255, .88);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, .22);
+    text-shadow: 0 18px 45px rgba(0, 0, 0, .34), 0 0 24px rgba(200, 160, 74, .14);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .ema-contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ema-contact-page {
+        padding-top: calc(var(--ema-header-height, 80px) + 38px);
+        padding-bottom: 52px;
+    }
+
+    .ema-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ema-contact-banner-v2 {
+        min-height: 360px;
+    }
+
+    .ema-contact-main-title {
+        font-size: clamp(48px, 15vw, 82px);
+        margin-bottom: 24px;
+    }
+
+    .ema-contact-main-btn {
+        min-width: 210px;
+        height: 58px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .ema-contact-banner-v2 {
+        min-height: 330px;
+    }
+
+    .ema-contact-main-btn {
+        width: min(100%, 280px);
+        min-width: 0;
+        padding-inline: 24px;
+    }
+
+    .ema-contact-info-card,
+    .ema-contact-form-card {
+        border-radius: 24px;
+    }
+}
+
+/* ANIMATIONS */
+
+@keyframes emaContactBgBreath {
+    from {
+        transform: scale(1.01);
+        filter: saturate(1);
+    }
+
+    to {
+        transform: scale(1.035);
+        filter: saturate(1.08);
+    }
+}
+
+@keyframes emaContactGridMove {
+    from {
+        background-position: 0 0, 0 0;
+    }
+
+    to {
+        background-position: 72px 72px, 72px 72px;
+    }
+}
+
+@keyframes emaContactBtnSweep {
+    0%, 42% {
+        transform: translateX(-140%);
+    }
+
+    72%, 100% {
+        transform: translateX(140%);
+    }
+}
+
+@keyframes emaContactBtnSweepRtl {
+    0%, 42% {
+        transform: translateX(140%);
+    }
+
+    72%, 100% {
+        transform: translateX(-140%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ema-contact-page::before,
+    .ema-contact-bg-image,
+    .ema-contact-main-btn::before {
+        animation: none !important;
+    }
+
+    .ema-contact-info-item,
+    .ema-contact-main-btn,
+    .ema-contact-main-btn i {
+        transition: none !important;
+    }
+}
+/* CONTACT HOME BANNER - FULL WIDTH RESPONSIVE */
+
+.ema-contact-banner-v2 {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline-start: calc(50% - 50vw);
+    margin-inline-end: calc(50% - 50vw);
+    min-height: clamp(300px, 42vw, 560px);
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f4ea;
+}
+
+.ema-contact-bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Overlay أبيض خفيف */
+.ema-contact-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background: rgba(255, 255, 255, .68);
+}
+
+.ema-contact-center {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 1100px);
+    padding: 32px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ema-contact-main-title {
+    margin: 0 0 26px;
+    font-family: "Tajawal", "Cairo", sans-serif;
+    font-size: clamp(46px, 8vw, 128px);
+    font-weight: 900;
+    line-height: .95;
+    color: rgba(15, 23, 42, .82);
+    text-shadow: 0 16px 35px rgba(15, 23, 42, .14);
+}
+
+.ema-contact-main-btn {
+    min-width: 220px;
+    height: 62px;
+    padding: 0 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #f7df97 0%, #c8a04a 48%, #9f7624 100%);
+    color: #08111f;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 900;
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: 0 24px 60px rgba(184,137,45,.38);
+}
+
+    .ema-contact-main-btn i {
+        font-style: normal;
+    }
+
+/* Dark mode */
+body.dark-theme .ema-contact-banner-v2 {
+    background: #08111f;
+}
+
+body.dark-theme .ema-contact-overlay {
+    background: rgba(8, 17, 31, .70);
+}
+
+body.dark-theme .ema-contact-main-title {
+    color: rgba(255,255,255,.92);
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .ema-contact-banner-v2 {
+        min-height: 380px;
+    }
+
+    .ema-contact-main-title {
+        font-size: clamp(44px, 11vw, 92px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .ema-contact-banner-v2 {
+        min-height: 320px;
+    }
+
+    .ema-contact-center {
+        padding-inline: 14px;
+    }
+
+    .ema-contact-main-title {
+        font-size: clamp(42px, 15vw, 70px);
+        margin-bottom: 22px;
+    }
+
+    .ema-contact-main-btn {
+        width: min(100%, 260px);
+        min-width: 0;
+        height: 56px;
+        font-size: 18px;
+    }
+}
+
+.ema-contact-banner-v2 {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline-start: calc(50% - 50vw);
+    margin-inline-end: calc(50% - 50vw);
+    min-height: clamp(360px, 45vw, 620px);
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f4ea;
+}
+
+.ema-contact-bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* المهم */
+    object-position: center;
+    background: #f8f4ea;
+}
+
+.ema-contact-banner-v2 {
+    min-height: clamp(420px, 52vw, 720px);
+}
+.ema-contact-bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    /* Stretch بسيط */
+    transform: scale(1.08);
+}

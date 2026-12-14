@@ -1,0 +1,223 @@
+/* LEGACY STUDENT HOME CLASSES - RETAINED FOR COMPATIBILITY */
+
+/* student home */
+.student-home {
+    display: grid;
+    gap: 18px
+}
+
+.student-home-hero {
+    background: linear-gradient(135deg,#FFFFFF,#F3F6F6);
+    color: var(--text);
+    border: 1px solid #E2E6E6;
+    border-radius: 22px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden
+}
+
+    .student-home-hero:after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 1px solid rgba(194,164,100,.14);
+        border-radius: 50%;
+        inset-inline-end: -100px;
+        top: -120px
+    }
+
+    .student-home-hero h1 {
+        font-size: 30px;
+        margin: 5px 0;
+        color: var(--text)
+    }
+
+    .student-home-hero p {
+        color: var(--muted);
+        font-size: 12px;
+        max-width: 650px
+    }
+
+    .student-home-hero .student-home-kicker {
+        color: var(--gold-700)
+    }
+
+.student-home-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px
+}
+
+.student-home-card {
+    padding: 20px
+}
+
+    .student-home-card h2 {
+        font-size: 15px;
+        margin: 0 0 6px
+    }
+
+    .student-home-card p {
+        font-size: 10px;
+        color: var(--muted);
+        margin: 0
+    }
+
+.student-home-instructions summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px
+}
+
+    .student-home-instructions summary::-webkit-details-marker {
+        display: none
+    }
+
+.student-home-instructions-body {
+    border-top: 1px solid var(--border);
+    padding: 15px 18px;
+    color: #5F6267;
+    font-size: 11px;
+    white-space: pre-wrap
+}
+
+.student-home-instructions-title {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.student-home-instructions-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--gold-100);
+    color: var(--gold-700);
+    display: grid;
+    place-items: center
+}
+
+.student-home-instructions-title strong {
+    display: block;
+    font-size: 12px
+}
+
+.student-home-instructions-title small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted)
+}
+.rating-block {
+    width: 100%;
+    max-width: 430px;
+    margin-inline: auto;
+}
+
+.rating-scale {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding-inline: 4px;
+    color: #68736f;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+    .rating-scale span:last-child {
+        color: #a77a24;
+    }
+
+.rating-options {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    direction: ltr;
+}
+
+.rating-option {
+    position: relative;
+}
+
+    .rating-option input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .rating-option label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 64px;
+        border: 1px solid #e1e5e2;
+        border-radius: 12px;
+        color: #c5cbc8;
+        background: #fff;
+        cursor: pointer;
+        font-size: 1.65rem;
+        line-height: 1;
+        transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+.rating-number {
+    margin-top: 5px;
+    color: #8a9490;
+    font-size: .67rem;
+    font-weight: 800;
+}
+
+.rating-option label:hover {
+    transform: translateY(-2px);
+    color: #d6ad4d;
+    border-color: #d6ad4d;
+    background: #fffaf0;
+}
+
+.rating-option input:checked + label {
+    color: #d6ad4d;
+    border-color: #d6ad4d;
+    background: linear-gradient( 145deg, #fffdf8, #f8f1df );
+    box-shadow: 0 5px 16px rgba(167, 122, 36, .13);
+    transform: translateY(-2px);
+}
+
+    .rating-option input:checked + label .rating-number {
+        color: #173f35;
+    }
+
+.rating-option input:focus-visible + label {
+    outline: 3px solid rgba(214, 173, 77, .25);
+    outline-offset: 2px;
+}
+
+.rating-selected-text {
+    min-height: 24px;
+    margin-top: 10px;
+    color: #68736f;
+    text-align: center;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+
+    .rating-options {
+        gap: 6px;
+    }
+
+    .rating-option label {
+        width: 48px;
+        height: 58px;
+        font-size: 1.4rem;
+    }
+}

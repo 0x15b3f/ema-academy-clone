@@ -1,0 +1,91 @@
+﻿/* =========================================
+   BADGES
+========================================= */
+
+.ema-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ema-space-2);
+    min-height: 38px;
+    padding-inline: var(--ema-space-4);
+    border-radius: var(--ema-radius-full);
+    font-size: var(--ema-font-size-xs);
+    font-weight: var(--ema-fw-black);
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   GOLD
+========================================= */
+
+.ema-badge-gold {
+    background: rgba(201,163,78,.12);
+    border: 1px solid rgba(201,163,78,.24);
+    color: var(--ema-color-gold-600);
+}
+
+/* =========================================
+   NAVY
+========================================= */
+
+.ema-badge-navy {
+    background: rgba(15,42,68,.08);
+    border: 1px solid rgba(15,42,68,.10);
+    color: var(--ema-color-navy-300);
+}
+
+/* =========================================
+   SUCCESS
+========================================= */
+
+.ema-badge-success {
+    background: rgba(25,135,84,.10);
+    border: 1px solid rgba(25,135,84,.18);
+    color: #198754;
+}
+
+/* =========================================
+   DANGER
+========================================= */
+
+.ema-badge-danger {
+    background: rgba(220,53,69,.10);
+    border: 1px solid rgba(220,53,69,.18);
+    color: #dc3545;
+}
+
+/* =========================================
+   LIGHT
+========================================= */
+
+.ema-badge-light {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.16);
+    color: var(--ema-color-white);
+}
+
+/* =========================================
+   OUTLINE
+========================================= */
+
+.ema-badge-outline {
+    background: transparent;
+    border: 1px solid rgba(201,163,78,.24);
+    color: var(--ema-color-gold-600);
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-theme .ema-badge-navy {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.08);
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-badge-outline {
+    color: var(--ema-color-gold-300);
+}

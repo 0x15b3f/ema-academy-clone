@@ -1,0 +1,120 @@
+﻿:root {
+    /* =========================
+       COLORS
+    ========================= */
+
+    --ema-color-gold-100: #fdf6e3;
+    --ema-color-gold-200: #f6df9f;
+    --ema-color-gold-300: #f1d27a;
+    --ema-color-gold-400: #d4af5a;
+    --ema-color-gold-500: #c9a34e;
+    --ema-color-gold-600: #9b7629;
+    --ema-color-navy-100: #16344f;
+    --ema-color-navy-200: #102a43;
+    --ema-color-navy-300: #0f2a44;
+    --ema-color-navy-400: #061522;
+    --ema-color-navy-500: #030c17;
+    --ema-color-white: #ffffff;
+    --ema-color-black: #000000;
+    --ema-color-text: #111827;
+    --ema-color-text-soft: #6b7280;
+    --ema-color-border: rgba(201, 163, 78, .20);
+    --ema-color-bg: #ffffff;
+    --ema-color-bg-soft: #f8fafc;
+    --ema-color-card: #ffffff;
+    /* =========================
+       DARK MODE TOKENS
+    ========================= */
+
+    --ema-dark-bg: #0b0f19;
+    --ema-dark-bg-soft: #111827;
+    --ema-dark-card: #121826;
+    --ema-dark-text: #f1f5f9;
+    --ema-dark-text-soft: #cbd5e1;
+    /* =========================
+       TYPOGRAPHY
+    ========================= */
+
+    --ema-font-primary: "Cairo", "Inter", sans-serif;
+    --ema-font-heading: "Cairo", sans-serif;
+    --ema-font-size-xs: 0.75rem;
+    --ema-font-size-sm: 0.875rem;
+    --ema-font-size-md: 1rem;
+    --ema-font-size-lg: 1.125rem;
+    --ema-font-size-xl: 1.25rem;
+    --ema-font-size-2xl: 1.5rem;
+    --ema-font-size-3xl: 2rem;
+    --ema-font-size-4xl: 3rem;
+    --ema-font-size-5xl: 4rem;
+    /* =========================
+       FONT WEIGHTS
+    ========================= */
+
+    --ema-fw-regular: 400;
+    --ema-fw-medium: 500;
+    --ema-fw-semibold: 600;
+    --ema-fw-bold: 700;
+    --ema-fw-black: 900;
+    /* =========================
+       SPACING
+    ========================= */
+
+    --ema-space-1: 4px;
+    --ema-space-2: 8px;
+    --ema-space-3: 12px;
+    --ema-space-4: 16px;
+    --ema-space-5: 20px;
+    --ema-space-6: 24px;
+    --ema-space-7: 32px;
+    --ema-space-8: 40px;
+    --ema-space-9: 48px;
+    --ema-space-10: 64px;
+    --ema-space-11: 80px;
+    --ema-space-12: 120px;
+    /* =========================
+       BORDER RADIUS
+    ========================= */
+
+    --ema-radius-sm: 10px;
+    --ema-radius-md: 16px;
+    --ema-radius-lg: 24px;
+    --ema-radius-xl: 32px;
+    --ema-radius-full: 999px;
+    /* =========================
+       SHADOWS
+    ========================= */
+
+    --ema-shadow-sm: 0 4px 10px rgba(0,0,0,.06);
+    --ema-shadow-md: 0 12px 30px rgba(0,0,0,.10);
+    --ema-shadow-lg: 0 24px 60px rgba(0,0,0,.16);
+    --ema-shadow-gold: 0 18px 40px rgba(201,163,78,.24);
+    /* =========================
+       TRANSITIONS
+    ========================= */
+
+    --ema-transition-fast: .2s ease;
+    --ema-transition-normal: .3s ease;
+    --ema-transition-slow: .5s ease;
+    /* =========================
+       CONTAINER
+    ========================= */
+
+    --ema-container-width: 1320px;
+    --ema-container-padding: 32px;
+    /* =========================
+       HEADER
+    ========================= */
+
+    --ema-header-height: 88px;
+    --ema-header-height-mobile: 74px;
+    /* =========================
+       Z INDEX
+    ========================= */
+
+    --ema-z-dropdown: 1000;
+    --ema-z-sticky: 1020;
+    --ema-z-fixed: 1030;
+    --ema-z-modal-backdrop: 1040;
+    --ema-z-modal: 1050;
+    --ema-z-tooltip: 1080;
+}

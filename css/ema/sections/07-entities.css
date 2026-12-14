@@ -1,0 +1,1123 @@
+﻿/* =========================================
+   OTHER ENTITIES
+========================================= */
+
+.ema-entities {
+    width: 100%;
+}
+
+.ema-entity-section + .ema-entity-section {
+    margin-top: 70px;
+}
+
+.ema-entity-section-head {
+    margin-bottom: 34px;
+    text-align: center;
+}
+
+.ema-entity-section-title {
+    margin-top: 14px;
+    color: var(--ema-color-navy-300);
+    font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.25;
+}
+
+    .ema-entity-section-title::after {
+        content: "";
+        display: block;
+        width: 110px;
+        height: 4px;
+        margin: 18px auto 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--ema-color-gold-500), transparent);
+    }
+
+/* =========================================
+   COLLEGES GRID
+========================================= */
+
+.ema-entities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.ema-entity-card-new {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: radial-gradient(circle at 20% 0%, rgba(201,163,78,.10), transparent 34%), var(--ema-color-card);
+    border: 1px solid rgba(201,163,78,.18);
+    box-shadow: var(--ema-shadow-md);
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+    .ema-entity-card-new:hover {
+        transform: translateY(-7px);
+        border-color: rgba(201,163,78,.42);
+        box-shadow: 0 28px 70px rgba(0,0,0,.16);
+    }
+
+.ema-entity-logo-shell {
+    height: 170px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient( 180deg, rgba(15,42,68,.04), rgba(201,163,78,.06) );
+    border-bottom: 1px solid rgba(201,163,78,.14);
+}
+
+.ema-entity-logo-new {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+}
+
+.ema-entity-placeholder {
+    width: 96px;
+    height: 96px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(201,163,78,.12);
+    border: 1px solid rgba(201,163,78,.28);
+    color: var(--ema-color-gold-600);
+    font-weight: 900;
+}
+
+.ema-entity-content {
+    padding: 24px;
+    text-align: center;
+}
+
+.ema-entity-title-new {
+    min-height: 64px;
+    color: var(--ema-color-navy-300);
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   ACADEMIC SERVICES
+========================================= */
+
+.ema-entities-grid-services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ema-entity-card-service {
+    position: relative;
+    overflow: hidden;
+    min-height: 210px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(15,42,68,.04), rgba(201,163,78,.08)), var(--ema-color-card);
+    border: 1px solid rgba(201,163,78,.18);
+    box-shadow: var(--ema-shadow-md);
+    padding: 26px;
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+    .ema-entity-card-service:hover {
+        transform: translateY(-7px);
+        border-color: rgba(201,163,78,.42);
+        box-shadow: 0 28px 70px rgba(0,0,0,.16);
+    }
+
+.ema-entity-service-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.ema-entity-service-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex: 0 0 64px;
+    border-radius: 16px;
+    padding: 10px;
+    background: rgba(201,163,78,.10);
+    border: 1px solid rgba(201,163,78,.22);
+}
+
+.ema-entity-service-title {
+    color: var(--ema-color-navy-300);
+    font-size: 1.12rem;
+    font-weight: 900;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.ema-entity-link-btn {
+    margin-top: 28px;
+    min-height: 42px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.10);
+    color: var(--ema-color-navy-300);
+    font-size: .9rem;
+    font-weight: 900;
+    transition: .22s ease;
+}
+
+    .ema-entity-link-btn:hover {
+        background: rgba(201,163,78,.14);
+        border-color: rgba(201,163,78,.32);
+        transform: translateY(-2px);
+    }
+
+/* =========================================
+   MODAL SHELL
+========================================= */
+
+.ema-entity-modal-shell {
+    z-index: 2070;
+}
+
+    .ema-entity-modal-shell .modal-dialog {
+        max-width: min(1080px, calc(100% - 32px));
+    }
+
+.ema-entity-modal-content {
+    overflow: hidden;
+    border: 0;
+    border-radius: 30px;
+    background: var(--ema-color-card);
+    box-shadow: 0 38px 100px rgba(0,0,0,.34);
+}
+
+/* =========================================
+   DARK
+========================================= */
+
+body.dark-theme .ema-entity-section-title,
+body.dark-theme .ema-entity-title-new,
+body.dark-theme .ema-entity-service-title {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-entity-card-new,
+body.dark-theme .ema-entity-card-service,
+body.dark-theme .ema-entity-modal-content {
+    background: var(--ema-dark-card);
+    border-color: rgba(201,163,78,.20);
+    box-shadow: 0 24px 60px rgba(0,0,0,.38);
+}
+
+body.dark-theme .ema-entity-logo-shell {
+    background: rgba(201,163,78,.06);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+    .ema-entities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ema-entities-grid-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .ema-entities-grid,
+    .ema-entities-grid-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .ema-entity-section + .ema-entity-section {
+        margin-top: 52px;
+    }
+
+    .ema-entities-grid,
+    .ema-entities-grid-services {
+        grid-template-columns: 1fr;
+    }
+
+    .ema-entity-logo-shell {
+        height: 150px;
+    }
+
+    .ema-entity-title-new {
+        min-height: auto;
+    }
+
+    .ema-entity-card-service {
+        min-height: auto;
+    }
+
+    .ema-entity-modal-shell .modal-dialog {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .ema-entity-modal-content {
+        min-height: 100vh;
+        border-radius: 0;
+    }
+}
+/* Entity detail modal */
+
+.ema-entity-detail-new {
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    background: var(--ema-color-card);
+    color: var(--ema-color-text);
+}
+
+.ema-entity-detail-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 30px;
+    background: var(--ema-color-card);
+    border-bottom: 1px solid rgba(201,163,78,.16);
+}
+
+.ema-entity-detail-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.ema-entity-detail-logo-wrap {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(201,163,78,.10);
+    border: 1px solid rgba(201,163,78,.28);
+}
+
+    .ema-entity-detail-logo-wrap img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+    }
+
+.ema-entity-detail-title {
+    margin-top: 10px;
+    color: var(--ema-color-navy-300);
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1.45;
+}
+
+.ema-entity-detail-close {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.10);
+    color: var(--ema-color-navy-300);
+    font-weight: 900;
+}
+
+.ema-entity-detail-body {
+    padding: 30px;
+}
+
+.ema-entity-detail-slider,
+.ema-entity-detail-slider .carousel-inner,
+.ema-entity-detail-slider .carousel-item,
+.ema-entity-detail-img,
+.ema-entity-detail-empty {
+    height: 390px;
+}
+
+.ema-entity-detail-slider {
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--ema-color-navy-500);
+    box-shadow: var(--ema-shadow-md);
+}
+
+.ema-entity-detail-img {
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: var(--ema-color-navy-500);
+    padding: 10px;
+}
+
+.ema-entity-detail-empty {
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    background: var(--ema-color-navy-500);
+    color: #fff;
+    font-weight: 900;
+}
+
+.ema-entity-detail-description {
+    margin-top: 28px;
+    padding: 28px;
+    border-radius: 22px;
+    background: rgba(201,163,78,.055);
+    border: 1px solid rgba(201,163,78,.16);
+    font-size: 1rem;
+    line-height: 1.95;
+}
+
+.ema-entity-detail-video-wrap {
+    margin-top: 28px;
+}
+
+.ema-entity-detail-video {
+    width: 100%;
+    border-radius: 22px;
+    background: #000;
+}
+
+body.dark-theme .ema-entity-detail-new,
+body.dark-theme .ema-entity-detail-head {
+    background: var(--ema-dark-card);
+}
+
+body.dark-theme .ema-entity-detail-title {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-entity-detail-description {
+    color: var(--ema-dark-text-soft);
+    background: rgba(201,163,78,.08);
+}
+
+@media (max-width: 650px) {
+    .ema-entity-detail-new {
+        max-height: 100vh;
+    }
+
+    .ema-entity-detail-head {
+        padding: 20px;
+    }
+
+    .ema-entity-detail-body {
+        padding: 20px;
+    }
+
+    .ema-entity-detail-slider,
+    .ema-entity-detail-slider .carousel-inner,
+    .ema-entity-detail-slider .carousel-item,
+    .ema-entity-detail-img,
+    .ema-entity-detail-empty {
+        height: 260px;
+    }
+}
+/* =========================================
+   ENTITY DETAIL SIMPLE MODAL
+========================================= */
+
+.ema-entity-detail-simple {
+    background: var(--ema-color-card);
+    color: var(--ema-color-text);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+}
+
+.ema-entity-detail-simple-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 32px;
+    background: radial-gradient(circle at 20% 0%, rgba(201,163,78,.12), transparent 34%), var(--ema-color-card);
+    border-bottom: 1px solid rgba(201,163,78,.16);
+}
+
+.ema-entity-detail-simple-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ema-entity-detail-simple-logo {
+    width: 82px;
+    height: 82px;
+    flex: 0 0 82px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(201,163,78,.10);
+    border: 1px solid rgba(201,163,78,.28);
+}
+
+    .ema-entity-detail-simple-logo img {
+        width: 58px;
+        height: 58px;
+        object-fit: contain;
+    }
+
+.ema-entity-detail-simple-title {
+    margin-top: 12px;
+    color: var(--ema-color-navy-300);
+    font-size: clamp(1.25rem, 2.1vw, 2rem);
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+.ema-entity-detail-simple-close {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(15,42,68,.06);
+    border: 1px solid rgba(15,42,68,.10);
+    color: var(--ema-color-navy-300);
+    font-weight: 900;
+    transition: .22s ease;
+}
+
+    .ema-entity-detail-simple-close:hover {
+        background: rgba(201,163,78,.16);
+        transform: rotate(90deg);
+    }
+
+.ema-entity-detail-simple-body {
+    margin: 32px;
+    padding: 30px;
+    border-radius: 24px;
+    background: radial-gradient(circle at 20% 0%, rgba(201,163,78,.09), transparent 34%), rgba(201,163,78,.045);
+    border: 1px solid rgba(201,163,78,.16);
+    color: var(--ema-color-text);
+    font-size: 1rem;
+    line-height: 2;
+    font-weight: 500;
+}
+
+/* DARK */
+
+body.dark-theme .ema-entity-detail-simple,
+body.dark-theme .ema-entity-detail-simple-head {
+    background: var(--ema-dark-card);
+}
+
+body.dark-theme .ema-entity-detail-simple-title {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-entity-detail-simple-close {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.10);
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-entity-detail-simple-body {
+    background: rgba(201,163,78,.08);
+    border-color: rgba(201,163,78,.18);
+    color: var(--ema-dark-text-soft);
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .ema-entity-detail-simple {
+        max-height: 100vh;
+    }
+
+    .ema-entity-detail-simple-head {
+        align-items: flex-start;
+        padding: 22px 20px;
+    }
+
+    .ema-entity-detail-simple-title-wrap {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .ema-entity-detail-simple-logo {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+
+        .ema-entity-detail-simple-logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+    .ema-entity-detail-simple-title {
+        font-size: 1.2rem;
+    }
+
+    .ema-entity-detail-simple-body {
+        margin: 20px;
+        padding: 22px;
+        font-size: .96rem;
+        line-height: 1.9;
+    }
+}
+/* =========================================
+   ENTITY DETAIL SIMPLE - PREMIUM POLISH
+========================================= */
+
+.ema-entity-modal-content {
+    border-radius: 34px;
+    overflow: hidden;
+    background: var(--ema-color-card);
+}
+
+.ema-entity-detail-simple {
+    position: relative;
+    background: radial-gradient(circle at 12% 0%, rgba(201,163,78,.16), transparent 32%), linear-gradient(180deg, rgba(15,42,68,.025), transparent 45%), var(--ema-color-card);
+}
+
+    .ema-entity-detail-simple::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: 0;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, var(--ema-color-gold-500), transparent);
+    }
+
+.ema-entity-detail-simple-head {
+    padding: 34px 38px 30px;
+    background: transparent;
+}
+
+.ema-entity-detail-simple-title-wrap {
+    align-items: center;
+    gap: 24px;
+}
+
+.ema-entity-detail-simple-logo {
+    width: 104px;
+    height: 104px;
+    flex: 0 0 104px;
+    background: radial-gradient(circle, rgba(255,255,255,.96), rgba(201,163,78,.14));
+    border: 1px solid rgba(201,163,78,.34);
+    box-shadow: inset 0 0 22px rgba(201,163,78,.10), 0 18px 40px rgba(0,0,0,.10);
+}
+
+    .ema-entity-detail-simple-logo img {
+        width: 72px;
+        height: 72px;
+    }
+
+.ema-entity-detail-simple-title {
+    font-size: clamp(1.45rem, 2.4vw, 2.35rem);
+    line-height: 1.35;
+}
+
+.ema-entity-detail-simple-body {
+    margin: 0 38px 38px;
+    padding: 34px;
+    border-radius: 28px;
+    background: radial-gradient(circle at 18% 0%, rgba(201,163,78,.11), transparent 34%), rgba(255,255,255,.72);
+    border: 1px solid rgba(201,163,78,.18);
+    box-shadow: 0 18px 45px rgba(0,0,0,.07);
+    font-size: 1.04rem;
+    line-height: 2.05;
+}
+
+.ema-entity-detail-simple-close {
+    box-shadow: 0 12px 28px rgba(0,0,0,.10);
+}
+
+body.dark-theme .ema-entity-detail-simple {
+    background: radial-gradient(circle at 12% 0%, rgba(201,163,78,.12), transparent 32%), var(--ema-dark-card);
+}
+
+body.dark-theme .ema-entity-detail-simple-body {
+    background: rgba(255,255,255,.045);
+    box-shadow: 0 18px 45px rgba(0,0,0,.28);
+}
+
+@media (max-width: 650px) {
+    .ema-entity-modal-content {
+        border-radius: 0;
+    }
+
+    .ema-entity-detail-simple-head {
+        padding: 24px 20px 22px;
+    }
+
+    .ema-entity-detail-simple-title-wrap {
+        gap: 16px;
+    }
+
+    .ema-entity-detail-simple-logo {
+        width: 68px;
+        height: 68px;
+        flex-basis: 68px;
+    }
+
+        .ema-entity-detail-simple-logo img {
+            width: 46px;
+            height: 46px;
+        }
+
+    .ema-entity-detail-simple-title {
+        font-size: 1.25rem;
+    }
+
+    .ema-entity-detail-simple-body {
+        margin: 0 20px 24px;
+        padding: 22px;
+        border-radius: 22px;
+        font-size: .96rem;
+        line-height: 1.9;
+    }
+}
+/* =========================================================
+   OTHER ENTITY DETAIL
+   FINAL CLEAN VERSION
+   ========================================================= */
+
+
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+.ema-entity-detail-simple {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    max-height: calc(100dvh - 3rem) !important;
+    overflow: hidden !important;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.ema-entity-detail-simple-head {
+    position: relative !important;
+    z-index: 20 !important;
+    flex: 0 0 auto !important;
+    width: 100%;
+    background: var(--ema-color-card) !important;
+    border-bottom: 1px solid rgba(201, 163, 78, 0.16) !important;
+}
+
+
+body.dark-theme
+.ema-entity-detail-simple-head {
+    background: var(--ema-dark-card) !important;
+}
+
+
+/* =========================================================
+   SCROLLABLE CONTENT
+   ========================================================= */
+
+.ema-entity-detail-content {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    /*
+       12px فوق:
+       يعمل الفاصل الصغير بين Header وكارت الصور.
+    */
+    padding: 12px 3.5rem 2rem;
+}
+
+
+    /* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+    .ema-entity-detail-content::-webkit-scrollbar {
+        width: 7px;
+    }
+
+
+    .ema-entity-detail-content::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+
+    .ema-entity-detail-content::-webkit-scrollbar-thumb {
+        background: rgba(173, 135, 38, 0.42);
+        border-radius: 999px;
+    }
+
+
+/* =========================================================
+   IMAGE CAROUSEL
+   ========================================================= */
+
+.ema-entity-detail-slider {
+    position: relative;
+    width: 100%;
+    margin: 0 0 1rem;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #f5f3ed;
+    border: 1px solid rgba(181, 145, 55, 0.18);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.07);
+}
+
+
+    .ema-entity-detail-slider
+    .carousel-inner {
+        width: 100%;
+    }
+
+
+    .ema-entity-detail-slider
+    .carousel-item {
+        width: 100%;
+        text-align: center;
+    }
+
+
+/* =========================================================
+   IMAGE
+   FULL WIDTH + KEEP COMPLETE IMAGE
+   ========================================================= */
+
+.ema-entity-detail-img {
+    display: block;
+    /*
+       أهم تعديل:
+       الصورة تستخدم عرض الكارت بالكامل.
+    */
+    width: 100%;
+    max-width: 100%;
+    /*
+       لا نجبر الصورة على 520px.
+       النسبة الأصلية للصورة هي التي تحدد الارتفاع.
+    */
+    height: auto;
+    /*
+       حماية من الصور الطويلة جدًا.
+    */
+    max-height: 560px;
+    /*
+       الصورة كاملة بدون Crop.
+    */
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+    background: #f5f3ed;
+}
+
+
+/* =========================================================
+   CAROUSEL CONTROLS
+   ========================================================= */
+
+.ema-entity-detail-slider
+.carousel-control-prev,
+.ema-entity-detail-slider
+.carousel-control-next {
+    width: 64px;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+}
+
+
+    .ema-entity-detail-slider
+    .carousel-control-prev:hover,
+    .ema-entity-detail-slider
+    .carousel-control-next:hover {
+        opacity: 1;
+    }
+
+
+.ema-entity-detail-slider
+.carousel-control-prev-icon,
+.ema-entity-detail-slider
+.carousel-control-next-icon {
+    width: 2rem;
+    height: 2rem;
+}
+
+
+/* =========================================================
+   INDICATORS
+   ========================================================= */
+
+.ema-entity-detail-slider
+.carousel-indicators {
+    margin-bottom: 0.6rem;
+}
+
+
+    .ema-entity-detail-slider
+    .carousel-indicators button {
+        width: 8px;
+        height: 8px;
+        margin-inline: 4px;
+        border: 0;
+        border-radius: 50%;
+    }
+
+
+/* =========================================================
+   DESCRIPTION
+   NEW INDEPENDENT CLASS
+   ========================================================= */
+
+.ema-entity-detail-description {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+    box-sizing: border-box;
+    /*
+       مفيش Scroll مستقل للنص.
+    */
+    overflow: visible !important;
+    /*
+       مسافة صغيرة فقط بين الصور والنص.
+    */
+    margin: 0 0 1rem !important;
+    /*
+       نشيل الفراغ الكبير فوق وتحت النص.
+    */
+    padding: 0.9rem 1.5rem !important;
+    /*
+       نفس الشكل الحالي للكارت.
+    */
+    border: 1px solid rgba(201, 163, 78, 0.16);
+    border-radius: 22px;
+    background: var(--ema-color-card);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+    /*
+       النص.
+    */
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+
+/* =========================================================
+   DARK MODE - DESCRIPTION
+   ========================================================= */
+
+body.dark-theme
+.ema-entity-detail-description {
+    background: var(--ema-dark-card);
+    border-color: rgba(201, 163, 78, 0.16);
+}
+
+
+/* =========================================================
+   VIDEO
+   ========================================================= */
+
+.ema-entity-detail-video-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0 0 1rem;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #000;
+    border: 1px solid rgba(181, 145, 55, 0.18);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.07);
+}
+
+
+.ema-entity-detail-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    background: #000;
+}
+
+
+/* =========================================================
+   DARK MODE - IMAGE
+   ========================================================= */
+
+body.dark-theme
+.ema-entity-detail-slider,
+body.dark-theme
+.ema-entity-detail-img {
+    background: var(--ema-dark-card);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .ema-entity-detail-content {
+        padding: 10px 1.75rem 1.5rem;
+    }
+
+
+    .ema-entity-detail-slider,
+    .ema-entity-detail-description,
+    .ema-entity-detail-video-wrapper {
+        border-radius: 18px;
+    }
+
+
+    .ema-entity-detail-img {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+    }
+
+
+    .ema-entity-detail-description {
+        padding: 0.85rem 1.25rem !important;
+        line-height: 1.85;
+    }
+
+
+    .ema-entity-detail-video {
+        max-height: 440px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .ema-entity-detail-simple {
+        max-height: calc(100dvh - 1.5rem) !important;
+    }
+
+
+    .ema-entity-detail-content {
+        padding: 8px 1rem 1rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+
+    .ema-entity-detail-slider,
+    .ema-entity-detail-description,
+    .ema-entity-detail-video-wrapper {
+        margin-bottom: 0.75rem;
+        border-radius: 15px;
+    }
+
+
+    .ema-entity-detail-img {
+        width: 100%;
+        height: auto;
+        max-height: 380px;
+        object-fit: contain;
+    }
+
+
+    .ema-entity-detail-description {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0.75rem 1rem !important;
+        line-height: 1.8;
+    }
+
+
+    .ema-entity-detail-video {
+        max-height: 340px;
+    }
+
+
+    .ema-entity-detail-slider
+    .carousel-control-prev,
+    .ema-entity-detail-slider
+    .carousel-control-next {
+        width: 48px;
+    }
+
+
+    .ema-entity-detail-slider
+    .carousel-indicators {
+        margin-bottom: 0.45rem;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 479.98px) {
+
+    .ema-entity-detail-content {
+        padding: 7px 0.75rem 0.85rem;
+    }
+
+
+    .ema-entity-detail-slider,
+    .ema-entity-detail-description,
+    .ema-entity-detail-video-wrapper {
+        border-radius: 14px;
+    }
+
+
+    .ema-entity-detail-img {
+        width: 100%;
+        height: auto;
+        max-height: 320px;
+    }
+
+
+    .ema-entity-detail-description {
+        padding: 0.7rem 0.85rem !important;
+        line-height: 1.75;
+    }
+
+
+    .ema-entity-detail-video {
+        max-height: 300px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-entity-detail-slider
+    .carousel-item {
+        transition: none !important;
+    }
+
+
+    .ema-entity-detail-slider
+    .carousel-control-prev,
+    .ema-entity-detail-slider
+    .carousel-control-next {
+        transition: none;
+    }
+}

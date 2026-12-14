@@ -1,0 +1,1556 @@
+﻿/* ============================================================
+   EMA HEADER — PROFESSIONAL FINAL
+============================================================ */
+
+:root {
+    --ema-header-height: 104px;
+    --ema-header-height-mobile: 76px;
+    --ema-header-gold: #d6ad4d;
+    --ema-header-gold-light: #efd788;
+    --ema-header-navy: #071521;
+    --ema-header-navy-soft: #102333;
+    --ema-header-text: #ffffff;
+    --ema-header-dark-text: #172b39;
+    --ema-z-fixed: 1050;
+}
+
+
+/* ============================================================
+   HEADER ROOT
+============================================================ */
+
+.ema-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: var(--ema-z-fixed);
+    width: 100%;
+    transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
+}
+
+
+    /* Thin top gold line */
+
+    .ema-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 2px;
+        background: linear-gradient( 90deg, transparent, rgba(214, 173, 77, .45), #d6ad4d, rgba(214, 173, 77, .45), transparent );
+        pointer-events: none;
+        transition: opacity .3s ease;
+    }
+
+
+    /* Subtle bottom line */
+
+    .ema-header::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 1px;
+        background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, .17), transparent );
+        pointer-events: none;
+        transition: opacity .3s ease;
+    }
+
+
+    /* ============================================================
+   HOME HEADER — INITIAL STATE
+============================================================ */
+
+    .ema-header.ema-home-header {
+        background: transparent !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border-bottom-color: transparent;
+        box-shadow: none;
+    }
+
+
+        .ema-header.ema-home-header::before,
+        .ema-header.ema-home-header::after {
+            opacity: 0;
+        }
+
+
+        .ema-header.ema-home-header .ema-brand {
+            color: #ffffff;
+        }
+
+
+        .ema-header.ema-home-header .ema-nav-link {
+            color: rgba(255, 255, 255, .82);
+        }
+
+
+            .ema-header.ema-home-header .ema-nav-link:hover,
+            .ema-header.ema-home-header .ema-nav-link:focus-visible,
+            .ema-header.ema-home-header .ema-nav-link.is-active {
+                color: #ffffff;
+            }
+
+
+        .ema-header.ema-home-header .ema-action-btn {
+            color: #ffffff;
+            background: rgba(255, 255, 255, .075);
+            border-color: rgba(255, 255, 255, .19);
+        }
+
+
+        /* ============================================================
+   HOME HEADER — AFTER SCROLL
+============================================================ */
+
+        .ema-header.ema-home-header.ema-header-scrolled {
+            background: rgba(6, 19, 29, .34) !important;
+            -webkit-backdrop-filter: blur(8px) saturate(112%);
+            backdrop-filter: blur(8px) saturate(112%);
+            border-bottom: 1px solid rgba(214, 173, 77, .13);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .10), inset 0 -1px 0 rgba(255, 255, 255, .035);
+        }
+
+
+            .ema-header.ema-home-header.ema-header-scrolled::before,
+            .ema-header.ema-home-header.ema-header-scrolled::after {
+                opacity: 1;
+            }
+
+
+            /* Reduced header height after scroll */
+
+            .ema-header.ema-home-header.ema-header-scrolled .ema-header-inner {
+                min-height: 72px;
+            }
+
+
+            /* Reduced logo after scroll */
+
+            .ema-header.ema-home-header.ema-header-scrolled .ema-brand-logo {
+                width: 50px;
+                height: 50px;
+                flex-basis: 50px;
+            }
+
+
+            /* Reduced brand spacing after scroll */
+
+            .ema-header.ema-home-header.ema-header-scrolled .ema-brand {
+                padding: 5px 10px;
+                color: #ffffff !important;
+                background: rgba(255, 255, 255, .035);
+                border-color: rgba(255, 255, 255, .09);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 7px 22px rgba(0, 0, 0, .07);
+            }
+
+
+            .ema-header.ema-home-header.ema-header-scrolled .ema-brand-title {
+                color: #ffffff !important;
+            }
+
+
+            .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link {
+                color: rgba(255, 255, 255, .80) !important;
+            }
+
+
+                .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link:hover,
+                .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link:focus-visible,
+                .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link.is-active {
+                    color: #ffffff !important;
+                }
+
+
+            .ema-header.ema-home-header.ema-header-scrolled .ema-action-btn {
+                color: #ffffff;
+                background: rgba(255, 255, 255, .06);
+                border-color: rgba(255, 255, 255, .15);
+            }
+
+
+                .ema-header.ema-home-header.ema-header-scrolled .ema-action-btn:hover,
+                .ema-header.ema-home-header.ema-header-scrolled .ema-action-btn:focus-visible {
+                    color: #17232c;
+                    background: linear-gradient( 135deg, #f1d47e, #c99b3b );
+                    border-color: rgba(238, 208, 124, .85);
+                }
+
+
+/* ============================================================
+   HOME HEADER — DARK MODE AFTER SCROLL
+============================================================ */
+
+body.dark-theme
+.ema-header.ema-home-header.ema-header-scrolled {
+    background: rgba(4, 11, 19, .38) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(108%);
+    backdrop-filter: blur(8px) saturate(108%);
+    border-bottom-color: rgba(214, 173, 77, .14);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .15), inset 0 -1px 0 rgba(255, 255, 255, .025);
+}
+
+
+    body.dark-theme
+    .ema-header.ema-home-header.ema-header-scrolled .ema-brand,
+    body.dark-theme
+    .ema-header.ema-home-header.ema-header-scrolled .ema-brand-title {
+        color: #ffffff !important;
+    }
+
+
+    body.dark-theme
+    .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link {
+        color: rgba(255, 255, 255, .78) !important;
+    }
+
+
+        body.dark-theme
+        .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link:hover,
+        body.dark-theme
+        .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link:focus-visible,
+        body.dark-theme
+        .ema-header.ema-home-header.ema-header-scrolled .ema-nav-link.is-active {
+            color: #ffffff !important;
+        }
+
+
+/* ============================================================
+   INNER PAGES HEADER
+============================================================ */
+
+.ema-fixed-header:not(.ema-home-header) {
+    background: rgba(255, 253, 248, .96);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(190, 143, 40, .18);
+    box-shadow: 0 12px 32px rgba(26, 34, 42, .07);
+}
+
+
+/* ============================================================
+   CONTAINER
+============================================================ */
+
+.ema-header .ema-container {
+    width: min(1480px, calc(100% - 64px)) !important;
+    max-width: 1480px !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+}
+
+
+/* ============================================================
+   HEADER INNER
+============================================================ */
+
+.ema-header-inner {
+    min-height: var(--ema-header-height);
+    display: flex;
+    align-items: center;
+    transition: min-height .3s ease;
+}
+
+
+/* ============================================================
+   NAVIGATION LAYOUT
+============================================================ */
+
+.ema-nav {
+    width: 100%;
+}
+
+
+.ema-nav-inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(30px, 4vw, 72px);
+}
+
+
+/* ============================================================
+   BRAND — UNIFIED IDENTITY
+============================================================ */
+
+.ema-brand {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    min-width: max-content;
+    padding: 7px 11px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .045);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 8px 25px rgba(0, 0, 0, .055);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease, padding .3s ease;
+}
+
+
+    .ema-brand:hover {
+        color: inherit;
+        background: rgba(255, 255, 255, .075);
+        border-color: rgba(214, 173, 77, .25);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 28px rgba(0, 0, 0, .10);
+        transform: translateY(-1px);
+    }
+
+
+.ema-brand-logo {
+    display: block;
+    width: 66px;
+    height: 66px;
+    flex: 0 0 66px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, .22));
+    transition: width .3s ease, height .3s ease, flex-basis .3s ease, transform .3s ease;
+}
+
+
+.ema-brand:hover .ema-brand-logo {
+    transform: scale(1.035);
+}
+
+
+.ema-brand-text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid rgba(214, 173, 77, .48);
+}
+
+
+.ema-brand-title {
+    color: inherit;
+    font-size: clamp(1rem, 1.18vw, 1.24rem);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .14);
+}
+
+
+/* Inner-page brand */
+
+.ema-fixed-header:not(.ema-home-header) .ema-brand {
+    color: var(--ema-header-dark-text);
+    background: rgba(255, 255, 255, .55);
+    border-color: rgba(190, 143, 40, .16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 8px 24px rgba(30, 39, 46, .055);
+}
+
+
+    .ema-fixed-header:not(.ema-home-header) .ema-brand:hover {
+        background: rgba(255, 255, 255, .82);
+        border-color: rgba(190, 143, 40, .30);
+    }
+
+
+.ema-fixed-header:not(.ema-home-header) .ema-brand-text {
+    border-inline-start-color: rgba(190, 143, 40, .42);
+}
+
+
+.ema-fixed-header:not(.ema-home-header) .ema-brand-title {
+    text-shadow: none;
+}
+
+
+/* ============================================================
+   NAV MENU
+============================================================ */
+
+.ema-nav-menu {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    gap: clamp(24px, 3vw, 55px);
+}
+
+
+.ema-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(22px, 2.6vw, 48px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+/* ============================================================
+   NAV LINKS
+============================================================ */
+
+.ema-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, .82);
+    text-decoration: none;
+    font: inherit;
+    font-size: clamp(.88rem, .95vw, 1rem);
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .22s ease, transform .22s ease;
+}
+
+
+    /* ============================================================
+   NAV LINK INDICATOR — RTL/LTR SAFE
+============================================================ */
+
+    .ema-nav-link::after,
+    .ema-nav-link.dropdown-toggle::after {
+        content: "";
+        position: absolute !important;
+        right: auto !important;
+        bottom: 0;
+        left: 50% !important;
+        display: block !important;
+        width: 34px !important;
+        height: 2px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 999px;
+        background: linear-gradient( 90deg, transparent, var(--ema-header-gold-light) 20%, var(--ema-header-gold) 50%, var(--ema-header-gold-light) 80%, transparent );
+        opacity: 0;
+        transform: translateX(-50%) scaleX(.25);
+        transform-origin: center;
+        transition: opacity .22s ease, transform .25s ease;
+    }
+
+
+    .ema-nav-link:hover::after,
+    .ema-nav-link:focus-visible::after,
+    .ema-nav-link.is-active::after,
+    .ema-nav-link.dropdown-toggle:hover::after,
+    .ema-nav-link.dropdown-toggle:focus-visible::after,
+    .ema-nav-link.dropdown-toggle.is-active::after {
+        opacity: 1;
+        transform: translateX(-50%) scaleX(1);
+    }
+
+
+    .ema-nav-link:hover,
+    .ema-nav-link:focus-visible,
+    .ema-nav-link.is-active {
+        color: #ffffff;
+    }
+
+
+    .ema-nav-link:hover {
+        transform: translateY(-1px);
+    }
+
+
+/* Inner pages links */
+
+.ema-fixed-header:not(.ema-home-header) .ema-nav-link {
+    color: rgba(23, 43, 57, .74);
+}
+
+
+    .ema-fixed-header:not(.ema-home-header) .ema-nav-link:hover,
+    .ema-fixed-header:not(.ema-home-header) .ema-nav-link:focus-visible,
+    .ema-fixed-header:not(.ema-home-header) .ema-nav-link.is-active {
+        color: #172b39;
+    }
+
+
+/* Remove Bootstrap default dropdown arrow */
+
+.ema-nav-link.dropdown-toggle::before {
+    display: none;
+}
+
+
+/* ============================================================
+   NAV ACTIONS
+============================================================ */
+
+.ema-nav-actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+    .ema-nav-actions form {
+        margin: 0;
+    }
+
+
+.ema-action-btn {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .19);
+    border-radius: 50%;
+    color: #ffffff;
+    background: rgba(255, 255, 255, .075);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+
+    .ema-action-btn:hover,
+    .ema-action-btn:focus-visible {
+        color: #1a2730;
+        background: linear-gradient( 135deg, #f2d684, #c79735 );
+        border-color: rgba(239, 210, 127, .8);
+        transform: translateY(-2px);
+        box-shadow: 0 9px 22px rgba(0, 0, 0, .18);
+    }
+
+
+    .ema-action-btn:focus-visible,
+    .ema-nav-link:focus-visible,
+    .ema-brand:focus-visible {
+        outline: 2px solid var(--ema-header-gold-light);
+        outline-offset: 4px;
+    }
+
+
+/* Inner-page action buttons */
+
+.ema-fixed-header:not(.ema-home-header) .ema-action-btn {
+    color: #243945;
+    background: rgba(30, 47, 58, .045);
+    border-color: rgba(30, 47, 58, .13);
+}
+
+
+/* ============================================================
+   DROPDOWN
+============================================================ */
+
+.ema-dropdown-menu {
+    min-width: 230px;
+    margin-top: 14px !important;
+    padding: 10px;
+    border: 1px solid rgba(194, 148, 47, .18);
+    border-radius: 15px;
+    background: rgba(255, 253, 248, .98);
+    box-shadow: 0 22px 55px rgba(18, 27, 34, .18);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+
+.ema-dropdown-item {
+    padding: 11px 14px;
+    border-radius: 9px;
+    color: #304551;
+    font-size: .92rem;
+    font-weight: 650;
+    transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+
+    .ema-dropdown-item:hover,
+    .ema-dropdown-item:focus {
+        color: #8d6517;
+        background: rgba(210, 169, 73, .10);
+        transform: translateX(-2px);
+    }
+
+
+html[dir="ltr"] .ema-dropdown-item:hover,
+html[dir="ltr"] .ema-dropdown-item:focus {
+    transform: translateX(2px);
+}
+
+
+/* ============================================================
+   DARK MODE — INNER PAGES
+============================================================ */
+
+body.dark-theme
+.ema-fixed-header:not(.ema-home-header) {
+    background: rgba(10, 17, 26, .96);
+    border-bottom-color: rgba(213, 174, 82, .18);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .38);
+}
+
+
+    body.dark-theme
+    .ema-fixed-header:not(.ema-home-header) .ema-brand {
+        color: #f7f3e9;
+        background: rgba(255, 255, 255, .04);
+        border-color: rgba(214, 173, 77, .16);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 9px 26px rgba(0, 0, 0, .16);
+    }
+
+
+        body.dark-theme
+        .ema-fixed-header:not(.ema-home-header) .ema-brand:hover {
+            background: rgba(255, 255, 255, .065);
+            border-color: rgba(214, 173, 77, .28);
+        }
+
+
+    body.dark-theme
+    .ema-fixed-header:not(.ema-home-header) .ema-brand-text {
+        border-inline-start-color: rgba(214, 173, 77, .36);
+    }
+
+
+    body.dark-theme
+    .ema-fixed-header:not(.ema-home-header) .ema-nav-link {
+        color: rgba(255, 255, 255, .72);
+    }
+
+
+        body.dark-theme
+        .ema-fixed-header:not(.ema-home-header) .ema-nav-link:hover,
+        body.dark-theme
+        .ema-fixed-header:not(.ema-home-header) .ema-nav-link:focus-visible,
+        body.dark-theme
+        .ema-fixed-header:not(.ema-home-header) .ema-nav-link.is-active {
+            color: #ffffff;
+        }
+
+
+    body.dark-theme
+    .ema-fixed-header:not(.ema-home-header) .ema-action-btn {
+        color: #ffffff;
+        background: rgba(255, 255, 255, .055);
+        border-color: rgba(255, 255, 255, .13);
+    }
+
+
+/* Dark dropdown */
+
+body.dark-theme .ema-dropdown-menu {
+    color: #ffffff;
+    background: rgba(16, 24, 34, .98);
+    border-color: rgba(213, 174, 82, .17);
+}
+
+
+body.dark-theme .ema-dropdown-item {
+    color: rgba(255, 255, 255, .78);
+}
+
+
+    body.dark-theme .ema-dropdown-item:hover,
+    body.dark-theme .ema-dropdown-item:focus {
+        color: #efd585;
+        background: rgba(210, 169, 73, .10);
+    }
+
+
+/* ============================================================
+   BODY SPACING
+============================================================ */
+
+body.inner-page {
+    padding-top: var(--ema-header-height);
+}
+
+
+body.home-page {
+    padding-top: 0;
+}
+
+
+/* ============================================================
+   MOBILE TOGGLE
+============================================================ */
+
+.ema-nav-toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 13px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, .07);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease;
+}
+
+
+/* ============================================================
+   RESPONSIVE — MEDIUM DESKTOP
+============================================================ */
+
+@media (max-width: 1180px) {
+
+    .ema-nav-inner {
+        gap: 25px;
+    }
+
+
+    .ema-nav-links {
+        gap: 22px;
+    }
+
+
+    .ema-brand-logo {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+
+
+    .ema-brand-title {
+        font-size: 1rem;
+    }
+
+
+    .ema-nav-link {
+        font-size: .87rem;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE / TABLET
+============================================================ */
+
+@media (max-width: 992px) {
+
+    .ema-header .ema-container {
+        width: calc(100% - 30px) !important;
+        max-width: none !important;
+    }
+
+
+    .ema-header-inner {
+        min-height: var(--ema-header-height-mobile);
+    }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled .ema-header-inner {
+        min-height: 66px;
+    }
+
+
+    .ema-brand-logo {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled .ema-brand-logo {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+
+
+    .ema-brand {
+        gap: 10px;
+        padding: 5px 8px;
+        border-radius: 13px;
+    }
+
+
+    .ema-brand-text {
+        padding-inline-start: 10px;
+    }
+
+
+    .ema-brand-title {
+        font-size: .96rem;
+    }
+
+
+    .ema-nav-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+
+    /* Inner-page toggle */
+
+    .ema-fixed-header:not(.ema-home-header) .ema-nav-toggle {
+        color: #263a45;
+        background: rgba(30, 47, 58, .045);
+        border-color: rgba(30, 47, 58, .13);
+    }
+
+
+    body.dark-theme
+    .ema-fixed-header:not(.ema-home-header) .ema-nav-toggle {
+        color: #ffffff;
+        background: rgba(255, 255, 255, .055);
+        border-color: rgba(255, 255, 255, .13);
+    }
+
+
+    /* Mobile menu panel */
+
+    .ema-nav-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 15px;
+        left: 15px;
+        display: none;
+        padding: 18px;
+        border: 1px solid rgba(205, 162, 66, .18);
+        border-radius: 18px;
+        background: rgba(255, 253, 248, .985);
+        box-shadow: 0 22px 60px rgba(12, 24, 33, .22);
+    }
+
+
+        .ema-nav-menu.show {
+            display: block;
+            animation: emaMobileMenuEnter .24s ease both;
+        }
+
+
+    .ema-nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+    }
+
+
+        .ema-nav-links li {
+            width: 100%;
+        }
+
+
+    .ema-nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 11px 13px;
+        border-radius: 10px;
+        color: #304551 !important;
+    }
+
+
+    html[dir="rtl"] .ema-nav-link {
+        justify-content: flex-start;
+        text-align: right;
+    }
+
+
+    /* Hide desktop indicator inside mobile menu */
+
+    .ema-nav-link::after,
+    .ema-nav-link.dropdown-toggle::after {
+        display: none !important;
+    }
+
+
+    .ema-nav-link:hover,
+    .ema-nav-link:focus-visible,
+    .ema-nav-link.is-active {
+        color: #8b651b !important;
+        background: rgba(207, 164, 68, .10);
+        transform: none;
+    }
+
+
+    .ema-nav-actions {
+        justify-content: center;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(45, 61, 72, .10);
+    }
+
+
+    .ema-action-btn {
+        color: #273b47;
+        background: rgba(30, 47, 58, .045);
+        border-color: rgba(30, 47, 58, .13);
+    }
+
+
+    /* Dark mobile menu */
+
+    body.dark-theme .ema-nav-menu {
+        background: rgba(15, 23, 33, .99);
+        border-color: rgba(213, 174, 82, .17);
+    }
+
+
+    body.dark-theme .ema-nav-link {
+        color: rgba(255, 255, 255, .78) !important;
+    }
+
+
+        body.dark-theme .ema-nav-link:hover,
+        body.dark-theme .ema-nav-link:focus-visible,
+        body.dark-theme .ema-nav-link.is-active {
+            color: #efd585 !important;
+            background: rgba(207, 164, 68, .10);
+        }
+
+
+    body.dark-theme .ema-nav-actions {
+        border-top-color: rgba(255, 255, 255, .09);
+    }
+
+
+    body.dark-theme .ema-action-btn {
+        color: #ffffff;
+        background: rgba(255, 255, 255, .055);
+        border-color: rgba(255, 255, 255, .13);
+    }
+
+
+    body.inner-page {
+        padding-top: var(--ema-header-height-mobile);
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — SMALL MOBILE
+============================================================ */
+
+@media (max-width: 560px) {
+
+    .ema-header .ema-container {
+        width: calc(100% - 22px);
+    }
+
+
+    .ema-brand {
+        gap: 8px;
+        padding: 4px 7px;
+    }
+
+
+    .ema-brand-logo {
+        width: 47px;
+        height: 47px;
+        flex-basis: 47px;
+    }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled .ema-brand-logo {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+    }
+
+
+    .ema-brand-text {
+        padding-inline-start: 8px;
+    }
+
+
+    .ema-brand-title {
+        max-width: 210px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: .88rem;
+    }
+
+
+    .ema-nav-menu {
+        right: 10px;
+        left: 10px;
+    }
+}
+
+
+/* ============================================================
+   MOBILE MENU ANIMATION
+============================================================ */
+
+@keyframes emaMobileMenuEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-header,
+    .ema-header-inner,
+    .ema-brand,
+    .ema-brand-logo,
+    .ema-nav-link,
+    .ema-nav-link::after,
+    .ema-action-btn,
+    .ema-dropdown-item,
+    .ema-nav-toggle {
+        transition: none;
+    }
+
+
+    .ema-nav-menu.show {
+        animation: none;
+    }
+}
+/* ============================================================
+   FINAL BRAND REFINEMENT
+   No card — color and identity integration
+============================================================ */
+
+.ema-brand,
+.ema-header.ema-home-header .ema-brand,
+.ema-fixed-header:not(.ema-home-header) .ema-brand,
+body.dark-theme .ema-fixed-header:not(.ema-home-header) .ema-brand,
+.ema-header.ema-home-header.ema-header-scrolled .ema-brand {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    min-width: max-content;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    text-decoration: none;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+
+    .ema-brand:hover,
+    .ema-fixed-header:not(.ema-home-header) .ema-brand:hover,
+    body.dark-theme .ema-fixed-header:not(.ema-home-header) .ema-brand:hover {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        transform: translateY(-1px);
+    }
+
+
+/* ============================================================
+   BRAND LOGO
+============================================================ */
+
+.ema-brand-logo {
+    position: relative;
+    display: block;
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    object-fit: contain;
+    filter: drop-shadow(0 7px 13px rgba(0, 0, 0, .20)) drop-shadow(0 0 8px rgba(214, 173, 77, .13));
+    transition: width .3s ease, height .3s ease, flex-basis .3s ease, filter .3s ease, transform .3s ease;
+}
+
+
+.ema-brand:hover .ema-brand-logo {
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .23)) drop-shadow(0 0 11px rgba(214, 173, 77, .25));
+    transform: scale(1.035);
+}
+
+
+/* ============================================================
+   BRAND TEXT
+============================================================ */
+
+.ema-brand-text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 42px;
+    padding-inline-start: 15px;
+    border-inline-start: 1px solid rgba(214, 173, 77, .58);
+}
+
+
+    /* Small gold identity line */
+
+    .ema-brand-text::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 15px;
+        bottom: 0;
+        width: 34px;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient( 90deg, var(--ema-header-gold), rgba(239, 215, 136, .65), transparent );
+        transition: width .3s ease, opacity .3s ease;
+    }
+
+
+.ema-brand:hover .ema-brand-text::after {
+    width: 48px;
+}
+
+
+/* ============================================================
+   BRAND TITLE — HOME
+============================================================ */
+
+.ema-header.ema-home-header .ema-brand-title {
+    color: #ffffff !important;
+    font-size: clamp(1rem, 1.16vw, 1.22rem);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    text-shadow: 0 2px 13px rgba(0, 0, 0, .28);
+}
+
+/* First brand word */
+
+.ema-brand-highlight {
+    color: var(--ema-header-gold-light);
+    font-weight: 900;
+}
+
+
+.ema-fixed-header:not(.ema-home-header)
+.ema-brand-highlight {
+    color: #a9781f;
+}
+
+
+body.dark-theme
+.ema-fixed-header:not(.ema-home-header)
+.ema-brand-highlight {
+    color: var(--ema-header-gold-light);
+}
+
+
+/* ============================================================
+   BRAND TITLE — INNER LIGHT PAGES
+============================================================ */
+
+.ema-fixed-header:not(.ema-home-header) .ema-brand-title {
+    color: #142b3b;
+    font-size: clamp(1rem, 1.16vw, 1.22rem);
+    font-weight: 800;
+    text-shadow: none;
+}
+
+
+.ema-fixed-header:not(.ema-home-header) .ema-brand-text {
+    border-inline-start-color: rgba(190, 143, 40, .55);
+}
+
+
+    .ema-fixed-header:not(.ema-home-header) .ema-brand-text::after {
+        background: linear-gradient( 90deg, #b98729, rgba(214, 173, 77, .75), transparent );
+    }
+
+
+/* ============================================================
+   BRAND TITLE — INNER DARK PAGES
+============================================================ */
+
+body.dark-theme
+.ema-fixed-header:not(.ema-home-header) .ema-brand-title {
+    color: #f7f3e9;
+}
+
+
+body.dark-theme
+.ema-fixed-header:not(.ema-home-header) .ema-brand-text {
+    border-inline-start-color: rgba(214, 173, 77, .48);
+}
+
+
+/* ============================================================
+   SMALLER HEADER AFTER SCROLL
+============================================================ */
+
+.ema-header.ema-home-header.ema-header-scrolled .ema-header-inner {
+    min-height: 64px;
+}
+
+
+.ema-header.ema-home-header.ema-header-scrolled .ema-brand-logo {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+}
+
+
+.ema-header.ema-home-header.ema-header-scrolled .ema-brand {
+    gap: 10px;
+}
+
+
+.ema-header.ema-home-header.ema-header-scrolled .ema-brand-text {
+    min-height: 34px;
+    padding-inline-start: 11px;
+}
+
+
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-brand-text::after {
+        inset-inline-start: 11px;
+        width: 28px;
+    }
+
+
+.ema-header.ema-home-header.ema-header-scrolled
+.ema-brand-title {
+    font-size: 1rem;
+}
+
+
+.ema-header.ema-home-header.ema-header-scrolled
+.ema-action-btn {
+    width: 40px;
+    height: 40px;
+}
+
+
+.ema-header.ema-home-header.ema-header-scrolled
+.ema-nav-link {
+    min-height: 38px;
+}
+
+
+/* ============================================================
+   TABLET / MOBILE
+============================================================ */
+
+@media (max-width: 992px) {
+
+    .ema-brand,
+    .ema-header.ema-home-header .ema-brand,
+    .ema-fixed-header:not(.ema-home-header) .ema-brand {
+        padding: 0;
+        gap: 9px;
+    }
+
+
+    .ema-brand-logo {
+        width: 50px;
+        height: 50px;
+        flex-basis: 50px;
+    }
+
+
+    .ema-brand-text {
+        min-height: 36px;
+        padding-inline-start: 10px;
+    }
+
+
+        .ema-brand-text::after {
+            inset-inline-start: 10px;
+            width: 28px;
+        }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-header-inner {
+        min-height: 60px;
+    }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-brand-logo {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-brand-text {
+        min-height: 32px;
+        padding-inline-start: 9px;
+    }
+
+
+        .ema-header.ema-home-header.ema-header-scrolled
+        .ema-brand-text::after {
+            inset-inline-start: 9px;
+            width: 24px;
+        }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-brand-title {
+        font-size: .9rem;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 560px) {
+
+    .ema-brand-logo {
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+    }
+
+
+    .ema-brand-title {
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: .86rem !important;
+    }
+
+
+    .ema-brand-text::after {
+        width: 24px;
+    }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-header-inner {
+        min-height: 58px;
+    }
+
+
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-brand-logo {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+}
+
+
+/* ============================================================
+   FINAL MOBILE SCROLL FIX
+   Must stay at the very end of this file.
+============================================================ */
+
+@media (max-width: 992px) {
+
+    /* Keep balanced side spacing in both RTL and LTR. */
+    .ema-header .ema-container {
+        width: calc(100% - 30px) !important;
+        max-width: none !important;
+        margin-inline: auto !important;
+        padding-inline: 0 !important;
+    }
+
+    /* Home header remains translucent after scrolling. */
+    .ema-header.ema-home-header.ema-header-scrolled {
+        background: rgba(6, 19, 29, .36) !important;
+        -webkit-backdrop-filter: blur(8px) saturate(112%);
+        backdrop-filter: blur(8px) saturate(112%);
+    }
+
+        /* Brand must remain readable over the hero after scrolling. */
+        .ema-header.ema-home-header.ema-header-scrolled .ema-brand-title,
+        .ema-header.ema-home-header.ema-header-scrolled .ema-brand-rest {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        .ema-header.ema-home-header.ema-header-scrolled .ema-brand-highlight {
+            color: var(--ema-header-gold-light) !important;
+            -webkit-text-fill-color: var(--ema-header-gold-light) !important;
+            opacity: 1 !important;
+        }
+
+        /*
+       The desktop scrolled selector is more specific than the original
+       mobile rule. These selectors deliberately win so links stay dark
+       inside the light mobile panel.
+    */
+        .ema-header.ema-home-header.ema-header-scrolled
+        .ema-nav-menu .ema-nav-link {
+            color: #304551 !important;
+            -webkit-text-fill-color: #304551 !important;
+            opacity: 1 !important;
+        }
+
+            .ema-header.ema-home-header.ema-header-scrolled
+            .ema-nav-menu .ema-nav-link:hover,
+            .ema-header.ema-home-header.ema-header-scrolled
+            .ema-nav-menu .ema-nav-link:focus-visible,
+            .ema-header.ema-home-header.ema-header-scrolled
+            .ema-nav-menu .ema-nav-link.is-active {
+                color: #8b651b !important;
+                -webkit-text-fill-color: #8b651b !important;
+                background: rgba(207, 164, 68, .10) !important;
+            }
+
+    body.dark-theme
+    .ema-header.ema-home-header.ema-header-scrolled
+    .ema-nav-menu .ema-nav-link {
+        color: rgba(255, 255, 255, .82) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, .82) !important;
+    }
+
+        body.dark-theme
+        .ema-header.ema-home-header.ema-header-scrolled
+        .ema-nav-menu .ema-nav-link:hover,
+        body.dark-theme
+        .ema-header.ema-home-header.ema-header-scrolled
+        .ema-nav-menu .ema-nav-link:focus-visible,
+        body.dark-theme
+        .ema-header.ema-home-header.ema-header-scrolled
+        .ema-nav-menu .ema-nav-link.is-active {
+            color: var(--ema-header-gold-light) !important;
+            -webkit-text-fill-color: var(--ema-header-gold-light) !important;
+            background: rgba(207, 164, 68, .10) !important;
+        }
+}
+
+@media (max-width: 560px) {
+
+    .ema-header .ema-container {
+        width: calc(100% - 22px) !important;
+    }
+}
+
+
+/* ============================================================
+   MORE DROPDOWN — FINAL
+============================================================ */
+
+.ema-nav-link.ema-more-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+
+    /* إلغاء سهم Bootstrap وخط الـNavigation القديم بالكامل */
+
+    .ema-nav-link.ema-more-toggle::after,
+    .ema-nav-link.ema-more-toggle:hover::after,
+    .ema-nav-link.ema-more-toggle:focus::after,
+    .ema-nav-link.ema-more-toggle:focus-visible::after,
+    .ema-nav-link.ema-more-toggle.is-active::after,
+    .ema-nav-link.ema-more-toggle[aria-expanded="true"]::after {
+        content: none !important;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        border: 0 !important;
+        margin: 0 !important;
+        opacity: 0 !important;
+        transform: none !important;
+    }
+
+
+/* Text */
+
+.ema-more-text {
+    display: inline-block;
+    line-height: inherit;
+}
+
+
+/* SVG Chevron */
+
+.ema-more-chevron {
+    display: block;
+    flex: 0 0 auto;
+    width: 13px;
+    height: 13px;
+    color: currentColor;
+    opacity: .72;
+    transform: translateY(1px);
+    transform-origin: center;
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+
+.ema-more-toggle:hover .ema-more-chevron,
+.ema-more-toggle:focus-visible .ema-more-chevron {
+    opacity: 1;
+}
+
+
+.ema-more-toggle[aria-expanded="true"]
+.ema-more-chevron {
+    opacity: 1;
+    transform: translateY(1px) rotate(180deg);
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 992px) {
+
+    .ema-nav-menu
+    .ema-nav-link.ema-more-toggle {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+
+    .ema-nav-menu
+    .ema-more-chevron {
+        margin-inline-start: auto;
+        color: #9a6b19;
+        opacity: 1;
+    }
+
+
+    body.dark-theme
+    .ema-nav-menu
+    .ema-more-chevron {
+        color: #efd788;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ema-more-chevron {
+        transition: none;
+    }
+}
+

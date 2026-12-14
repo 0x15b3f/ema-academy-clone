@@ -1,0 +1,98 @@
+/* STUDENT DASHBOARD ICON SYSTEM */
+
+/* =========================================================
+   STUDENT DASHBOARD — MODERN ICON SYSTEM
+   ========================================================= */
+
+.student-dashboard-card__icon,
+.student-dashboard-instructions__icon {
+    display: grid;
+    place-items: center;
+}
+
+    .student-dashboard-card__icon svg,
+    .student-dashboard-instructions__icon svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+/* =========================================================
+   ACTION ICON
+   ========================================================= */
+
+.student-dashboard-action-icon {
+    width: 15px;
+    height: 15px;
+    display: block;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   INSTRUCTIONS CHEVRON
+   ========================================================= */
+
+.student-dashboard-instructions__chevron {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    color: var(--gold-700);
+    transition: transform .18s ease, background-color .18s ease, color .18s ease;
+}
+
+    .student-dashboard-instructions__chevron svg {
+        width: 15px;
+        height: 15px;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+/* Open state */
+
+.student-dashboard-instructions details[open]
+.student-dashboard-instructions__chevron {
+    transform: rotate(180deg);
+}
+
+
+/* Hover */
+
+@media (hover:hover) and (pointer:fine) {
+
+    .student-dashboard-instructions summary:hover
+    .student-dashboard-instructions__chevron {
+        background: var(--gold-100);
+        color: var(--gold-700);
+    }
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion:reduce) {
+
+    .student-dashboard-instructions__chevron {
+        transition: none;
+    }
+}
+

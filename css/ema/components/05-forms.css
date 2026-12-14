@@ -1,0 +1,168 @@
+﻿/* =========================================
+   FORM SYSTEM
+========================================= */
+
+.ema-form-group {
+    margin-bottom: var(--ema-space-6);
+}
+
+.ema-label {
+    display: inline-block;
+    margin-bottom: var(--ema-space-3);
+    color: var(--ema-color-navy-300);
+    font-size: var(--ema-font-size-sm);
+    font-weight: var(--ema-fw-black);
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.ema-input,
+.ema-textarea,
+.ema-select {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 var(--ema-space-5);
+    border-radius: var(--ema-radius-md);
+    border: 1px solid rgba(15,42,68,.10);
+    background: rgba(255,255,255,.92);
+    color: var(--ema-color-text);
+    font-size: var(--ema-font-size-md);
+    font-weight: var(--ema-fw-medium);
+    transition: border-color var(--ema-transition-fast), box-shadow var(--ema-transition-fast), background var(--ema-transition-fast);
+}
+
+.ema-textarea {
+    min-height: 160px;
+    resize: vertical;
+    padding-block: var(--ema-space-4);
+}
+
+    /* =========================================
+   PLACEHOLDER
+========================================= */
+
+    .ema-input::placeholder,
+    .ema-textarea::placeholder {
+        color: #9ca3af;
+    }
+
+    /* =========================================
+   FOCUS
+========================================= */
+
+    .ema-input:focus,
+    .ema-textarea:focus,
+    .ema-select:focus {
+        border-color: rgba(201,163,78,.42);
+        box-shadow: 0 0 0 4px rgba(201,163,78,.14);
+        background: var(--ema-color-white);
+    }
+
+    /* =========================================
+   VALIDATION
+========================================= */
+
+    .ema-input.input-validation-error,
+    .ema-textarea.input-validation-error,
+    .ema-select.input-validation-error {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 4px rgba(220,53,69,.12);
+    }
+
+.field-validation-error {
+    display: inline-block;
+    margin-top: var(--ema-space-2);
+    color: #dc3545;
+    font-size: var(--ema-font-size-sm);
+    font-weight: var(--ema-fw-bold);
+}
+
+.validation-summary-errors {
+    margin-bottom: var(--ema-space-5);
+    padding: var(--ema-space-5);
+    border-radius: var(--ema-radius-md);
+    background: rgba(220,53,69,.08);
+    border: 1px solid rgba(220,53,69,.16);
+    color: #dc3545;
+    font-weight: var(--ema-fw-bold);
+}
+
+/* =========================================
+   CHECKBOX / RADIO
+========================================= */
+
+.ema-check {
+    display: flex;
+    align-items: center;
+    gap: var(--ema-space-3);
+    cursor: pointer;
+    font-weight: var(--ema-fw-semibold);
+}
+
+    .ema-check input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--ema-color-gold-500);
+    }
+
+/* =========================================
+   SEARCH INPUT
+========================================= */
+
+.ema-search {
+    position: relative;
+}
+
+    .ema-search .ema-input {
+        padding-inline-start: 52px;
+    }
+
+.ema-search-icon {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 18px;
+    transform: translateY(-50%);
+    color: var(--ema-color-text-soft);
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-theme .ema-label {
+    color: var(--ema-dark-text);
+}
+
+body.dark-theme .ema-input,
+body.dark-theme .ema-textarea,
+body.dark-theme .ema-select {
+    background: rgba(17,24,39,.92);
+    border-color: rgba(255,255,255,.08);
+    color: var(--ema-dark-text);
+}
+
+    body.dark-theme .ema-input::placeholder,
+    body.dark-theme .ema-textarea::placeholder {
+        color: #94a3b8;
+    }
+
+    body.dark-theme .ema-input:focus,
+    body.dark-theme .ema-textarea:focus,
+    body.dark-theme .ema-select:focus {
+        background: rgba(17,24,39,1);
+    }
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .ema-input,
+    .ema-textarea,
+    .ema-select {
+        min-height: 52px;
+    }
+}
