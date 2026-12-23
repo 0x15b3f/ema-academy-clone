@@ -330,17 +330,37 @@ body.dark-theme .ema-file-input {
     }
 
 .ema-request-timeline {
-    margin-top: 40px;
+    position: relative;
+    list-style: none;
+    margin: 34px 0 0;
+    padding: 28px 0 0;
     border-top: 1px solid rgba(201,163,78,.2);
-    padding-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
 }
 
+    .ema-request-timeline::before {
+        content: "";
+        position: absolute;
+        top: 44px;
+        left: 17%;
+        right: 17%;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(201,163,78,.3);
+    }
+
 .ema-timeline-item {
+    position: relative;
+    z-index: 1;
     display: flex;
-    gap: 15px;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 20px;
-    opacity: .4;
+    gap: 12px;
+    margin: 0;
+    text-align: center;
+    opacity: .5;
 }
 
     .ema-timeline-item.active {
@@ -348,14 +368,58 @@ body.dark-theme .ema-file-input {
     }
 
 .ema-timeline-dot {
-    width: 14px;
-    height: 14px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
+    background: var(--ema-color-card);
+    border: 1px solid rgba(201,163,78,.34);
+    color: #8a6b28;
+    font-size: .9rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.ema-timeline-item.active .ema-timeline-dot {
     background: #c9a34e;
+    border-color: #c9a34e;
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(201,163,78,.3);
 }
 
 .ema-timeline-item.rejected .ema-timeline-dot {
     background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+}
+
+.ema-timeline-label {
+    color: var(--ema-color-navy-300);
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.ema-timeline-item:not(.active) .ema-timeline-label {
+    color: var(--ema-color-text-soft);
+}
+
+@media (max-width: 560px) {
+    .ema-request-timeline {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+        .ema-request-timeline::before {
+            display: none;
+        }
+
+    .ema-timeline-item {
+        flex-direction: row;
+        align-items: center;
+        text-align: right;
+    }
 }
 .ema-btn-outline {
     display: inline-flex;
@@ -478,4 +542,143 @@ body.dark-theme .ema-result-message {
 body.dark-theme .ema-status-badge.neutral {
     background: rgba(255, 255, 255, .10);
     color: var(--ema-dark-text);
+}
+
+/* Result page polish */
+
+.ema-request-status-icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: rgba(201, 163, 78, .14);
+    border: 1px solid rgba(201, 163, 78, .3);
+    color: #8a6b28;
+}
+
+    .ema-request-status-icon.is-warn {
+        background: rgba(220, 38, 38, .10);
+        border-color: rgba(220, 38, 38, .26);
+        color: #b91c1c;
+    }
+
+.ema-result-subtitle {
+    margin: 0;
+    color: var(--ema-color-text-soft);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.ema-request-detail-table .ema-status-badge {
+    padding: 7px 16px;
+    font-size: .92rem;
+}
+
+.ema-request-detail-table .ema-duration-value {
+    line-height: 1.95;
+    font-weight: 700;
+}
+
+@media (max-width: 560px) {
+    .ema-request-detail-table,
+    .ema-request-detail-table tbody,
+    .ema-request-detail-table tr,
+    .ema-request-detail-table th,
+    .ema-request-detail-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .ema-request-detail-table {
+        border-spacing: 0;
+    }
+
+    .ema-request-detail-table tr {
+        margin-bottom: 12px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(201, 163, 78, .055);
+        border: 1px solid rgba(201, 163, 78, .14);
+    }
+
+    .ema-request-detail-table th,
+    .ema-request-detail-table td {
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .ema-request-detail-table th {
+        margin-bottom: 6px;
+        color: var(--ema-color-text-soft);
+        font-size: .88rem;
+        white-space: normal;
+    }
+
+    .ema-request-detail-table td {
+        font-size: 1rem;
+        line-height: 1.9;
+    }
+
+    .ema-request-detail-table .ema-duration-value {
+        font-size: .95rem;
+        line-height: 1.9;
+    }
+
+    body.dark-theme .ema-request-detail-table tr {
+        background: rgba(201, 163, 78, .08);
+        border-color: rgba(201, 163, 78, .16);
+    }
+}
+
+.ema-result-note {
+    margin: 18px 0 0;
+    color: var(--ema-color-text-soft);
+    font-size: .86rem;
+    font-weight: 600;
+    line-height: 1.85;
+    text-align: center;
+}
+
+body.dark-theme .ema-request-status-icon {
+    background: rgba(201, 163, 78, .16);
+    border-color: rgba(201, 163, 78, .3);
+    color: #e3c67a;
+}
+
+body.dark-theme .ema-timeline-label,
+body.dark-theme .ema-result-subtitle,
+body.dark-theme .ema-result-note {
+    color: var(--ema-dark-text-soft);
+}
+
+body.dark-theme .ema-timeline-dot {
+    background: var(--ema-dark-card);
+    border-color: rgba(201, 163, 78, .34);
+    color: #e3c67a;
+}
+
+body.dark-theme .ema-timeline-item.active .ema-timeline-dot {
+    background: #c9a34e;
+    border-color: #c9a34e;
+    color: #1b1b1b;
+}
+
+body.dark-theme .ema-request-timeline::before {
+    background: rgba(201, 163, 78, .26);
+}
+
+body.dark-theme .ema-cert-requests-page .ema-section-header h1 {
+    color: var(--ema-dark-text);
+}
+
+/* Floating chat button would sit on top of the full-width result card on phones */
+
+@media (max-width: 768px) {
+    body.ema-cert-page .ema-chat-widget {
+        display: none;
+    }
 }
