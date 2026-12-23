@@ -13,7 +13,7 @@
 <link href="../../../css/chat-widget.css" rel="stylesheet"/>
 <link href="../../../css/ema-dynamic-media-popups.css" rel="stylesheet"/>
 </head>
-<body class="d-flex flex-column inner-page">
+<body class="d-flex flex-column inner-page ema-cert-page">
 <!-- EMA Page Loader -->
 <div aria-label="جاري تحميل الموقع" b-14xgr3456p="" class="ema-page-loader" id="emaPageLoader" role="status">
 <div b-14xgr3456p="" class="ema-page-loader-inner">
@@ -167,21 +167,25 @@
             </h1>
 </header>
 <div class="ema-cert-request-form-wrap">
+<!-- حالة: فرز البيانات -->
 <div class="ema-cert-request-result-card" id="pendingResult">
 <div class="ema-request-status-header">
-<span class="ema-badge ema-badge-gold">
-                        طلب التحاق
-                    </span>
+<span aria-hidden="true" class="ema-request-status-icon">
+<svg fill="none" focusable="false" height="30" viewbox="0 0 24 24" width="30">
+<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"></circle>
+<path d="M12 7.4V12.2L15.2 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</span>
 <h2 class="ema-result-title">
-                        لازال طلب الالتحاق قيد المراجعة
-                    </h2>
-<span class="ema-status-badge pending">
-                        قيد المراجعة
-                    </span>
+                    يتم الآن فرز البيانات
+                </h2>
+<p class="ema-result-subtitle">
+                    الأكاديمية العسكرية المصرية
+                </p>
 </div>
 <p class="ema-result-message">
-                    لازال طلب الالتحاق قيد المراجعة، قد يستغرق من يومين إلى خمسة أيام.
-                </p>
+                يتم الآن فرز بيانات طلبك. شكرًا لتفهمكم.
+            </p>
 <table class="ema-request-detail-table">
 <tbody>
 <tr>
@@ -194,50 +198,52 @@
 </tr>
 <tr>
 <th scope="row">
-                                نوع الطلب
-                            </th>
-<td>
-                                طلب التحاق بالأكاديمية
-                            </td>
-</tr>
-<tr>
-<th scope="row">
                                 حالة الطلب
                             </th>
 <td>
-                                قيد المراجعة
+<span class="ema-status-badge pending">
+                                    يتم الفرز الآن
+                                </span>
+</td>
+</tr>
+<tr class="ema-duration-row">
+<th scope="row">
+                                مدة الفرز
+                            </th>
+<td class="ema-duration-value">
+                                من يومين إلى خمسة أيام — سيتم الاتصال بكم فور انتهاء الفرز وإبلاغكم بالنتيجة.
                             </td>
 </tr>
 <tr>
 <th scope="row">
-                                مدة المراجعة
+                                تاريخ الاستعلام
                             </th>
-<td>
-                                من يومين إلى خمسة أيام
+<td id="requestDate">
+                                —
                             </td>
 </tr>
 </tbody>
 </table>
-<div class="ema-request-timeline">
-<div class="ema-timeline-item active">
-<span class="ema-timeline-dot"></span>
-<span>
+<ol class="ema-request-timeline">
+<li class="ema-timeline-item active">
+<span aria-hidden="true" class="ema-timeline-dot">1</span>
+<span class="ema-timeline-label">
                                 تم استلام الطلب
                             </span>
-</div>
-<div class="ema-timeline-item active">
-<span class="ema-timeline-dot"></span>
-<span>
-                                المراجعة جارية
+</li>
+<li class="ema-timeline-item active">
+<span aria-hidden="true" class="ema-timeline-dot">2</span>
+<span class="ema-timeline-label">
+                                فرز البيانات جاري
                             </span>
-</div>
-<div class="ema-timeline-item">
-<span class="ema-timeline-dot"></span>
-<span>
+</li>
+<li class="ema-timeline-item">
+<span aria-hidden="true" class="ema-timeline-dot">3</span>
+<span class="ema-timeline-label">
                                 إعلان النتيجة
                             </span>
-</div>
-</div>
+</li>
+</ol>
 <div class="ema-cert-request-actions">
 <a class="ema-btn ema-btn-gold ema-btn-lg" href="../index.html">
                             متابعة طلب آخر
@@ -250,45 +256,42 @@
                             الرئيسية
                         </a>
 </div>
+<p class="ema-result-note">
+                نسخة تصميم للعرض: الحالة المعروضة توضيحية ولا ترتبط بقاعدة بيانات حقيقية.
+            </p>
 </div>
-<div class="ema-cert-request-result-card" hidden="hidden" id="notFoundResult">
+<!-- حالة: رقم غير صحيح -->
+<div class="ema-cert-request-result-card" hidden="hidden" id="invalidResult">
 <div class="ema-request-status-header">
-<span class="ema-badge ema-badge-gold">
-                        طلب التحاق
-                    </span>
+<span aria-hidden="true" class="ema-request-status-icon is-warn">
+<svg fill="none" focusable="false" height="30" viewbox="0 0 24 24" width="30">
+<path d="M12 4.6L21 20H3L12 4.6Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M12 10v4.2" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+<circle cx="12" cy="17.2" fill="currentColor" r="1.1"></circle>
+</svg>
+</span>
 <h2 class="ema-result-title">
-                        لا يوجد طلب التحاق مسجل بهذا الرقم القومي
-                    </h2>
-<span class="ema-status-badge neutral">
-                        لا يوجد طلب
-                    </span>
+                    الرقم القومي غير صحيح
+                </h2>
 </div>
 <p class="ema-result-message">
-                    راجع الرقم القومي (١٤ رقمًا) وأعد المحاولة. وإذا كان الرقم صحيحًا وتظهر هذه الرسالة، تواصل مع الأكاديمية من صفحة «تواصل معنا».
-                </p>
+                الرقم القومي لازم يكون 14 رقم بالظبط. راجع الرقم وأعد المحاولة.
+            </p>
 <table class="ema-request-detail-table">
 <tbody>
 <tr>
 <th scope="row">
-                                الرقم القومي
+                                الرقم المدخل
                             </th>
-<td class="ema-id-value" dir="ltr" id="notFoundIdNo">
+<td class="ema-id-value" dir="ltr" id="invalidIdNo">
                                 —
-                            </td>
-</tr>
-<tr>
-<th scope="row">
-                                حالة الطلب
-                            </th>
-<td>
-                                لا يوجد طلب مسجل
                             </td>
 </tr>
 </tbody>
 </table>
 <div class="ema-cert-request-actions">
 <a class="ema-btn ema-btn-gold ema-btn-lg" href="../index.html">
-                            رجوع لمتابعة الطلب
+                            إعادة المحاولة
                         </a>
 <a class="ema-btn ema-btn-outline ema-btn-lg" href="../../../ContactUs/index.html">
 <span aria-hidden="true">
@@ -298,6 +301,35 @@
                             تواصل معنا
                         </a>
 </div>
+</div>
+<!-- حالة: لم يتم إدخال رقم -->
+<div class="ema-cert-request-result-card" hidden="hidden" id="missingResult">
+<div class="ema-request-status-header">
+<span aria-hidden="true" class="ema-request-status-icon">
+<svg fill="none" focusable="false" height="30" viewbox="0 0 24 24" width="30">
+<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"></circle>
+<path d="M12 11v5.4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+<circle cx="12" cy="7.9" fill="currentColor" r="1.1"></circle>
+</svg>
+</span>
+<h2 class="ema-result-title">
+                    ابدأ بمتابعة طلبك
+                </h2>
+</div>
+<p class="ema-result-message">
+                الصفحة دي بتعرض حالة الطلب بعد إدخال الرقم القومي ورمز التحقق. أدخل بياناتك من صفحة متابعة الطلب.
+            </p>
+<div class="ema-cert-request-actions">
+<a class="ema-btn ema-btn-gold ema-btn-lg" href="../index.html">
+                            متابعة طلب
+                        </a>
+<a class="ema-btn ema-btn-outline ema-btn-lg" href="../../../index.html">
+<span aria-hidden="true">
+                                →
+                            </span>
+
+                            الرئيسية
+                        </a>
 </div>
 </div>
 </div>
